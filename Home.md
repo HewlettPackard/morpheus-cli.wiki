@@ -14,4 +14,4 @@ gem install morpheus-cli
 
 ## Guides
 
-* [Getting Started]()
+* [Getting Started](/gomorpheus/morpheus-cli/wiki/Getting-Started)
