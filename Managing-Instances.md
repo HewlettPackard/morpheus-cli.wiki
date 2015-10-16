@@ -69,3 +69,7 @@ $ morpheus instances delenv INSTANCE NAME
 ```
 
 **NOTE**: Containers must be restarted for new environment variables to be applied. Be sure to run a restart of the instance after you are done manipulating the environment.
+
+## Creating Instances
+
+The CLI makes it very easy to add new instances into the environment. There are still features being added here for container specific configuration but most of this is operational. The first step is to ensure an active Server group is selected within your cli. To do so simply execute `morpheus groups list` then select a group using `morpheus groups use "My group name"`.
