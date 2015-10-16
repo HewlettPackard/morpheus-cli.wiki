@@ -15,3 +15,8 @@ gem install morpheus-cli
 ## Guides
 
 * [Getting Started](/gomorpheus/morpheus-cli/wiki/Getting-Started)
+* [Managing Instances](/gomorpheus/morpheus-cli/wiki/Managing-Instances)
+* Managing Apps
+* Managing Servers
+* Managing Server Groups
+* Managing Clouds / Zones
