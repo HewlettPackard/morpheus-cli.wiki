@@ -72,4 +72,56 @@ $ morpheus instances delenv INSTANCE NAME
 
 ## Creating Instances
 
-The CLI makes it very easy to add new instances into the environment. There are still features being added here for container specific configuration but most of this is operational. The first step is to ensure an active Server group is selected within your cli. To do so simply execute `morpheus groups list` then select a group using `morpheus groups use "My group name"`.
+The CLI makes it very easy to add new instances into the environment. There are still features being added here for container specific configuration but most of this is operational. The first step is to ensure an active Server group is selected within your cli. To do so simply execute 
+
+```bash
+$ morpheus groups list
+``` 
+
+then select a group using:
+
+```bash
+$ morpheus groups use "My group name"
+```
+
+Now we are ready to create an instance. There are several different instance types available to choose from. We add a shorthand code to make it easy to  provision these without having to type the full formal name of the instance type. You can get a list of instance types from the catalog by executing:
+
+```bash
+$ morpheus instance-types list
+```
+
+This will list all items in the catalog as well as their known configuration options. The shorthand name will be in parenthesis.
+
+Lets start by creating a node.js instance.
+
+```bash
+$ morpheus instances add "My node app" node
+
+Configurations: 
+  1) Single Node (node-4.0.0-single)
+Selection: 1
+
+Select a Plan: 
+  1) Memory: 128MB Storage: 1GB
+  2) Memory: 256MB Storage: 3GB
+  3) Memory: 512MB Storage: 5GB
+  4) Memory: 1GB Storage: 10GB
+  5) Memory: 2GB Storage: 20GB
+  6) Memory: 4GB Storage: 40GB
+  7) Memory: 8GB Storage: 80GB
+  8) Memory: 16GB Storage: 160GB
+Selection: 1
+
+```
+
+Thats it now we have created a new node js app. If you did mysql you would get prompted for some additional configuration information. We are actively working to make these selections all from the main command line as well and some of them are already.
+
+## Removing Instances
+
+Removing morpheus instances is also fairly simple.
+
+```bash
+$ morpheus instances remove "My node appp"
+```
+
+**NOTE**: As of appliance version 2.1.9 a delete issue has been discovered with the CLI and API. We should have this resolved in the next release cycle `2.2.x`
