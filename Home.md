@@ -1,0 +1,17 @@
+# Morpheus CLI
+
+The Morpheus CLI provides command line calls to your Morpheus account (either cloud service or local appliance) that allows you to easily manage your environment and application. 
+
+**NOTE**: There are still things to be done as the CLI is relatively new and suggestions are most welcome.
+
+## Installation
+
+The Morpheus CLI is built on Ruby at the moment and requires at least Ruby 1.9.2.
+
+```bash
+gem install morpheus-cli
+```
+
+## Guides
+
+* [Getting Started]()
