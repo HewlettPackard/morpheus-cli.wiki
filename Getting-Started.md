@@ -81,7 +81,7 @@ Commands:
 	virtual-images
 	library
 	version
-	```
+```
 	
 	As you can see the cli is split into sections. Each of. these sections has subcommands available for performing certain actions. For example lets look at `morpheus instances`
 	
@@ -103,6 +103,7 @@ morpheus> groups list
 
 Morpheus Groups
 ==================
+
 
 =  Automation - denver
 => Demo - Multi
@@ -158,8 +159,9 @@ Usage: morpheus instances add TYPE NAME
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
 
+```
 
-
+```
 morpheus> instances add ubuntu MyInstanceName -c "San Mateo Vmware" 
 
 morpheus> instances add ubuntu -c "San Mateo Vmware" dre-test
@@ -230,9 +232,7 @@ Options
  * Resources / David [resgroup-2158]
  * Resources / David / Macbook [resgroup-2160]
 
-
 Resource Pool ['?' for options]: resgroup-2160
-
 ```
 
 As can be seen in the example above, the CLI nicely prompts the user for input on required options for provisioning this particular instance type within this particular cloud. It provides capabilities of adding multiple disks and multiple networks in this scenario. It is also posslbe to skip these prompts and provision everything via one command line syntax by using the `-O optionName=value` syntax:
