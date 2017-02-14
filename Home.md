@@ -6,7 +6,7 @@ The Morpheus CLI provides command line calls to your Morpheus account (either cl
 
 ## Installation
 
-The Morpheus CLI is built on Ruby at the moment and requires at least Ruby 1.9.2.
+The Morpheus CLI is built on Ruby at the moment and requires at least Ruby 2.0.0.
 
 ```bash
 gem install morpheus-cli
