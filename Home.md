@@ -12,6 +12,8 @@ The Morpheus CLI is built on Ruby at the moment and requires at least Ruby 1.9.2
 gem install morpheus-cli
 ```
 
+**Windows Guide:** [Installing on Windows](/gomorpheus/morpheus-cli/wiki/installing-on-windows)
+
 ## Guides
 
 * [Getting Started](/gomorpheus/morpheus-cli/wiki/Getting-Started)
