@@ -25,7 +25,7 @@ When you are done using an alias, you may remove it with the **alias remove** co
 morpheus alias remove my-instances
 ```
 
-Your aliases are also available inside the [Morpheus Shell](#Shell)
+Your aliases are also available inside the [Morpheus Shell](Shell)
 
 ```bash
 morpheus shell

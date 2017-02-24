@@ -14,7 +14,7 @@ Now you may run all the available commands like so:
 morpheus> clouds list
 ```
 
-You may define an [Alias](#Alias) within a shell, which will persist through subsequent shells.
+You may define an [Alias](Alias) within a shell, which will persist through subsequent shells.
 
 ```bash
 morpheus shell
