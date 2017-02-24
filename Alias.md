@@ -32,4 +32,49 @@ morpheus shell
 morpheus> my-instances
 ```
 
+You can use ```alias list``` to see which aliases you have configured.
+```bash
+morpheus> alias list
+Found 3 aliases
+aliases='alias list'
+c='clouds'
+g='groups'
+```
+
+It is also possible for an alias to invoke another alias, like this:
+
+```bash
+morpheus> alias foo='instances list -s test -m 100'
+registered alias 'foo'
+morpheus> alias bar='foo --json'
+registered alias 'bar'
+morpheus> foo
+
+Morpheus Instances - Search: test
+==================
+
+
+No instances found.
+
+
+morpheus> bar
+{
+  "instances": [
+
+  ],
+  "stats": {
+  },
+  "loadBalancers": [
+
+  ],
+  "meta": {
+    "offset": 0,
+    "max": "100",
+    "size": 0,
+    "total": 0
+  }
+}
+morpheus> 
+```
+
 This is a brief tour of aliases.  They may become even more powerful in the future.
