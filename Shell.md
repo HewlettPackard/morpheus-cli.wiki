@@ -22,7 +22,7 @@ morpheus> alias restart-711='instances restart "My Test Instance"'
 morpheus> restart-711
 morpheus> exit
 morpheus shell
-restart-711
+morpheus> restart-711
 ```
 
 That's all there is to it!
