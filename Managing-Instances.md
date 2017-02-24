@@ -36,7 +36,6 @@ You may view the current usage statistics for an instance
 
 ```bash
 morpheus instances stats 23
-```
 
 Instance Stats: testredis1 (Redis)
 ==================
@@ -46,7 +45,7 @@ Status: RUNNING
 Memory:   [||                                                ]  2.42%       6.20 MiB / 256.00 MiB     
 Storage:  [|||||||                                           ] 12.41%     254.08 MiB / 2.00 GiB       
 CPU:      [|                                                 ]  0.12%
-
+```
 
 
 To get the output as JSON instead, use `--json`
