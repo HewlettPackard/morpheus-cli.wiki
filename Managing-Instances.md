@@ -32,9 +32,11 @@ You may pass the instance ID in place of NAME
 morpheus instances restart 73
 ```
 
-You may fetch the current usage statistics from the perspective of memory, storage and cpu from an instance:
+You may view the current usage statistics for an instance
 
+```bash
 morpheus instances stats 23
+```
 
 Instance Stats: testredis1 (Redis)
 ==================
@@ -45,17 +47,7 @@ Memory:   [||                                                ]  2.42%       6.20
 Storage:  [|||||||                                           ] 12.41%     254.08 MiB / 2.00 GiB       
 CPU:      [|                                                 ]  0.12%
 
-For a more terse output, use `--brief`
 
-```bash
-morpheus instances stats "V1 - Redis" --brief
-
-V1 - Redis (Redis)
-==================
-
-Memory: 	134.28 MiB / 512.00 MiB
-Storage: 	99.77 MiB / 1.95 GiB
-```
 
 To get the output as JSON instead, use `--json`
 
