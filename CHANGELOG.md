@@ -8,8 +8,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 
-* [Morpheus Shell](Morpheus Shell)
-* [Morpheus Alias](Morpheus Alias)
+* [Morpheus Shell](Shell)
+* [Morpheus Alias](Alias)
 * Many other enhancements
 * Much improved help documentation
 

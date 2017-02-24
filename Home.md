@@ -23,3 +23,8 @@ gem install morpheus-cli
 * Managing Servers
 * Managing Server Groups
 * Managing Clouds / Zones
+
+
+## Recent changes
+
+See the [Change Log](CHANGELOG).
