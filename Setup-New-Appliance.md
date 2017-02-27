@@ -49,6 +49,7 @@ Initializing the appliance...
 
 You have successfully setup the appliance.
 You are now logged in as the System Admin jdickson.
+
 Would you like to apply your License Key now? (yes/no) [yes]:    
 License Key: <your key>
 
