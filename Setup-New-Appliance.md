@@ -11,7 +11,6 @@ Now, use the `remote setup` command to walk you through setting up your applianc
 
 ```bash
 morpheus remote setup
-morpheus> remote setup
 
 Morpheus Appliance Setup
 ==================
