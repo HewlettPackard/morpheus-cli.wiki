@@ -10,7 +10,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 * Renamed the subcommand `details` to `get` for all commands. Use `hosts get "myhost"` instead of `hosts details "myhost"`
 * Prettier usage stats for `instances get`, `hosts get` and `apps get`
-* Display more information about `groups` and `clouds`  ie. Clouds assigned to group
+* Display more information about `groups` and `clouds`  ie. Clouds assigned to group, # of Hosts
 * Added `groups add-cloud` and `groups remove cloud` for managing which clouds are assigned to a group
 * Added new `instances` commands `suspend`, `eject`, `console` and `status-check`
 * Environment Variable configuration for `instances add`
