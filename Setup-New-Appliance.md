@@ -11,7 +11,11 @@ Now, use the `remote setup` command to walk you through setting up your applianc
 
 ```bash
 morpheus remote setup
+```
 
+This will prompt you for all the settings required to initialize the appliance, and then log you as the new master System Admin user.
+
+```bash
 Morpheus Appliance Setup
 ==================
 
