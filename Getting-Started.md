@@ -19,7 +19,7 @@ There are several commands available when dealing with configuration of remote a
 
 ## Getting Started
 
-To get started with the morpheus cli its helpful to use the shell feature (`morpheus shell`). The shell provides a handy shell with history and some  autocomplete features for learning to use it. All commands mentioned prefixed with `morpheus` can be omitted since we are in shell mode.
+To get started with the morpheus cli its helpful to use `morpheus shell`. The [shell](Shell) provides a handy shell with history and some  autocomplete features for learning to use it. All commands mentioned prefixed with `morpheus` can be omitted since we are in shell mode.
 
 To confirm that we are hooked into the appliance properly lets check our authentication information:
 
