@@ -45,9 +45,7 @@ It is also possible for an alias to invoke another alias, like this:
 
 ```bash
 morpheus> alias foo='instances list -s test -m 100'
-registered alias 'foo'
 morpheus> alias bar='foo --json'
-registered alias 'bar'
 morpheus> foo
 
 Morpheus Instances - Search: test
