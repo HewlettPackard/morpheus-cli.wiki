@@ -8,7 +8,6 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 
-* Make `list` the default subcommand for many commands. Now `hosts` can be used in place of `hosts list`
 * Renamed the subcommand `details` to `get` for all commands. Use `hosts get "myhost"` instead of `hosts details "myhost"`
 * Added new `instances` commands `suspend`, `eject`, `console` and `status-check`
 * Environment Variable configuration for `instances add`
