@@ -26,10 +26,27 @@ morpheus> help
 
 **CTRL + R can be used to search for available commands and previously executed commands.**
 
+**The ↑ and ↓ arrow keys can be used to navigate through the shell history**
+
 To see a list of all the commands you've executed in a shell, use `history`
 
 ```bash
 morpheus> history
+Last 4 commands
+  1  flush-history
+  2  groups list
+  3  clouds list
+  4  instances list
+```
+
+Historical commands can be executed by prefixing the command number with `!`
+```bash
+morpheus> !2
+```
+
+And again, just like bash, you can re-execute the last command with `!!`
+```bash
+morpheus> !!
 ```
 
 The `flush-history` command can be used to delete the shell history.
