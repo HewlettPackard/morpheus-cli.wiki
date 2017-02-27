@@ -22,11 +22,11 @@ To see the list of all available commands, use `help`
 morpheus> help
 ```
 
-**TAB can be used to auto-complete the name of a command or any aliases you've defined.**
+**TAB** can be used to auto-complete the name of a command or any aliases you've defined.
 
-**CTRL + R can be used to search for available commands and previously executed commands.**
+**CTRL + R** can be used to search for available commands and previously executed commands.
 
-**The ↑ and ↓ arrow keys can be used to navigate through the shell history**
+The **↑** and **↓** arrow keys can be used to navigate through the shell history.
 
 To see a list of all the commands you've executed in a shell, use `history`
 
