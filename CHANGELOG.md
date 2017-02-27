@@ -13,7 +13,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Environment Variable configuration for `instances add`
 * New options `--copies` and `--layout-size` for `instances add`
 * Description, Environment, Tags options for `instances add`
-* Added `remote setup` to provide appliance initialization
+* Added `remote setup` to (Setup New Appliance)[Setup-New-Appliance]
 * Support for the `-r` `--remote` option on just about every command.
 * Added `virtual-images` command for Virtual Image management.
 * Better [Morpheus Shell](Shell) performance and functionality
