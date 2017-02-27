@@ -21,4 +21,4 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Added [Morpheus Alias](Alias)
 * Improved option parsing for all commands.  e.g.  [name] argument may appear before or after option switches
 * Improved help documentation for all commands
-
+* Make `list` the default subcommand for many commands. Now `hosts` can be used in place of `hosts list`.  This is experimental, and may be removed in 2.10.2
