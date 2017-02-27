@@ -8,12 +8,17 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 
-* [Morpheus Shell](Shell)
-* [Morpheus Alias](Alias)
-* Many other enhancements
-* Much improved help documentation
+* Make `list` the default subcommand for many commands. Now `hosts` can be used in place of `hosts list`
+* Renamed the subcommand `details` to `get` for all commands. Use `hosts get "myhost"` instead of `hosts details "myhost"`
+* Added new `instances` commands `suspend`, `eject`, `console` and `status-check`
+* Environment Variable configuration for `instances add`
+* New options `--copies` and `--layout-size` for `instances add`
+* Description, Environment, Tags options for `instances add`
+* Added `remote setup` to provide appliance initialization
+* Support for the `-r` `--remote` option on just about every command.
+* Better [Morpheus Shell](Shell) performance and functionality
+* Execute multiple commands at once in a shell ie. `morpheus> instances get 1; instances get 2`
+* Added [Morpheus Alias](Alias)
+* Improved option parsing for all commands.  e.g.  [name] argument may appear before or after option switches
+* Improved help documentation for all commands
 
-
-### Bug fixes
-
-**too many to mention**
