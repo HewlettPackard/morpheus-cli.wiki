@@ -15,6 +15,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Description, Environment, Tags options for `instances add`
 * Added `remote setup` to provide appliance initialization
 * Support for the `-r` `--remote` option on just about every command.
+* Added `virtual-images` command for Virtual Image management.
 * Better [Morpheus Shell](Shell) performance and functionality
 * Execute multiple commands at once in a shell ie. `morpheus> instances get 1; instances get 2`
 * Added [Morpheus Alias](Alias)
