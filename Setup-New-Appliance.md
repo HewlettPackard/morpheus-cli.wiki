@@ -32,8 +32,8 @@ Create Master User
 
 First Name (optional): 
 Last Name (optional): 
-Username: jdickson
-Email: sdfsf@sdfsfd.com
+Username: james
+Email: james@morpheusdata.com
 Password: 
 Confirm Password: 
 
@@ -48,7 +48,7 @@ Enable Logs (yes/no) [yes]:
 Initializing the appliance...
 
 You have successfully setup the appliance.
-You are now logged in as the System Admin jdickson.
+You are now logged in as the System Admin james.
 
 Would you like to apply your License Key now? (yes/no) [yes]:    
 License Key: <your key>
