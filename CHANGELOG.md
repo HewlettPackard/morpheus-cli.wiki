@@ -20,7 +20,6 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Support for the `-r` `--remote` option on just about every command
 * Added `virtual-images` command for Virtual Image management
 * Better [Morpheus Shell](Shell) performance and functionality
-* Execute multiple commands at once in a shell ie. `morpheus> instances get 1; instances get 2`
 * Added [Morpheus Alias](Alias)
 * Improved option parsing for all commands.  e.g.  [name] argument may appear before or after option switches
 * Improved help documentation for all commands
