@@ -11,7 +11,34 @@ morpheus shell
 Now you may run all the available commands like so:
 
 ```bash
+morpheus> remote use qa
+morpheus> login
 morpheus> clouds list
+```
+
+To see the list of all available commands, use `help`
+
+```bash
+morpheus> help
+```
+
+**TAB can be used to auto-complete the name of a command or any aliases you've defined.**
+
+**CTRL + R can be used to search for available commands and previously executed commands.**
+
+To see a list of all the commands you've executed in a shell, use `history`
+
+```bash
+morpheus> history
+```
+
+The `flush-history` command can be used to delete the shell history.
+
+
+It is possible to execute multiple commands sequentially inside a shell, like this:
+
+```bash
+morpheus> instances stats 7; instances stats 8; instances stats 9
 ```
 
 You may define an [Alias](Alias) within a shell, which will persist through subsequent shells.
@@ -25,4 +52,7 @@ morpheus shell
 morpheus> restart-711
 ```
 
-That's all there is to it!
+To exit a shell, use `exit`
+```bash
+morpheus> exit
+```
