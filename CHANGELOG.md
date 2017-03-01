@@ -12,11 +12,11 @@ Backwards compatability with older appliances should be preserved in most cases.
 * 
 ### Enhancements
 
-* Proper .morpheusrc file support for the shell.  You can put any morpheus command in here now.
-* Support for .morpheus_profile and disabling it with the --noprofile option.
-* Aliases need to be exported, which stores them in the .morpheus_profile file.
+* Proper `.morpheusrc` file support for the shell.  You can put any morpheus command in here now.
+* Support for `.morpheus_profile` and disabling it with the `--noprofile` option.
+* Aliases need to be exported with `-e` or `alias export`, which stores them in the .morpheus_profile file.
 * new script commands: source, echo, ssl-verification, coloring, log-level
-* The --debug option now prints every API request that morpheus makes, and http response code. You can also turn this on all the time automatically in your .morpheus_profile with ```log-level debug```
+* The `--debug` option now prints every API request that morpheus makes, and http response code. You can also turn this on all the time automatically in your .morpheus_profile with `log-level debug`
 
 ## 2.10.1
 
