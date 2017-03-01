@@ -23,7 +23,7 @@
 
 ## GLOBAL OPTIONS
 
-    The `morpheus` supports a few global options.
+    Morpheus supports a few global options.
 
 Options:
 
