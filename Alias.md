@@ -27,8 +27,9 @@ morpheus> alias my-other-instances='clouds list -c "Other Cloud"' -e
 ```
 
 Or use `alias export` to export any number of aliases
+
 ```bash
-morpheus> alias export my-instances my-other-instances`
+morpheus> alias export my-instances my-other-instances
 ```
 
 To have an alias always available, just define it in your *.morpheus_profile* or *.morpheusrc* scripts.
@@ -53,6 +54,7 @@ morpheus> my-instances
 ```
 
 You can use ```alias list``` to see which aliases you have configured.
+
 ```bash
 morpheus> alias list
 Found 3 aliases
@@ -71,9 +73,7 @@ morpheus> foo
 Morpheus Instances - Search: test
 ==================
 
-
 No instances found.
-
 
 morpheus> bar
 {
