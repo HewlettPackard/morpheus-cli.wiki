@@ -1,31 +1,51 @@
 The CLI provides a command called **alias** that allows you to save morpheus commands and re-run them later by a familiar, easy to remember, name.
 
 
-## Creating an alias
+## Creating an alias within a shell
 
 ```bash
-morpheus alias my-instances='instances list -c "My Cloud"'
+morpheus> alias my-instances='instances list -c "My Cloud"'
 ```
 
 Then you can run the following
 
 ```bash
-morpheus my-instances
+morpheus> my-instances
 ```
 
 You may also append arguments to your alias.
 
 ```bash
-morpheus my-instances --json
+morpheus> my-instances --json
 ```
 
-When you are done using an alias, you may remove it with the **alias remove** command.
+Aliases can be exported for use in subsequent shells. 
+
+Include the `-e` option when creating it to export an alias
+```bash
+morpheus> alias my-other-instances='clouds list -c "Other Cloud"' -e
+```
+
+Or use `alias export` to export any number of aliases
+```bash
+morpheus> alias export my-instances my-other-instances`
+```
+
+To have an alias always available, just define it in your *.morpheus_profile* or *.morpheusrc* scripts.
+
+Any aliases you define in *.morpheus_profile* will be available when `morpheus` starts.
+
+Any aliases defined in .morpheusrc will be made available whenever an interactive `morpheus shell` starts.
+
+**Note:** Exported aliases are stored at the bottom of your *.morpheus_profile*, any modifications below that section will be lost.  Put your script above it.
+
+When you are done using an exported alias, you may remove it with the `alias remove` command.
 
 ```bash
-morpheus alias remove my-instances
+morpheus> alias remove my-instances
 ```
 
-Your aliases are also available inside the [Morpheus Shell](Shell)
+Your exported aliases are made available inside the [Morpheus Shell](Shell)
 
 ```bash
 morpheus shell
@@ -75,4 +95,4 @@ morpheus> bar
 morpheus> 
 ```
 
-This is a brief tour of aliases.  They may become even more powerful in the future.
+That's all there is to it!
