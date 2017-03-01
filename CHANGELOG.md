@@ -4,6 +4,19 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 2.10.2
+
+### Fixes
+* Fix a bug seen with Azure provisioning.
+* Fix shell --insecure not working
+* 
+### Enhancements
+
+* Proper .morpheusrc file support for the shell.  You can put any morpheus command in here now.
+* Support for .morpheus_profile and disabling it with the --noprofile option.
+* Aliases need to be exported, which stores them in the .morpheus_profile file.
+* new script commands: source, echo, ssl-verification, coloring, log-level
+
 ## 2.10.1
 
 ### Enhancements
