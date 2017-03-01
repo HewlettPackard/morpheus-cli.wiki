@@ -25,14 +25,25 @@
 
     Morpheus supports a few global options.
 
-Options:
-
     -v, --version                    Print the version.
         --noprofile                  Do not read and execute the personal initialization script .morpheus_profile
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
-       
+
+## COMMON OPTIONS
+
+    There are some common options that many commands support. They work the same way for each command.
+
+    -O, --option OPTION              Option value in the format -O var="value" (deprecated soon in favor of first class options)
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate       
+    -y, --yes                        Auto confirm, skip any 'Are you sure?' confirmations.
+    -r, --quiet                      No Output, when successful.
+
 ## MORPHEUS COMMANDS
 
     We divide morpheus into commands.  
