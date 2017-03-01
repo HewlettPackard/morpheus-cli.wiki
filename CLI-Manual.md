@@ -62,28 +62,29 @@ Manage Accounts
 
 Create a new account.
 
-Usage: 
-
-    morpheus accounts add [options]
-
-Options:
-
+```
+Usage: morpheus accounts add [options]
+        --name VALUE                 Name
+        --description VALUE          Description (optional)
+        --role VALUE                 Base Role (optional)
+        --currency VALUE             Currency (optional)
+        --instanceLimits.maxStorage VALUE
+                                     Max Storage (bytes) (optional)
+        --instanceLimits.maxMemory VALUE
+                                     Max Memory (bytes) (optional)
+        --instanceLimits.maxCpu VALUE
+                                     CPU Count (optional)
+Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
-
-Additional Options with -O:
-
-    * Name [-O name=] - 
-    * Description [-O description=] - 
-    * Base Role [-O role=] - 
-    * Currency [-O currency=] - 
-    * Max Storage (bytes) [-O instanceLimits.maxStorage=] - 
-    * Max Memory (bytes) [-O instanceLimits.maxMemory=] - 
-    * CPU Count [-O instanceLimits.maxCpu=] - 
+```
 
 #### accounts get
 
