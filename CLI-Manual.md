@@ -58,6 +58,16 @@
 
 Manage Accounts
 
+```
+Usage: morpheus accounts [command] [options]
+Commands:
+    add
+    get
+    list
+    remove
+    update
+```
+
 #### accounts add
 
 Create a new account.
@@ -94,24 +104,1182 @@ Display information about an account
 
 Display a list of the accounts
 
+```
+Usage: morpheus accounts list
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 #### accounts remove
        
 Delete an account.
 
+```
+Usage: morpheus accounts remove [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 #### accounts update
 
-    Update an account.
+Update an account.
 
-#### accounts list
+```
+Usage: morpheus accounts update [name] [options]
+        --name VALUE                 Name
+        --description VALUE          Description (optional)
+        --role VALUE                 Base Role (optional)
+        --currency VALUE             Currency (optional)
+        --instanceLimits.maxStorage VALUE
+                                     Max Storage (bytes) (optional)
+        --instanceLimits.maxMemory VALUE
+                                     Max Memory (bytes) (optional)
+        --instanceLimits.maxCpu VALUE
+                                     CPU Count (optional)
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
 
 ### alias
+
+For more information, see the [Alias](Alias) guide.
+
+```
+Usage: morpheus alias [name]='[command]'
+    -e, --export                     Export this alias to your .morpheus_profile for future use
+    -h, --help                       Prints this help
+Commands:
+    add
+    export
+    list
+    remove
+This defines an alias of a command.
+The [name] should be a one word.
+The [command] must be quoted if it is more than one word.
+The [command] may include multiple commands, semicolon delimited.
+Aliases can be exported for future use with the -e option.
+You can use just `alias` instead of `alias add`.
+For more information, see https://github.com/gomorpheus/morpheus-cli/wiki/Alias
+```
+
+#### alias add
+
+use [alias](#alias) instead
+
+#### alias export
+
+```
+Usage: morpheus alias export [alias] [alias2] [alias3]
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Export an alias, saving it to your .morpheus_profile for future use
+```
+
+#### alias list
+
+```
+Usage: morpheus alias list
+    -f, --format FORMAT              The format for the output: export, json, friendly (default).
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This outputs a list of your defined aliases.
+```
+
+#### alias remove
+
+```
+Usage: morpheus alias remove [alias1] [alias2]
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This is how you remove alias definitions from your .morpheus_profile
+```
+
 ### app-templates
+
+Manage app templates.
+
+```
+Usage: morpheus app-templates [command] [options]
+Commands:
+    add
+    add-instance
+    available-tiers
+    available-types
+    connect-tiers
+    get
+    list
+    remove
+    remove-instance
+    update
+```
+
+#### app-templates add
+
+```
+Usage: morpheus app-templates add
+        --name VALUE                 Name
+    -g, --group GROUP                Group Name or ID
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates add-instance
+
+```
+Usage: morpheus app-templates add-instance [name] [tier] [instance-type]
+Common options:
+    -j, --json                       JSON Output
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates available-tiers
+
+```
+Usage: morpheus [options]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates available-types
+
+```
+Usage: morpheus app-templates available-types
+Common options:
+    -j, --json                       JSON Output
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates connect-tiers
+
+```
+Usage: morpheus app-templates connect-tiers [name] [tier1] [tier2]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates get
+
+```
+Usage: morpheus app-templates get [name]
+    -c, --config                     Display Config Data
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates list
+
+```
+Usage: morpheus app-templates list
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates remove
+
+```
+Usage: morpheus app-templates remove [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates remove-instance
+
+```
+Usage: morpheus app-templates remove-instance [name] [instance-id]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### app-templates update
+
+```
+Usage: morpheus app-templates update [name] [options]
+        --name VALUE                 Name (optional)
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help                    Prints this help
+```
+
+
 ### apps
+
+Manage apps
+
+```
+Usage: morpheus apps [command] [options]
+Commands:
+    add
+    add-instance
+    apply-security-groups
+    firewall-disable
+    firewall-enable
+    get
+    list
+    logs
+    remove
+    remove-instance
+    security-groups
+    update
+```
+
+#### apps add
+
+```
+Usage: morpheus apps add [name]
+        --name VALUE                 Name
+        --description VALUE          Description (optional)
+    -g, --group GROUP                Group Name or ID
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps add-instance
+
+```
+Usage: morpheus apps add-instance [name] [instance] [tier]
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps apply-security-groups
+
+```
+Usage: morpheus apps apply-security-groups [name] [--clear] [-s]
+    -c, --clear                      Clear all security groups
+    -s, --secgroups SECGROUPS        Apply the specified comma separated security group ids
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps firewall-disable
+
+```
+Usage: morpheus apps firewall-disable [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps firewall-enable
+
+```
+Usage: morpheus apps firewall-enable [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps get
+
+```
+Usage: morpheus apps get [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps list
+
+```
+Usage: morpheus apps list
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps logs
+
+```
+Usage: morpheus apps logs [name]
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps remove
+
+```
+Usage: morpheus apps remove [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -y, --yes                        Auto Confirm
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps remove-instance
+
+```
+Usage: morpheus apps remove-instance [name] [instance]
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps security-groups
+
+```
+Usage: morpheus apps security-groups [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### apps update
+
+```
+Usage: morpheus apps update [name]
+        --name VALUE                 Name (optional)
+        --description VALUE          Description (optional)
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### clouds
+
+Manage clouds
+
+```
+```
+
+#### clouds add
+
+```
+Usage: morpheus clouds add [name] --group GROUP --type TYPE
+    -g, --group GROUP                Group Name
+    -t, --type TYPE                  Cloud Type
+        --description DESCRIPTION    Description (optional)
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds apply-security-groups
+
+```
+Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
+    -c, --clear                      Clear all security groups
+    -s, --secgroups SECGROUPS        Apply the specified comma separated security group ids
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds firewall-disable
+
+```
+Usage: morpheus clouds firewall-disable [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds firewall-enable
+
+```
+Usage: morpheus clouds firewall-enable [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+
+#### clouds get
+
+```
+Usage: morpheus clouds get [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds list
+
+```
+Usage: morpheus clouds list
+    -g, --group GROUP                Group Name
+    -t, --type TYPE                  Cloud Type
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds remove
+
+```
+Usage: morpheus clouds remove [name]
+    -f, --force                      Force Remove
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds security-groups
+
+```
+Usage: morpheus clouds security-groups [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds types
+
+```
+Usage: morpheus clouds types
+    -g, --group GROUP                Group Name
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### clouds update
+
+```
+Usage: morpheus clouds update [name] [options]
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
 ### deploy
+
+Deploy needs further documentation.
+
+```
+Usage: morpheus deploy [environment]
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Deploy to an environment using the morpheus.yml file, located in the working directory.
+```
+
 ### deployments
+
+```
+Usage: morpheus deployments [command] [options]
+Commands:
+    add
+    list
+    remove
+    update
+    versions
+```
+
+#### deployments add
+
+```
+Usage: morpheus deployments add [name]
+        --description DESCRIPTION    Description
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### deployments list
+
+```
+Usage: morpheus deployments list
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### deployments remove
+
+```
+Usage: morpheus deployments remove [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### deployments update
+
+```
+Usage: morpheus deployments update [name] [options]
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### deployments versions
+
+```
+Usage: morpheus deployments versions [name] versions
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### groups
+
+Manage groups
+
+```
+Usage: morpheus groups [command] [options]
+Commands:
+    add
+    add-cloud
+    current
+    get
+    list
+    remove
+    remove-cloud
+    unuse
+    update
+    use
+```
+
+#### groups add
+
+```
+Usage: morpheus groups [command] [options]
+Commands:
+    add
+    add-cloud
+    current
+    get
+    list
+    remove
+    remove-cloud
+    unuse
+    update
+    use
+morpheus> groups add -h
+Usage: morpheus groups add [name]
+        --name VALUE                 Name
+        --code VALUE                 Code (optional)
+        --location VALUE             Location (optional)
+        --use                        Make this the current active group
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Create a new group.
+```
+
+#### groups add-cloud
+
+```
+Usage: morpheus groups add-cloud [name] CLOUD
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Add a cloud to a group.
+```
+
+#### groups current
+
+```
+Usage: morpheus groups current
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Prints the name of the current active group
+```
+
+#### groups get
+
+```
+Usage: morpheus groups get [name]
+Common options:
+    -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This outputs details about a specific group.
+```
+
+#### groups list
+
+```
+Usage: morpheus groups list
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This outputs a paginated list of groups.
+```
+
+#### groups remove
+
+```
+Usage: morpheus groups remove [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -y, --yes                        Auto Confirm
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Delete a group.
+```
+
+#### groups remove-cloud
+
+```
+Usage: morpheus groups remove-cloud [name] CLOUD
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Remove a cloud from a group.
+```
+
+#### groups unuse
+
+```
+Usage: morpheus groups unuse
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This will clear the current active group.
+You will be prompted for a Group during provisioning.
+
+Update an existing group.
+```
+
+#### groups update
+
+```
+Usage: morpheus groups update [name] [options]
+        --name VALUE                 Name (optional)
+        --code VALUE                 Code (optional)
+        --location VALUE             Location (optional)
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### groups use
+
+```
+Usage: morpheus groups use [name]
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This sets the active group.
+The active group will be auto-selected for use during provisioning.
+You can still use the --group option to override this.
+```
+
 ### hosts
+
+Manage hosts (servers).
+
+```
+Usage: morpheus hosts [command] [options]
+Commands:
+    add
+    get
+    list
+    logs
+    make-managed
+    remove
+    resize
+    run-workflow
+    server-types
+    start
+    stats
+    stop
+    upgrade-agent
+```
+
+#### hosts add
+
+```
+Usage: morpheus hosts add [cloud] [name]
+    -g, --group GROUP                Group Name or ID
+    -c, --cloud CLOUD                Cloud Name or ID
+    -t, --type TYPE                  Server Type Code
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts get
+
+```
+Usage: morpheus hosts get [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts list
+
+```
+Usage: morpheus hosts list
+    -g, --group GROUP                Group Name or ID
+    -c, --cloud CLOUD                Cloud Name or ID
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts logs
+
+```
+Usage: morpheus hosts logs [name]
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts make-managed
+
+todo: implement and document this
+
+```
+ 
+```
+
+#### hosts remove
+
+```
+Usage: morpheus hosts remove [name] [-f] [-S]
+    -f, --force                      Force Remove
+    -S, --skip-remove-infrastructure Skip removal of underlying cloud infrastructure
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts resize
+
+```
+Usage: morpheus hosts resize [name]
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts run-workflow
+
+```
+Usage: morpheus hosts run-workflow [name] [workflow]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts server-types
+
+```
+Usage: morpheus hosts server-types [cloud]
+Common options:
+    -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts start
+
+```
+Usage: morpheus hosts start [name]
+Common options:
+    -j, --json                       JSON Output
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts stats
+
+```
+Usage: morpheus hosts stats [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts stop
+
+```
+Usage: morpheus hosts stop [name]
+Common options:
+    -j, --json                       JSON Output
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### hosts upgrade-agent
+
+```
+Usage: morpheus hosts upgrade-agent [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### instance-types
 ### instances
 ### key-pairs
@@ -123,16 +1291,616 @@ Delete an account.
 ### remote
 ### roles
 ### security-group-rules
+
 ### security-groups
+
+Manage security groups
+
+```
+Usage: morpheus security-groups [command] [options]
+Commands:
+    add
+    get
+    list
+    remove
+    unuse
+    use
+```
+
+#### security-groups add
+
+```
+Usage: morpheus security-groups add [name] [options]
+        --description Description    Description of the security group
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### security-groups get
+
+```
+Usage: morpheus security-groups get [id]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### security-groups list
+
+```
+Usage: morpheus security-groups list
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### security-groups remove
+
+```
+Usage: morpheus security-groups remove [id]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### security-groups unuse
+
+```
+Usage: morpheus security-groups use [id] [--none]
+        --none                       Do not use an active group.
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### security-groups use
+
+```
+Usage: morpheus security-groups use [id] [--none]
+        --none                       Do not use an active group.
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### shell
+
+The interactive morpheus shell.
+
+For more information, see the [Shell](Shell) guide.
+
+```
+Usage: morpheus shell
+        --norc                       Do not read and execute the personal initialization script .morpheusrc
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### tasks
+
+Manage tasks
+
+```
+Usage: morpheus tasks [command] [options]
+Commands:
+    add
+    get
+    list
+    remove
+    task-types
+    update
+```
+
+#### tasks add
+
+todo: document task type specific options
+```
+Usage: morpheus tasks add [name] -t TASK_TYPE
+    -t, --type TASK_TYPE             Task Type
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### tasks get
+
+```
+Usage: morpheus tasks get [task]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### tasks list
+
+```
+Usage: morpheus tasks list
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### tasks remove
+
+```
+Usage: morpheus tasks remove [task]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### tasks types
+
+```
+Usage: morpheus tasks task-types
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### tasks update
+
+todo: document task type specific options
+
+```
+Usage: morpheus tasks update [task] [options]
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### users
+
+Manage users
+
+```
+Usage: morpheus users [command] [options]
+Commands:
+    add
+    get
+    list
+    remove
+    update
+```
+
+#### users add
+
+```
+Usage: morpheus users add [options]
+        --firstName VALUE            First Name (optional)
+        --lastName VALUE             Last Name (optional)
+        --username VALUE             Username
+        --email VALUE                Email
+        --password VALUE             Password
+        --passwordConfirmation VALUE Confirm Password
+        --instanceLimits.maxStorage VALUE
+                                     Max Storage (bytes) (optional)
+        --instanceLimits.maxMemory VALUE
+                                     Max Memory (bytes) (optional)
+        --instanceLimits.maxCpu VALUE
+                                     CPU Count (optional)
+        --role VALUE                 Role (optional)
+Common options:
+    -a, --account ACCOUNT            Account Name
+    -A, --account-id ID              Account ID
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### users get
+
+```
+Usage: morpheus users get [username]
+        --feature-access             Display Feature Access
+        --all-access                 Display All Access Lists
+Common options:
+    -a, --account ACCOUNT            Account Name
+    -A, --account-id ID              Account ID
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+```
+
+#### users list
+
+```
+Usage: morpheus users list
+Common options:
+    -a, --account ACCOUNT            Account Name
+    -A, --account-id ID              Account ID
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### users remove
+
+```
+Usage: morpheus users remove [username]
+Common options:
+    -a, --account ACCOUNT            Account Name
+    -A, --account-id ID              Account ID
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### users update
+
+```
+Usage: morpheus users update [username] [options]
+        --firstName VALUE            First Name (optional)
+        --lastName VALUE             Last Name (optional)
+        --username VALUE             Username (optional)
+        --email VALUE                Email (optional)
+        --password VALUE             Password (optional)
+        --passwordConfirmation VALUE Confirm Password (optional)
+        --instanceLimits.maxStorage VALUE
+                                     Max Storage (bytes) (optional)
+        --instanceLimits.maxMemory VALUE
+                                     Max Memory (bytes) (optional)
+        --instanceLimits.maxCpu VALUE
+                                     CPU Count (optional)
+        --role VALUE                 Role (optional)
+Common options:
+    -a, --account ACCOUNT            Account Name
+    -A, --account-id ID              Account ID
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+
 ### version
+
+Print the morpheus CLI version that you are using. `morpheus version --short` is the same as `morpheus -v`
+
+```
+morpheus version
+    -v, --short                      Print only the client version number
+Common options:
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### virtual-images
+
+Manage virtual images
+
+```
+Usage: morpheus virtual-images [command] [options]
+Commands:
+    add
+    add-file
+    get
+    list
+    remove
+    remove-file
+    types
+    update
+```
+
+#### virtual-images add
+
+```
+Usage: morpheus virtual-images add [name] -t TYPE
+    -t, --type TYPE                  Virtual Image Type
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### virtual-images add-file
+
+```
+Usage: morpheus virtual-images add-file [name] [filepath]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### virtual-images get
+
+```
+Usage: morpheus virtual-images get [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### virtual-images list
+
+```
+Usage: morpheus virtual-images list
+    -t, --type IMAGE_TYPE            Image Type
+        --all                        All Images
+        --user                       User Images
+        --system                     System Images
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### virtual-images remove
+
+```
+Usage: morpheus virtual-images remove [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### virtual-images remove-file
+
+```
+Usage: morpheus virtual-images remove-file [name] [filename]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### virtual-images types
+
+```
+Usage: morpheus virtual-images types
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### virtual-images update
+
+```
+Usage: morpheus virtual-images update [name] [options]
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### whoami
+
+Get information about your current session
+
+```
+Usage: morpheus whoami [options]
+        --feature-access             Display Feature Access
+        --all-access                 Display All Access Lists
+Common options:
+    -j, --json                       JSON Output
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 ### workflows
 
+Manage workflows
 
+```
+Usage: morpheus workflows [command] [options]
+Commands:
+    add
+    get
+    list
+    remove
+    update
+```
+
+#### workflows add
+
+```
+Usage: morpheus workflows add [name] --tasks x,y,z
+        --tasks x,y,z                List of tasks to run in order
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### workflows get
+
+```
+Usage: morpheus workflows get [task]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### workflows list
+
+```
+Usage: morpheus workflows list
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### workflows remove
+
+```
+Usage: morpheus workflows remove [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### workflows update
+
+```
+Usage: morpheus workflows update [name] --tasks x,y,z
+        --tasks x,y,z                New list of tasks to run in order
+        --name NAME                  New name for workflow
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+morpheus> 
+
+```
 
 ## ENVIRONMENT VARIABLES
 
