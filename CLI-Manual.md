@@ -54,8 +54,8 @@
 
     The available commands and their options are also documented below.
 
-### accounts
 
+### accounts
 Manage Accounts
 
 ```
@@ -119,10 +119,11 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+
 ```
 
 #### accounts remove
-       
+
 Delete an account.
 
 ```
@@ -180,7 +181,7 @@ Commands:
     list
     remove
 This defines an alias of a command.
-The [name] should be a one word.
+The [name] should be a one word .
 The [command] must be quoted if it is more than one word.
 The [command] may include multiple commands, semicolon delimited.
 Aliases can be exported for future use with the -e option.
@@ -284,7 +285,7 @@ Common options:
 #### app-templates available-tiers
 
 ```
-Usage: morpheus [options]
+Usage: morpheus app-templates available-tiers
 Common options:
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -383,9 +384,8 @@ Common options:
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
-    -h, --help                       Prints this help                    Prints this help
+    -h, --help                       Prints this help
 ```
-
 
 ### apps
 
@@ -438,6 +438,7 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+
 ```
 
 #### apps apply-security-groups
@@ -476,6 +477,7 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+
 ```
 
 #### apps get
@@ -536,6 +538,7 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+
 ```
 
 #### apps remove-instance
@@ -550,6 +553,7 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+
 ```
 
 #### apps security-groups
@@ -585,6 +589,18 @@ Common options:
 Manage clouds
 
 ```
+Usage: morpheus clouds [command] [options]
+Commands:
+    add
+    apply-security-groups
+    firewall-disable
+    firewall-enable
+    get
+    list
+    remove
+    security-groups
+    types
+    update
 ```
 
 #### clouds add
@@ -649,7 +665,6 @@ Common options:
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
 ```
-
 
 #### clouds get
 
@@ -720,7 +735,6 @@ Common options:
 
 ```
 Usage: morpheus clouds types
-    -g, --group GROUP                Group Name
 Common options:
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -880,19 +894,6 @@ Commands:
 #### groups add
 
 ```
-Usage: morpheus groups [command] [options]
-Commands:
-    add
-    add-cloud
-    current
-    get
-    list
-    remove
-    remove-cloud
-    unuse
-    update
-    use
-morpheus> groups add -h
 Usage: morpheus groups add [name]
         --name VALUE                 Name
         --code VALUE                 Code (optional)
@@ -1019,8 +1020,6 @@ Common options:
 
 This will clear the current active group.
 You will be prompted for a Group during provisioning.
-
-Update an existing group.
 ```
 
 #### groups update
@@ -1040,6 +1039,8 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+
+Update an existing group.
 ```
 
 #### groups use
@@ -1128,12 +1129,6 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
-```
-
-#### hosts make-managed
-
-```
- source file: ./scripts/morpheus_master_help.script line: 40 command: hosts error: unexpected error - undefined method `make_managed' for #<Morpheus::Cli::Hosts:0x007fb1818a93c0>
 ```
 
 #### hosts remove
@@ -1254,7 +1249,6 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
- source file: ./scripts/morpheus_master_help.script line: 88 command: hosts error: exited non zero - exit
 ```
 
 ### instance-types
@@ -1334,7 +1328,6 @@ Commands:
     stop-service
     suspend
     update
-    upgrade
 ```
 
 #### instances add
@@ -1390,10 +1383,36 @@ Common options:
     -h, --help                       Prints this help
 ```
 
+#### instances backups
+
+```
+Usage: morpheus instances backups [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 #### instances clone
 
 ```
- source file: ./scripts/morpheus_master_help.script line: 144 command: instances error: unexpected error - wrong number of arguments (1 for 0)
+Usage: morpheus instances clone [name] -g GROUP
+        --name VALUE                 Name
+    -g, --group GROUP                Group Name or ID for the new instance
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
 ```
 
 #### instances delenv
@@ -1587,7 +1606,6 @@ Common options:
 #### instances run-workflow
 
 ```
-
 Usage: morpheus instances run-workflow [name] [workflow] [options]
 Common options:
     -O, --option OPTION              Option in the format var="value"
@@ -1599,9 +1617,6 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
-
-
- source file: ./scripts/morpheus_master_help.script line: 222 command: instances error: exited non zero - exit
 ```
 
 #### instances security-groups
@@ -1736,12 +1751,6 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
-```
-
-#### instances upgrade
-
-```
- source file: ./scripts/morpheus_master_help.script line: 282 command: instances error: unexpected error - undefined method `upgrade' for #<Morpheus::Cli::Instances:0x007fb181c9a790>
 ```
 
 ### key-pairs
@@ -2492,7 +2501,6 @@ Common options:
     -h, --help                       Prints this help
 ```
 
-
 ### security-groups
 
 Manage security groups
@@ -2605,13 +2613,12 @@ Commands:
     get
     list
     remove
-    task-types
+    types
     update
 ```
 
 #### tasks add
 
-todo: document task type specific options
 ```
 Usage: morpheus tasks add [name] -t TASK_TYPE
     -t, --type TASK_TYPE             Task Type
@@ -2680,7 +2687,7 @@ Common options:
 #### tasks types
 
 ```
-Usage: morpheus tasks task-types
+Usage: morpheus tasks types
 Common options:
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2693,7 +2700,6 @@ Common options:
 
 #### tasks update
 
-todo: document task type specific options
 
 ```
 Usage: morpheus tasks update [task] [options]
@@ -2765,6 +2771,7 @@ Common options:
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
 ```
 
 #### users list
@@ -2829,7 +2836,6 @@ Common options:
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
 ```
-
 
 ### version
 
@@ -3099,9 +3105,9 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
-morpheus> 
-
 ```
+
+
 
 ## ENVIRONMENT VARIABLES
 
