@@ -4,7 +4,7 @@
 
 ## SYNOPSIS
 
-    morpheus <command> [<args>]
+    morpheus [command] [<args>]
 
 ## DESCRIPTION
 
@@ -47,7 +47,7 @@
 ## MORPHEUS COMMANDS
 
     We divide morpheus into commands.  
-    Every morpheus <command> may have 0-N sub-<commands> that it supports. 
+    Every morpheus command may have 0-N sub-commands that it supports. 
     Commands generally map to the functionality provided in the Morpheus UI.
        
     You can get help for any morpheus command by using the -h option.
