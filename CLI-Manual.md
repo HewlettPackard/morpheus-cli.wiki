@@ -1955,18 +1955,21 @@ These scripts are written in morpheus commands, not bash, so they can only execu
 
 An example startup script might look like this:
 ```
-# my .morpheusrc
+# .morpheusrc
 
-# my aliases
-alias my-instances='instances list -c "My Cloud"'
+# aliases
+alias our-instances='instances list -c "Our Cloud"'
+
+# switch to our appliance that we created with `remote add morphapp1`
+remote use morphapp1
 
 # greeting
 echo "Welcome back human,  have fun!"
-# switch to my appliance
-remote use dev
+
 # print current user information
 whoami
-# show my instances
-my-instances
+
+# print the list of instances in our cloud
+our-instances
 
 ```
