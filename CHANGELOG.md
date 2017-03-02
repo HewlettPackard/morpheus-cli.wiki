@@ -9,7 +9,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Fixes
 * Fix a bug seen with Azure provisioning.
 * Fix shell --insecure not working
-* 
+* Fix `hosts upgrade-agent`
+
 ### Enhancements
 
 * Proper `.morpheusrc` file support for the shell.  You can put any morpheus command in here now.
