@@ -1056,27 +1056,6 @@ The active group will be auto-selected for use during provisioning.
 You can still use the --group option to override this.
 ```
 
-### hosts
-
-Manage hosts (servers).
-
-```
-Usage: morpheus hosts [command] [options]
-Commands:
-    add
-    get
-    list
-    logs
-    remove
-    resize
-    run-workflow
-    server-types
-    start
-    stats
-    stop
-    upgrade-agent
-```
-
 #### hosts add
 
 ```
@@ -1153,10 +1132,8 @@ Common options:
 
 #### hosts make-managed
 
-todo: implement and document this
-
 ```
- 
+ source file: ./scripts/morpheus_master_help.script line: 40 command: hosts error: unexpected error - undefined method `make_managed' for #<Morpheus::Cli::Hosts:0x007fb1818a93c0>
 ```
 
 #### hosts remove
@@ -1277,6 +1254,7 @@ Common options:
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+ source file: ./scripts/morpheus_master_help.script line: 88 command: hosts error: exited non zero - exit
 ```
 
 ### instance-types
@@ -1415,7 +1393,7 @@ Common options:
 #### instances clone
 
 ```
- source file: ./scripts/morpheus_master_help.script line: 139 command: instances error: unexpected error - wrong number of arguments (1 for 0)
+ source file: ./scripts/morpheus_master_help.script line: 144 command: instances error: unexpected error - wrong number of arguments (1 for 0)
 ```
 
 #### instances delenv
@@ -1623,7 +1601,7 @@ Common options:
     -h, --help                       Prints this help
 
 
- source file: ./scripts/morpheus_master_help.script line: 217 command: instances error: exited non zero - exit
+ source file: ./scripts/morpheus_master_help.script line: 222 command: instances error: exited non zero - exit
 ```
 
 #### instances security-groups
@@ -1763,7 +1741,7 @@ Common options:
 #### instances upgrade
 
 ```
- source file: ./scripts/morpheus_master_help.script line: 277 command: instances error: unexpected error - undefined method `upgrade' for #<Morpheus::Cli::Instances:0x007fb516cc3a08>
+ source file: ./scripts/morpheus_master_help.script line: 282 command: instances error: unexpected error - undefined method `upgrade' for #<Morpheus::Cli::Instances:0x007fb181c9a790>
 ```
 
 ### key-pairs
@@ -2107,7 +2085,7 @@ Common options:
 
 ### login
 
-Unrecognized source command file: ./scripts/morpheus_master_help.script line: 433 command: gecho
+```
 Usage: morpheus login
     -u, --username USERNAME          Username
     -p, --password PASSWORD          Password
