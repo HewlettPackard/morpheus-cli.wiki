@@ -1131,6 +1131,24 @@ Common options:
     -h, --help                       Prints this help
 ```
 
+#### hosts make-managed
+
+```
+Usage: morpheus hosts make-managed [name]
+        --sshUsername VALUE          SSH Username
+        --sshPassword VALUE          SSH Password
+        --serverOs VALUE             OS Type
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, when successful
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 #### hosts remove
 
 ```
@@ -1200,6 +1218,7 @@ Common options:
 Usage: morpheus hosts start [name]
 Common options:
     -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1228,6 +1247,7 @@ Common options:
 Usage: morpheus hosts stop [name]
 Common options:
     -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3007,6 +3027,7 @@ Common options:
     -j, --json                       JSON Output
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
