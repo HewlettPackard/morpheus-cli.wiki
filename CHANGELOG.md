@@ -10,6 +10,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Fix a bug seen with Azure provisioning.
 * Fix `shell --insecure` not working
 * Fix `hosts upgrade-agent`
+* Fix `instances clone`
 
 ### Enhancements
 
@@ -18,6 +19,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Aliases need to be exported with `-e` or `alias export`, which stores them in the .morpheus_profile file.
 * new script commands: source, echo, ssl-verification, coloring, log-level
 * The `--debug` option now prints every API request that morpheus makes, and http response code. You can also turn this on all the time automatically in your .morpheus_profile with `log-level debug`
+* Added `hosts install-agent`
 
 ## 2.10.1
 
