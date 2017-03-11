@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 2.10.3
+
+### Enhancements
+* Network Domain selection during instance and server provisioning
+
+
+### Fixes
+* Fix bug with `alias` not being available right away within a shell
+* Fix some behavior with the shell's `!$cmd` and `history` commands
+
 ## 2.10.2
 
 ### Fixes
@@ -20,6 +30,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * new script commands: source, echo, ssl-verification, coloring, log-level
 * The `--debug` option now prints every API request that morpheus makes, and http response code. You can also turn this on all the time automatically in your .morpheus_profile with `log-level debug`
 * Added `hosts make-managed`
+
 
 ## 2.10.1
 
