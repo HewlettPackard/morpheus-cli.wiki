@@ -9,18 +9,11 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * Network Domain selection during instance and server provisioning
 
-
 ### Fixes
 * Fix bug with `alias` not being available right away within a shell
 * Fix some behavior with the shell's `!$cmd` and `history` commands
 
 ## 2.10.2
-
-### Fixes
-* Fix a bug seen with Azure provisioning.
-* Fix `shell --insecure` not working
-* Fix `hosts upgrade-agent`
-* Fix `instances clone`
 
 ### Enhancements
 
@@ -31,6 +24,11 @@ Backwards compatability with older appliances should be preserved in most cases.
 * The `--debug` option now prints every API request that morpheus makes, and http response code. You can also turn this on all the time automatically in your .morpheus_profile with `log-level debug`
 * Added `hosts make-managed`
 
+### Fixes
+* Fix a bug seen with Azure provisioning.
+* Fix `shell --insecure` not working
+* Fix `hosts upgrade-agent`
+* Fix `instances clone`
 
 ## 2.10.1
 
