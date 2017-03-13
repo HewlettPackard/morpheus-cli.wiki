@@ -12,7 +12,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Fixes
 * Fix error seen when $HOME/.morpheus directory does not exist yet.
 * Fix bug with `alias` not being available right away within a shell
-* Fix some behavior with the shell's `!$cmd` and `history` commands
+* Fix some behavior with the shell's `history`, `!`  `!!` commands
 
 ## 2.10.2
 
