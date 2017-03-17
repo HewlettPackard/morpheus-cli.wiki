@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 2.11.0
+
+### Enhancements
+* New commands `library option-types` and `library option-lists`
+* CSV Output options for `hosts list` and `instances list`
+* Aligned and right justified labels for Details output
+
+### Fixes
+* Add missing command `instances logs`
+
 ## 2.10.3
 
 ### Enhancements
