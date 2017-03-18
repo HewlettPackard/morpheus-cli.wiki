@@ -88,6 +88,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -113,6 +114,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -131,6 +133,7 @@ Usage: morpheus accounts remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -159,6 +162,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -217,6 +221,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -265,6 +270,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -277,6 +283,7 @@ Common options:
 Usage: morpheus app-templates add-instance [name] [tier] [instance-type]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -288,6 +295,7 @@ Common options:
 Usage: morpheus app-templates available-tiers
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -300,6 +308,7 @@ Common options:
 Usage: morpheus app-templates available-types
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -311,6 +320,7 @@ Common options:
 Usage: morpheus app-templates connect-tiers [name] [tier1] [tier2]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -324,6 +334,7 @@ Usage: morpheus app-templates get [name]
     -c, --config                     Display Config Data
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -341,6 +352,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -354,6 +366,7 @@ Usage: morpheus app-templates remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -367,6 +380,7 @@ Usage: morpheus app-templates remove-instance [name] [instance-id]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -381,6 +395,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -420,6 +435,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -C, --nocolor                    Disable ANSI coloring
@@ -435,6 +451,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -450,6 +467,7 @@ Usage: morpheus apps apply-security-groups [name] [--clear] [-s]
     -s, --secgroups SECGROUPS        Apply the specified comma separated security group ids
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -462,6 +480,7 @@ Common options:
 Usage: morpheus apps firewall-disable [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -474,6 +493,7 @@ Common options:
 Usage: morpheus apps firewall-enable [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -487,6 +507,7 @@ Common options:
 Usage: morpheus apps get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -504,6 +525,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -521,6 +543,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -533,6 +556,7 @@ Common options:
 Usage: morpheus apps remove [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -y, --yes                        Auto Confirm
@@ -550,6 +574,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -563,6 +588,7 @@ Common options:
 Usage: morpheus apps security-groups [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -580,6 +606,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -616,6 +643,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -632,6 +660,7 @@ Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
     -s, --secgroups SECGROUPS        Apply the specified comma separated security group ids
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -646,6 +675,7 @@ Common options:
 Usage: morpheus clouds firewall-disable [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -660,6 +690,7 @@ Common options:
 Usage: morpheus clouds firewall-enable [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -674,6 +705,7 @@ Common options:
 Usage: morpheus clouds get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -695,6 +727,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -711,6 +744,7 @@ Usage: morpheus clouds remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -725,6 +759,7 @@ Common options:
 Usage: morpheus clouds security-groups [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -739,6 +774,7 @@ Common options:
 Usage: morpheus clouds types
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -755,6 +791,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -797,6 +834,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -816,6 +854,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -831,6 +870,7 @@ Usage: morpheus deployments remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -847,6 +887,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -866,6 +907,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -905,6 +947,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -921,6 +964,7 @@ Create a new group.
 Usage: morpheus groups add-cloud [name] CLOUD
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -949,6 +993,7 @@ Prints the name of the current active group
 Usage: morpheus groups get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -C, --nocolor                    Disable ANSI coloring
@@ -969,6 +1014,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -C, --nocolor                    Disable ANSI coloring
@@ -984,6 +1030,7 @@ This outputs a paginated list of groups.
 Usage: morpheus groups remove [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -y, --yes                        Auto Confirm
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1001,6 +1048,7 @@ Delete a group.
 Usage: morpheus groups remove-cloud [name] CLOUD
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1035,6 +1083,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1070,6 +1119,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1085,12 +1135,13 @@ Common options:
 Usage: morpheus hosts get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
         --csv                        CSV Output
-        --csv-delim STRING           Delimiter for --csv
-        --csv-newline STRING         Row delimiter for csv output. Default is \n
-        --csv-quotes                 Quote CSV values for --csv. Default is false.
-        --csv-no-header              Exclude header for --csv.
-        --csv-columns COLUMNS        Fields to include in the CSV output.
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output values. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1112,12 +1163,13 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
         --csv                        CSV Output
-        --csv-delim STRING           Delimiter for --csv
-        --csv-newline STRING         Row delimiter for csv output. Default is \n
-        --csv-quotes                 Quote CSV values for --csv. Default is false.
-        --csv-no-header              Exclude header for --csv.
-        --csv-columns COLUMNS        Fields to include in the CSV output.
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output values. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1137,6 +1189,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1154,6 +1207,7 @@ Usage: morpheus hosts make-managed [name]
         --serverOs VALUE             OS Type (optional)
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1172,6 +1226,7 @@ Usage: morpheus hosts remove [name] [-f] [-S]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1189,6 +1244,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1204,6 +1260,7 @@ Common options:
 Usage: morpheus hosts run-workflow [name] [workflow]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1219,6 +1276,7 @@ Common options:
 Usage: morpheus hosts server-types [cloud]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -C, --nocolor                    Disable ANSI coloring
@@ -1232,6 +1290,7 @@ Common options:
 Usage: morpheus hosts start [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1247,6 +1306,7 @@ Common options:
 Usage: morpheus hosts stats [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1261,6 +1321,7 @@ Common options:
 Usage: morpheus hosts stop [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1276,6 +1337,7 @@ Common options:
 Usage: morpheus hosts upgrade-agent [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1307,6 +1369,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -1319,6 +1382,7 @@ Common options:
 Usage: morpheus instance-types get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -1378,6 +1442,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1394,6 +1459,7 @@ Usage: morpheus instances apply-security-groups [name] [-S] [-c]
     -c, --clear                      Clear all security groups
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1410,6 +1476,7 @@ Usage: morpheus instances backup [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1425,6 +1492,7 @@ Usage: morpheus instances backups [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1443,6 +1511,7 @@ Usage: morpheus instances clone [name] -g GROUP
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1457,6 +1526,7 @@ Common options:
 Usage: morpheus instances delenv [name] VAR
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1472,6 +1542,7 @@ Usage: morpheus instances eject restart [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1486,6 +1557,7 @@ Common options:
 Usage: morpheus instances envs [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1500,6 +1572,7 @@ Common options:
 Usage: morpheus instances firewall-disable [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1515,6 +1588,7 @@ Common options:
 Usage: morpheus instances firewall-enable [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1530,12 +1604,13 @@ Common options:
 Usage: morpheus instances get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
         --csv                        CSV Output
-        --csv-delim STRING           Delimiter for --csv
-        --csv-newline STRING         Row delimiter for csv output. Default is \n
-        --csv-quotes                 Quote CSV values for --csv. Default is false.
-        --csv-no-header              Exclude header for --csv.
-        --csv-columns COLUMNS        Fields to include in the CSV output.
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output values. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1552,6 +1627,7 @@ Usage: morpheus instances import-snapshot [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1573,12 +1649,13 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
         --csv                        CSV Output
-        --csv-delim STRING           Delimiter for --csv
-        --csv-newline STRING         Row delimiter for csv output. Default is \n
-        --csv-quotes                 Quote CSV values for --csv. Default is false.
-        --csv-no-header              Exclude header for --csv.
-        --csv-columns COLUMNS        Fields to include in the CSV output.
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output values. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1596,6 +1673,7 @@ Usage: morpheus instances remove [name] [-fB]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1613,6 +1691,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1628,6 +1707,7 @@ Usage: morpheus instances restart [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1643,6 +1723,7 @@ Usage: morpheus instances restart-service [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1659,6 +1740,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1673,6 +1755,7 @@ Common options:
 Usage: morpheus instances security-groups [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1689,6 +1772,7 @@ Usage: morpheus instances setenv [name] VAR VALUE [-e]
     -M                               Masked
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1704,6 +1788,7 @@ Common options:
 Usage: morpheus instances start [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1718,6 +1803,7 @@ Common options:
 Usage: morpheus instances start-service [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1732,6 +1818,7 @@ Common options:
 Usage: morpheus instances stats [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1747,6 +1834,7 @@ Usage: morpheus instances stop [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1762,6 +1850,7 @@ Usage: morpheus instances stop-service [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1777,6 +1866,7 @@ Usage: morpheus instances suspend [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1793,6 +1883,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1831,6 +1922,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -1845,6 +1937,7 @@ Common options:
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -1863,6 +1956,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -1877,6 +1971,7 @@ Common options:
     -A, --account-id ID              Account ID
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -1893,6 +1988,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -1930,6 +2026,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -1944,6 +2041,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -1955,6 +2053,7 @@ Common options:
 Usage: morpheus library get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -1973,6 +2072,7 @@ Common options:
     -D, --desc                       Reverse Sort Order
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -1990,6 +2090,7 @@ Common options:
     -D, --desc                       Reverse Sort Order
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -2016,6 +2117,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2028,6 +2130,7 @@ Common options:
 Usage: morpheus library option-lists-get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2043,6 +2146,7 @@ Usage: morpheus library option-lists-remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2067,6 +2171,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2085,6 +2190,7 @@ Common options:
     -D, --desc                       Reverse Sort Order
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -2108,6 +2214,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2120,6 +2227,7 @@ Common options:
 Usage: morpheus library option-types-get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2133,6 +2241,7 @@ Usage: morpheus library option-types-remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2157,6 +2266,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2170,6 +2280,7 @@ Usage: morpheus library remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2184,6 +2295,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2205,6 +2317,7 @@ Commands:
 Usage: morpheus license apply [key]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2219,6 +2332,7 @@ Common options:
 Usage: morpheus license get
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2249,6 +2363,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2263,6 +2378,7 @@ Common options:
 Usage: morpheus load-balancers get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2282,6 +2398,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2297,6 +2414,7 @@ Usage: morpheus load-balancers remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2311,6 +2429,7 @@ Common options:
 Usage: morpheus load-balancers types
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2327,6 +2446,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2343,6 +2463,7 @@ Usage: morpheus login
     -p, --password PASSWORD          Password
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -q, --quiet                      No Output, when successful
@@ -2399,6 +2520,7 @@ If it's first one, it will be made the current active appliance.
 Usage: morpheus remote current
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -2442,6 +2564,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2518,6 +2641,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2535,6 +2659,7 @@ Usage: morpheus roles get [name]
         --all-access                 Display All Access Lists
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2552,6 +2677,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2565,6 +2691,7 @@ Usage: morpheus roles remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2589,6 +2716,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2602,6 +2730,7 @@ Usage: morpheus roles update-cloud-access [name] [cloud] [full|none]
     -g, --group GROUP                Group to find cloud in
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2614,6 +2743,7 @@ Common options:
 Usage: morpheus roles update-feature-access [name] [code] [full|read|none]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2626,6 +2756,7 @@ Common options:
 Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2638,6 +2769,7 @@ Common options:
 Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom|none]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2650,6 +2782,7 @@ Common options:
 Usage: morpheus roles update-global-instance-type-access [name] [full|custom|none]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2662,6 +2795,7 @@ Common options:
 Usage: morpheus roles update-group-access [name] [group] [full|read|none]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2674,6 +2808,7 @@ Common options:
 Usage: morpheus roles update-instance-type-access [name] [instance-type] [full|none]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2701,6 +2836,7 @@ Usage: morpheus security-group-rules add-custom-rule SOURCE_CIDR PORT_RANGE PROT
     -s, --secgroup SECGROUP          Security Group ID (Use will use security as set with 'security-groups use id'
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2716,6 +2852,7 @@ Usage: morpheus security-group-rules add_instance_rule SOURCE_CIDR INSTANCE_TYPE
     -s, --secgroup secgroup          Security Group ID (Use will use security as set with 'security-groups use id'
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2728,6 +2865,7 @@ Common options:
 Usage: morpheus security-group-rules list [id]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2741,6 +2879,7 @@ Usage: morpheus security-group-rules remove [id] [options]
     -s, --secgroup secgroup          Security Group ID (Use will use security as set with 'security-groups use id'
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2769,6 +2908,7 @@ Usage: morpheus security-groups add [name] [options]
         --description Description    Description of the security group
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2781,6 +2921,7 @@ Common options:
 Usage: morpheus security-groups get [id]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2793,6 +2934,7 @@ Common options:
 Usage: morpheus security-groups list
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2805,6 +2947,7 @@ Common options:
 Usage: morpheus security-groups remove [id]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -2872,6 +3015,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -2887,6 +3031,7 @@ Common options:
 Usage: morpheus tasks get [task]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2906,6 +3051,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2921,6 +3067,7 @@ Usage: morpheus tasks remove [task]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -2936,6 +3083,7 @@ Common options:
 Usage: morpheus tasks types
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2953,6 +3101,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -2999,6 +3148,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -3015,6 +3165,7 @@ Common options:
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -3034,6 +3185,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -3049,6 +3201,7 @@ Common options:
     -A, --account-id ID              Account ID
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -3079,6 +3232,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
@@ -3124,6 +3278,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3138,6 +3293,7 @@ Common options:
 Usage: morpheus virtual-images add-file [name] [filepath]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3152,6 +3308,7 @@ Common options:
 Usage: morpheus virtual-images get [name]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3175,6 +3332,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3190,6 +3348,7 @@ Usage: morpheus virtual-images remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3205,6 +3364,7 @@ Usage: morpheus virtual-images remove-file [name] [filename]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3219,6 +3379,7 @@ Common options:
 Usage: morpheus virtual-images types
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3235,6 +3396,7 @@ Common options:
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3253,6 +3415,7 @@ Usage: morpheus whoami [options]
         --all-access                 Display All Access Lists
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -3282,6 +3445,7 @@ Usage: morpheus workflows add [name] --tasks x,y,z
         --tasks x,y,z                List of tasks to run in order
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3296,6 +3460,7 @@ Common options:
 Usage: morpheus workflows get [task]
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3315,6 +3480,7 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -3330,6 +3496,7 @@ Usage: morpheus workflows remove [name]
 Common options:
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -3347,6 +3514,7 @@ Usage: morpheus workflows update [name] --tasks x,y,z
         --name NAME                  New name for workflow
 Common options:
     -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, when successful
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
