@@ -413,6 +413,7 @@ Commands:
 ```
 Usage: morpheus apps add [name]
         --name VALUE                 Name
+                                     Enter a name for this app
         --description VALUE          Description (optional)
     -g, --group GROUP                Group Name or ID
 Common options:
@@ -573,6 +574,7 @@ Common options:
 ```
 Usage: morpheus apps update [name]
         --name VALUE                 Name (optional)
+                                     Enter a name for this app
         --description VALUE          Description (optional)
 Common options:
     -O, --option OPTION              Option in the format var="value"
@@ -1083,6 +1085,12 @@ Common options:
 Usage: morpheus hosts get [name]
 Common options:
     -j, --json                       JSON Output
+        --csv                        CSV Output
+        --csv-delim STRING           Delimiter for --csv
+        --csv-newline STRING         Row delimiter for csv output. Default is \n
+        --csv-quotes                 Quote CSV values for --csv. Default is false.
+        --csv-no-header              Exclude header for --csv.
+        --csv-columns COLUMNS        Fields to include in the CSV output.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1104,6 +1112,12 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --csv                        CSV Output
+        --csv-delim STRING           Delimiter for --csv
+        --csv-newline STRING         Row delimiter for csv output. Default is \n
+        --csv-quotes                 Quote CSV values for --csv. Default is false.
+        --csv-no-header              Exclude header for --csv.
+        --csv-columns COLUMNS        Fields to include in the CSV output.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1136,8 +1150,8 @@ Common options:
 ```
 Usage: morpheus hosts make-managed [name]
         --sshUsername VALUE          SSH Username
-        --sshPassword VALUE          SSH Password
-        --serverOs VALUE             OS Type
+        --sshPassword VALUE          SSH Password (optional)
+        --serverOs VALUE             OS Type (optional)
 Common options:
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1333,6 +1347,7 @@ Commands:
     get
     import-snapshot
     list
+    logs
     remove
     resize
     restart
@@ -1423,6 +1438,7 @@ Common options:
 ```
 Usage: morpheus instances clone [name] -g GROUP
         --name VALUE                 Name
+                                     Enter a name for the new instance
     -g, --group GROUP                Group Name or ID for the new instance
 Common options:
     -y, --yes                        Auto Confirm
@@ -1514,6 +1530,12 @@ Common options:
 Usage: morpheus instances get [name]
 Common options:
     -j, --json                       JSON Output
+        --csv                        CSV Output
+        --csv-delim STRING           Delimiter for --csv
+        --csv-newline STRING         Row delimiter for csv output. Default is \n
+        --csv-quotes                 Quote CSV values for --csv. Default is false.
+        --csv-no-header              Exclude header for --csv.
+        --csv-columns COLUMNS        Fields to include in the CSV output.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1551,6 +1573,12 @@ Common options:
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
+        --csv                        CSV Output
+        --csv-delim STRING           Delimiter for --csv
+        --csv-newline STRING         Row delimiter for csv output. Default is \n
+        --csv-quotes                 Quote CSV values for --csv. Default is false.
+        --csv-no-header              Exclude header for --csv.
+        --csv-columns COLUMNS        Fields to include in the CSV output.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
@@ -1880,6 +1908,16 @@ Commands:
     add-version
     get
     list
+    option-lists
+    option-lists-add
+    option-lists-get
+    option-lists-remove
+    option-lists-update
+    option-types
+    option-types-add
+    option-types-get
+    option-types-remove
+    option-types-update
     remove
     update
 ```
@@ -1935,6 +1973,191 @@ Common options:
     -D, --desc                       Reverse Sort Order
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -j, --json                       JSON Output
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-lists
+
+```
+Usage: morpheus library option-lists
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -j, --json                       JSON Output
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This outputs a list of custom Option List records.
+```
+
+#### library option-lists-add
+
+```
+Usage: morpheus library option-lists-add [type] [options]
+    -t, --type TYPE                  Option List Type. (rest, manual)
+        --name VALUE                 Name
+        --description VALUE          Description (optional)
+        --sourceUrl VALUE            Source Url
+                                     A REST URL can be used to fetch list data and is cached in the appliance database.
+        --ignoreSSLErrors VALUE      Ignore SSL Errors (optional) Default: off
+        --sourceMethod VALUE         Source Method Default: GET
+        --initialDataset VALUE       Initial Dataset (optional)
+                                     Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
+        --translationScript VALUE    Translation Script (optional)
+                                     Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-lists-get
+
+```
+Usage: morpheus library option-lists-get [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This outputs details about a particular Option List.
+```
+
+#### library option-lists-remove
+
+```
+Usage: morpheus library option-lists-remove [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-lists-update
+
+```
+Usage: morpheus library option-lists-update [name] [options]
+        --name VALUE                 Name (optional)
+        --description VALUE          Description (optional)
+        --sourceUrl VALUE            Source Url (optional)
+                                     A REST URL can be used to fetch list data and is cached in the appliance database.
+        --ignoreSSLErrors VALUE      Ignore SSL Errors (optional)
+        --sourceMethod VALUE         Source Method (optional)
+        --initialDataset VALUE       Initial Dataset (optional)
+                                     Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
+        --translationScript VALUE    Translation Script (optional)
+                                     Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-types
+
+```
+Usage: morpheus library option-types
+Common options:
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -j, --json                       JSON Output
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-types-add
+
+```
+Usage: morpheus library option-types-add [options]
+        --name VALUE                 Name
+        --description VALUE          Description (optional)
+        --fieldName VALUE            Field Name
+                                     This is the input fieldName property that the value gets assigned to.
+        --type VALUE                 Type Default: text
+        --fieldLabel VALUE           Field Label
+                                     This is the input label that shows typically to the left of a custom option.
+        --placeHolder VALUE          Placeholder (optional)
+        --defaultValue VALUE         Default Value (optional)
+        --required VALUE             Required (optional) Default: off
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-types-get
+
+```
+Usage: morpheus library option-types-get [name]
+Common options:
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-types-remove
+
+```
+Usage: morpheus library option-types-remove [name]
+Common options:
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### library option-types-update
+
+```
+Usage: morpheus library option-types-update [name] [options]
+        --name VALUE                 Name (optional)
+        --description VALUE          Description (optional)
+        --fieldName VALUE            Field Name (optional)
+                                     This is the input fieldName property that the value gets assigned to.
+        --type VALUE                 Type (optional)
+        --fieldLabel VALUE           Field Label (optional)
+                                     This is the input label that shows typically to the left of a custom option.
+        --placeHolder VALUE          Placeholder (optional)
+        --defaultValue VALUE         Default Value (optional)
+        --required VALUE             Required (optional)
+Common options:
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
@@ -2158,12 +2381,13 @@ Commands:
 
 ```
 Usage: morpheus remote add [name] [url]
+        --use                        Make this the current remote appliance
+    -d, --default                    Does the same thing as --use
 Common options:
+    -q, --quiet                      No Output, when successful
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
-        --use                        Make this the current remote appliance
-    -d, --default                    Does the same thing as --use
 
 This will add a new appliance to your list.
 If it's first one, it will be made the current active appliance.
@@ -2283,6 +2507,7 @@ Usage: morpheus roles add [options]
         --roleType VALUE             Role Type (optional) Default: user
         --baseRole VALUE             Copy From Role (optional)
         --multitenant VALUE          Multitenant (optional) Default: off
+                                     A Multitenant role is automatically copied into all existing subaccounts as well as placed into a subaccount when created. Useful for providing a set of predefined roles a Customer can use
         --instanceLimits.maxStorage VALUE
                                      Max Storage (bytes) (optional)
         --instanceLimits.maxMemory VALUE
@@ -2353,6 +2578,7 @@ Usage: morpheus roles update [name] [options]
         --authority VALUE            Name
         --description VALUE          Description (optional)
         --multitenant VALUE          Multitenant (optional) Default: off
+                                     A Multitenant role is automatically copied into all existing subaccounts as well as placed into a subaccount when created. Useful for providing a set of predefined roles a Customer can use
         --instanceLimits.maxStorage VALUE
                                      Max Storage (bytes) (optional)
         --instanceLimits.maxMemory VALUE
@@ -2766,6 +2992,7 @@ Usage: morpheus users add [options]
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
         --role VALUE                 Role (optional)
+                                     Role names (comma separated)
 Common options:
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
@@ -2845,6 +3072,7 @@ Usage: morpheus users update [username] [options]
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
         --role VALUE                 Role (optional)
+                                     Role names (comma separated)
 Common options:
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
