@@ -7,8 +7,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 2.11.0
 
 ### Enhancements
+* New Option `--csv`, for commands `hosts list`, `hosts get`, `instances list` and `instances get`
+* New Option `--fields` for commands `hosts list`, `hosts get`, `instances list` and `instances get`
 * New commands `library option-types` and `library option-lists`
-* CSV Output options for `hosts list` and `instances list`
 * Aligned and right justified labels for Details output
 
 ### Fixes
