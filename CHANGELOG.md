@@ -7,10 +7,15 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 2.11.0
 
 ### Enhancements
-* New Option `--csv`, for commands `hosts list`, `hosts get`, `instances list` and `instances get`
-* New Option `--fields` for commands `hosts list`, `hosts get`, `instances list` and `instances get`
+* New command `incidents` for managing monitoring incidents
+* New command `checks` for managing monitoring checks
+* New option `--csv`, for commands `hosts list`, `hosts get`, `instances list` and `instances get`
+* New option `--fields` for commands `hosts list`, `hosts get`, `instances list` and `instances get`
 * New commands `library option-types` and `library option-lists`
 * Aligned and right justified labels for Details output
+* Tweaks to `--help` output. The "Common Options" header was removed
+* New command `whoami --token`
+* New command `curl`
 
 ### Fixes
 * Add missing command `instances logs`
