@@ -7,6 +7,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 2.11.0
 
 ### Enhancements
+* Improved `remote` commands. Added `remote get`, `remote check`. Remote appliance status and session activity can now be seen.
 * New command `incidents` for managing monitoring incidents
 * New command `checks` for managing monitoring checks
 * New option `--csv`, for commands `hosts list`, `hosts get`, `instances list` and `instances get`
@@ -16,6 +17,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Tweaks to `--help` output. The "Common Options" header was removed
 * New command `whoami --token`
 * New command `curl`
+* New command `man` for viewing the [CLI-Manual](CLI-Manual)
 
 ### Fixes
 * Add missing command `instances logs`
