@@ -54,7 +54,54 @@
 
     The available commands and their options are also documented below.
 
-### accounts
+## morpheus
+
+```
+Usage: morpheus [command] [options]
+Commands:
+	accounts
+	alias
+	app-templates
+	apps
+	checks
+	clouds
+	deploy
+	deployments
+	groups
+	hosts
+	incidents
+	instance-types
+	instances
+	key-pairs
+	library
+	license
+	load-balancers
+	login
+	logout
+	monitoring-contacts
+	remote
+	roles
+	security-group-rules
+	security-groups
+	shell
+	tasks
+	users
+	version
+	virtual-images
+	whoami
+	workflows
+Options:
+    -v, --version                    Print the version.
+        --noprofile                  Do not read and execute the personal initialization script .morpheus_profile
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+For more information, see https://github.com/gomorpheus/morpheus-cli/wiki
+```
+
+
+### morpheus accounts
 
 ```
 Usage: morpheus accounts [command] [options]
@@ -66,7 +113,7 @@ Commands:
 	update
 ```
 
-#### accounts add
+#### morpheus accounts add
 
 ```
 Usage: morpheus accounts add [options]
@@ -92,7 +139,7 @@ Usage: morpheus accounts add [options]
     -h, --help                       Prints this help
 ```
 
-#### accounts get
+#### morpheus accounts get
 
 ```
 Usage: morpheus accounts get [name]
@@ -106,7 +153,7 @@ Usage: morpheus accounts get [name]
     -h, --help                       Prints this help
 ```
 
-#### accounts list
+#### morpheus accounts list
 
 ```
 Usage: morpheus accounts list
@@ -125,7 +172,7 @@ Usage: morpheus accounts list
     -h, --help                       Prints this help
 ```
 
-#### accounts remove
+#### morpheus accounts remove
 
 ```
 Usage: morpheus accounts remove [name]
@@ -140,7 +187,7 @@ Usage: morpheus accounts remove [name]
     -h, --help                       Prints this help
 ```
 
-#### accounts update
+#### morpheus accounts update
 
 ```
 Usage: morpheus accounts update [name] [options]
@@ -167,7 +214,7 @@ Usage: morpheus accounts update [name] [options]
 ```
 
 
-### alias
+### morpheus alias
 
 ```
 Usage: morpheus alias [name]='[command]'
@@ -187,7 +234,7 @@ You can use just `alias` instead of `alias add`.
 For more information, see https://github.com/gomorpheus/morpheus-cli/wiki/Alias
 ```
 
-#### alias add
+#### morpheus alias add
 
 ```
 Usage: morpheus alias [name]='[command]'
@@ -207,7 +254,7 @@ You can use just `alias` instead of `alias add`.
 For more information, see https://github.com/gomorpheus/morpheus-cli/wiki/Alias
 ```
 
-#### alias export
+#### morpheus alias export
 
 ```
 Usage: morpheus alias export [alias] [alias2] [alias3]
@@ -218,7 +265,7 @@ Usage: morpheus alias export [alias] [alias2] [alias3]
 Export an alias, saving it to your .morpheus_profile for future use
 ```
 
-#### alias list
+#### morpheus alias list
 
 ```
 Usage: morpheus alias list
@@ -237,7 +284,7 @@ Usage: morpheus alias list
 This outputs a list of your defined aliases.
 ```
 
-#### alias remove
+#### morpheus alias remove
 
 ```
 Usage: morpheus alias remove [alias1] [alias2]
@@ -249,7 +296,7 @@ This is how you remove alias definitions from your .morpheus_profile
 ```
 
 
-### app-templates
+### morpheus app-templates
 
 ```
 Usage: morpheus app-templates [command] [options]
@@ -266,7 +313,7 @@ Commands:
 	update
 ```
 
-#### app-templates add
+#### morpheus app-templates add
 
 ```
 Usage: morpheus app-templates add
@@ -282,7 +329,7 @@ Usage: morpheus app-templates add
     -h, --help                       Prints this help
 ```
 
-#### app-templates add-instance
+#### morpheus app-templates add-instance
 
 ```
 Usage: morpheus app-templates add-instance [name] [tier] [instance-type]
@@ -293,7 +340,7 @@ Usage: morpheus app-templates add-instance [name] [tier] [instance-type]
     -h, --help                       Prints this help
 ```
 
-#### app-templates available-tiers
+#### morpheus app-templates available-tiers
 
 ```
 Usage: morpheus app-templates available-tiers
@@ -305,7 +352,7 @@ Usage: morpheus app-templates available-tiers
     -h, --help                       Prints this help
 ```
 
-#### app-templates available-types
+#### morpheus app-templates available-types
 
 ```
 Usage: morpheus app-templates available-types
@@ -316,7 +363,7 @@ Usage: morpheus app-templates available-types
     -h, --help                       Prints this help
 ```
 
-#### app-templates connect-tiers
+#### morpheus app-templates connect-tiers
 
 ```
 Usage: morpheus app-templates connect-tiers [name] [tier1] [tier2]
@@ -328,7 +375,7 @@ Usage: morpheus app-templates connect-tiers [name] [tier1] [tier2]
     -h, --help                       Prints this help
 ```
 
-#### app-templates get
+#### morpheus app-templates get
 
 ```
 Usage: morpheus app-templates get [name]
@@ -341,7 +388,7 @@ Usage: morpheus app-templates get [name]
     -h, --help                       Prints this help
 ```
 
-#### app-templates list
+#### morpheus app-templates list
 
 ```
 Usage: morpheus app-templates list
@@ -358,7 +405,7 @@ Usage: morpheus app-templates list
     -h, --help                       Prints this help
 ```
 
-#### app-templates remove
+#### morpheus app-templates remove
 
 ```
 Usage: morpheus app-templates remove [name]
@@ -371,7 +418,7 @@ Usage: morpheus app-templates remove [name]
     -h, --help                       Prints this help
 ```
 
-#### app-templates remove-instance
+#### morpheus app-templates remove-instance
 
 ```
 Usage: morpheus app-templates remove-instance [name] [instance-id]
@@ -383,7 +430,7 @@ Usage: morpheus app-templates remove-instance [name] [instance-id]
     -h, --help                       Prints this help
 ```
 
-#### app-templates update
+#### morpheus app-templates update
 
 ```
 Usage: morpheus app-templates update [name] [options]
@@ -399,7 +446,7 @@ Usage: morpheus app-templates update [name] [options]
 ```
 
 
-### apps
+### morpheus apps
 
 ```
 Usage: morpheus apps [command] [options]
@@ -418,7 +465,7 @@ Commands:
 	update
 ```
 
-#### apps add
+#### morpheus apps add
 
 ```
 Usage: morpheus apps add [name]
@@ -437,7 +484,7 @@ Usage: morpheus apps add [name]
     -h, --help                       Prints this help
 ```
 
-#### apps add-instance
+#### morpheus apps add-instance
 
 ```
 Usage: morpheus apps add-instance [name] [instance] [tier]
@@ -451,7 +498,7 @@ Usage: morpheus apps add-instance [name] [instance] [tier]
     -h, --help                       Prints this help
 ```
 
-#### apps apply-security-groups
+#### morpheus apps apply-security-groups
 
 ```
 Usage: morpheus apps apply-security-groups [name] [--clear] [-s]
@@ -465,7 +512,7 @@ Usage: morpheus apps apply-security-groups [name] [--clear] [-s]
     -h, --help                       Prints this help
 ```
 
-#### apps firewall-disable
+#### morpheus apps firewall-disable
 
 ```
 Usage: morpheus apps firewall-disable [name]
@@ -477,7 +524,7 @@ Usage: morpheus apps firewall-disable [name]
     -h, --help                       Prints this help
 ```
 
-#### apps firewall-enable
+#### morpheus apps firewall-enable
 
 ```
 Usage: morpheus apps firewall-enable [name]
@@ -489,7 +536,7 @@ Usage: morpheus apps firewall-enable [name]
     -h, --help                       Prints this help
 ```
 
-#### apps get
+#### morpheus apps get
 
 ```
 Usage: morpheus apps get [name]
@@ -501,7 +548,7 @@ Usage: morpheus apps get [name]
     -h, --help                       Prints this help
 ```
 
-#### apps list
+#### morpheus apps list
 
 ```
 Usage: morpheus apps list
@@ -518,7 +565,7 @@ Usage: morpheus apps list
     -h, --help                       Prints this help
 ```
 
-#### apps logs
+#### morpheus apps logs
 
 ```
 Usage: morpheus apps logs [name]
@@ -535,7 +582,7 @@ Usage: morpheus apps logs [name]
     -h, --help                       Prints this help
 ```
 
-#### apps remove
+#### morpheus apps remove
 
 ```
 Usage: morpheus apps remove [name]
@@ -549,7 +596,7 @@ Usage: morpheus apps remove [name]
     -h, --help                       Prints this help
 ```
 
-#### apps remove-instance
+#### morpheus apps remove-instance
 
 ```
 Usage: morpheus apps remove-instance [name] [instance]
@@ -563,7 +610,7 @@ Usage: morpheus apps remove-instance [name] [instance]
     -h, --help                       Prints this help
 ```
 
-#### apps security-groups
+#### morpheus apps security-groups
 
 ```
 Usage: morpheus apps security-groups [name]
@@ -575,7 +622,7 @@ Usage: morpheus apps security-groups [name]
     -h, --help                       Prints this help
 ```
 
-#### apps update
+#### morpheus apps update
 
 ```
 Usage: morpheus apps update [name]
@@ -593,7 +640,7 @@ Usage: morpheus apps update [name]
 ```
 
 
-### checks
+### morpheus checks
 
 ```
 Usage: morpheus checks [command] [options]
@@ -606,7 +653,7 @@ Commands:
 	update
 ```
 
-#### checks get
+#### morpheus checks get
 
 ```
 Usage: morpheus checks get [id list]
@@ -627,7 +674,7 @@ Usage: morpheus checks get [id list]
     -h, --help                       Prints this help
 ```
 
-#### checks history
+#### morpheus checks history
 
 ```
 Usage: morpheus checks history [id] [options]
@@ -652,7 +699,7 @@ Usage: morpheus checks history [id] [options]
     -h, --help                       Prints this help
 ```
 
-#### checks list
+#### morpheus checks list
 
 ```
 Usage: morpheus checks list
@@ -678,7 +725,7 @@ Usage: morpheus checks list
     -h, --help                       Prints this help
 ```
 
-#### checks quarantine
+#### morpheus checks quarantine
 
 ```
 Usage: morpheus checks quarantine [id list]
@@ -692,7 +739,7 @@ Usage: morpheus checks quarantine [id list]
     -h, --help                       Prints this help
 ```
 
-#### checks remove
+#### morpheus checks remove
 
 ```
 Usage: morpheus checks remove [id]
@@ -705,7 +752,7 @@ Usage: morpheus checks remove [id]
     -h, --help                       Prints this help
 ```
 
-#### checks update
+#### morpheus checks update
 
 ```
 Usage: morpheus checks update [id]
@@ -719,7 +766,7 @@ Usage: morpheus checks update [id]
 ```
 
 
-### clouds
+### morpheus clouds
 
 ```
 Usage: morpheus clouds [command] [options]
@@ -736,7 +783,7 @@ Commands:
 	update
 ```
 
-#### clouds add
+#### morpheus clouds add
 
 ```
 Usage: morpheus clouds add [name] --group GROUP --type TYPE
@@ -755,7 +802,7 @@ Usage: morpheus clouds add [name] --group GROUP --type TYPE
     -h, --help                       Prints this help
 ```
 
-#### clouds apply-security-groups
+#### morpheus clouds apply-security-groups
 
 ```
 Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
@@ -771,7 +818,7 @@ Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
     -h, --help                       Prints this help
 ```
 
-#### clouds firewall-disable
+#### morpheus clouds firewall-disable
 
 ```
 Usage: morpheus clouds firewall-disable [name]
@@ -785,7 +832,7 @@ Usage: morpheus clouds firewall-disable [name]
     -h, --help                       Prints this help
 ```
 
-#### clouds firewall-enable
+#### morpheus clouds firewall-enable
 
 ```
 Usage: morpheus clouds firewall-enable [name]
@@ -799,7 +846,7 @@ Usage: morpheus clouds firewall-enable [name]
     -h, --help                       Prints this help
 ```
 
-#### clouds get
+#### morpheus clouds get
 
 ```
 Usage: morpheus clouds get [name]
@@ -813,7 +860,7 @@ Usage: morpheus clouds get [name]
     -h, --help                       Prints this help
 ```
 
-#### clouds list
+#### morpheus clouds list
 
 ```
 Usage: morpheus clouds list
@@ -834,7 +881,7 @@ Usage: morpheus clouds list
     -h, --help                       Prints this help
 ```
 
-#### clouds remove
+#### morpheus clouds remove
 
 ```
 Usage: morpheus clouds remove [name]
@@ -850,7 +897,7 @@ Usage: morpheus clouds remove [name]
     -h, --help                       Prints this help
 ```
 
-#### clouds security-groups
+#### morpheus clouds security-groups
 
 ```
 Usage: morpheus clouds security-groups [name]
@@ -864,7 +911,7 @@ Usage: morpheus clouds security-groups [name]
     -h, --help                       Prints this help
 ```
 
-#### clouds types
+#### morpheus clouds types
 
 ```
 Usage: morpheus clouds types
@@ -878,7 +925,7 @@ Usage: morpheus clouds types
     -h, --help                       Prints this help
 ```
 
-#### clouds update
+#### morpheus clouds update
 
 ```
 Usage: morpheus clouds update [name] [options]
@@ -895,7 +942,7 @@ Usage: morpheus clouds update [name] [options]
 ```
 
 
-### deploy
+### morpheus deploy
 
 ```
 Usage: morpheus deploy [environment]
@@ -907,7 +954,7 @@ Deploy to an environment using the morpheus.yml file, located in the working dir
 ```
 
 
-### deployments
+### morpheus deployments
 
 ```
 Usage: morpheus deployments [command] [options]
@@ -919,7 +966,7 @@ Commands:
 	versions
 ```
 
-#### deployments add
+#### morpheus deployments add
 
 ```
 Usage: morpheus deployments add [name]
@@ -936,7 +983,7 @@ Usage: morpheus deployments add [name]
     -h, --help                       Prints this help
 ```
 
-#### deployments list
+#### morpheus deployments list
 
 ```
 Usage: morpheus deployments list
@@ -955,7 +1002,7 @@ Usage: morpheus deployments list
     -h, --help                       Prints this help
 ```
 
-#### deployments remove
+#### morpheus deployments remove
 
 ```
 Usage: morpheus deployments remove [name]
@@ -970,7 +1017,7 @@ Usage: morpheus deployments remove [name]
     -h, --help                       Prints this help
 ```
 
-#### deployments update
+#### morpheus deployments update
 
 ```
 Usage: morpheus deployments update [name] [options]
@@ -986,7 +1033,7 @@ Usage: morpheus deployments update [name] [options]
     -h, --help                       Prints this help
 ```
 
-#### deployments versions
+#### morpheus deployments versions
 
 ```
 Usage: morpheus deployments versions [name] versions
@@ -1006,7 +1053,7 @@ Usage: morpheus deployments versions [name] versions
 ```
 
 
-### groups
+### morpheus groups
 
 ```
 Usage: morpheus groups [command] [options]
@@ -1023,7 +1070,7 @@ Commands:
 	use
 ```
 
-#### groups add
+#### morpheus groups add
 
 ```
 Usage: morpheus groups add [name]
@@ -1045,7 +1092,7 @@ Usage: morpheus groups add [name]
 Create a new group.
 ```
 
-#### groups add-cloud
+#### morpheus groups add-cloud
 
 ```
 Usage: morpheus groups add-cloud [name] CLOUD
@@ -1061,7 +1108,7 @@ Usage: morpheus groups add-cloud [name] CLOUD
 Add a cloud to a group.
 ```
 
-#### groups current
+#### morpheus groups current
 
 ```
 Usage: morpheus groups current
@@ -1072,7 +1119,7 @@ Usage: morpheus groups current
 Prints the name of the current active group
 ```
 
-#### groups get
+#### morpheus groups get
 
 ```
 Usage: morpheus groups get [name]
@@ -1087,7 +1134,7 @@ Usage: morpheus groups get [name]
 This outputs details about a specific group.
 ```
 
-#### groups list
+#### morpheus groups list
 
 ```
 Usage: morpheus groups list
@@ -1107,7 +1154,7 @@ Usage: morpheus groups list
 This outputs a paginated list of groups.
 ```
 
-#### groups remove
+#### morpheus groups remove
 
 ```
 Usage: morpheus groups remove [name]
@@ -1124,7 +1171,7 @@ Usage: morpheus groups remove [name]
 Delete a group.
 ```
 
-#### groups remove-cloud
+#### morpheus groups remove-cloud
 
 ```
 Usage: morpheus groups remove-cloud [name] CLOUD
@@ -1140,7 +1187,7 @@ Usage: morpheus groups remove-cloud [name] CLOUD
 Remove a cloud from a group.
 ```
 
-#### groups unuse
+#### morpheus groups unuse
 
 ```
 Usage: morpheus groups unuse
@@ -1152,7 +1199,7 @@ This will clear the current active group.
 You will be prompted for a Group during provisioning.
 ```
 
-#### groups update
+#### morpheus groups update
 
 ```
 Usage: morpheus groups update [name] [options]
@@ -1173,7 +1220,7 @@ Usage: morpheus groups update [name] [options]
 Update an existing group.
 ```
 
-#### groups use
+#### morpheus groups use
 
 ```
 Usage: morpheus groups use [name]
@@ -1187,7 +1234,7 @@ You can still use the --group option to override this.
 ```
 
 
-### hosts
+### morpheus hosts
 
 ```
 Usage: morpheus hosts [command] [options]
@@ -1207,7 +1254,7 @@ Commands:
 	upgrade-agent
 ```
 
-#### hosts add
+#### morpheus hosts add
 
 ```
 Usage: morpheus hosts add [cloud] [name]
@@ -1227,7 +1274,7 @@ Usage: morpheus hosts add [cloud] [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts get
+#### morpheus hosts get
 
 ```
 Usage: morpheus hosts get [name]
@@ -1247,7 +1294,7 @@ Usage: morpheus hosts get [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts list
+#### morpheus hosts list
 
 ```
 Usage: morpheus hosts list
@@ -1274,7 +1321,7 @@ Usage: morpheus hosts list
     -h, --help                       Prints this help
 ```
 
-#### hosts logs
+#### morpheus hosts logs
 
 ```
 Usage: morpheus hosts logs [name]
@@ -1293,7 +1340,7 @@ Usage: morpheus hosts logs [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts make-managed
+#### morpheus hosts make-managed
 
 ```
 Usage: morpheus hosts make-managed [name]
@@ -1311,7 +1358,7 @@ Usage: morpheus hosts make-managed [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts remove
+#### morpheus hosts remove
 
 ```
 Usage: morpheus hosts remove [name] [-f] [-S]
@@ -1329,7 +1376,7 @@ Usage: morpheus hosts remove [name] [-f] [-S]
     -h, --help                       Prints this help
 ```
 
-#### hosts resize
+#### morpheus hosts resize
 
 ```
 Usage: morpheus hosts resize [name]
@@ -1346,7 +1393,7 @@ Usage: morpheus hosts resize [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts run-workflow
+#### morpheus hosts run-workflow
 
 ```
 Usage: morpheus hosts run-workflow [name] [workflow]
@@ -1361,7 +1408,7 @@ Usage: morpheus hosts run-workflow [name] [workflow]
     -h, --help                       Prints this help
 ```
 
-#### hosts server-types
+#### morpheus hosts server-types
 
 ```
 Usage: morpheus hosts server-types [cloud]
@@ -1374,7 +1421,7 @@ Usage: morpheus hosts server-types [cloud]
     -h, --help                       Prints this help
 ```
 
-#### hosts start
+#### morpheus hosts start
 
 ```
 Usage: morpheus hosts start [name]
@@ -1389,7 +1436,7 @@ Usage: morpheus hosts start [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts stats
+#### morpheus hosts stats
 
 ```
 Usage: morpheus hosts stats [name]
@@ -1403,7 +1450,7 @@ Usage: morpheus hosts stats [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts stop
+#### morpheus hosts stop
 
 ```
 Usage: morpheus hosts stop [name]
@@ -1418,7 +1465,7 @@ Usage: morpheus hosts stop [name]
     -h, --help                       Prints this help
 ```
 
-#### hosts upgrade-agent
+#### morpheus hosts upgrade-agent
 
 ```
 Usage: morpheus hosts upgrade-agent [name]
@@ -1434,7 +1481,7 @@ Usage: morpheus hosts upgrade-agent [name]
 ```
 
 
-### incidents
+### morpheus incidents
 
 ```
 Usage: morpheus incidents [command] [options]
@@ -1450,7 +1497,7 @@ Commands:
 	update
 ```
 
-#### incidents close
+#### morpheus incidents close
 
 ```
 Usage: morpheus incidents close [id list]
@@ -1466,7 +1513,7 @@ Usage: morpheus incidents close [id list]
     -h, --help                       Prints this help
 ```
 
-#### incidents get
+#### morpheus incidents get
 
 ```
 Usage: morpheus incidents get [id list]
@@ -1488,7 +1535,7 @@ Usage: morpheus incidents get [id list]
     -h, --help                       Prints this help
 ```
 
-#### incidents history
+#### morpheus incidents history
 
 ```
 Usage: morpheus incidents history [id] [options]
@@ -1513,7 +1560,7 @@ Usage: morpheus incidents history [id] [options]
     -h, --help                       Prints this help
 ```
 
-#### incidents list
+#### morpheus incidents list
 
 ```
 Usage: morpheus incidents list
@@ -1539,7 +1586,7 @@ Usage: morpheus incidents list
     -h, --help                       Prints this help
 ```
 
-#### incidents notifications
+#### morpheus incidents notifications
 
 ```
 Usage: morpheus incidents notifications [id] [options]
@@ -1562,7 +1609,7 @@ Usage: morpheus incidents notifications [id] [options]
     -h, --help                       Prints this help
 ```
 
-#### incidents quarantine
+#### morpheus incidents quarantine
 
 ```
 Usage: morpheus incidents quarantine [id list]
@@ -1576,7 +1623,7 @@ Usage: morpheus incidents quarantine [id list]
     -h, --help                       Prints this help
 ```
 
-#### incidents reopen
+#### morpheus incidents reopen
 
 ```
 Usage: morpheus incidents reopen [id list]
@@ -1592,7 +1639,7 @@ Usage: morpheus incidents reopen [id list]
     -h, --help                       Prints this help
 ```
 
-#### incidents stats
+#### morpheus incidents stats
 
 ```
 Usage: morpheus incidents stats
@@ -1607,7 +1654,7 @@ Usage: morpheus incidents stats
     -h, --help                       Prints this help
 ```
 
-#### incidents update
+#### morpheus incidents update
 
 ```
 Usage: morpheus incidents update [id]
@@ -1631,7 +1678,7 @@ Usage: morpheus incidents update [id]
 ```
 
 
-### instance-types
+### morpheus instance-types
 
 ```
 Usage: morpheus instance-types [command] [options]
@@ -1640,7 +1687,7 @@ Commands:
 	list
 ```
 
-#### instance-types get
+#### morpheus instance-types get
 
 ```
 Usage: morpheus instance-types get [name]
@@ -1652,7 +1699,7 @@ Usage: morpheus instance-types get [name]
     -h, --help                       Prints this help
 ```
 
-#### instance-types list
+#### morpheus instance-types list
 
 ```
 Usage: morpheus instance-types list
@@ -1670,7 +1717,7 @@ Usage: morpheus instance-types list
 ```
 
 
-### instances
+### morpheus instances
 
 ```
 Usage: morpheus instances [command] [options]
@@ -1707,7 +1754,7 @@ Commands:
 	update
 ```
 
-#### instances add
+#### morpheus instances add
 
 ```
 Usage: morpheus instances add [type] [name]
@@ -1728,7 +1775,7 @@ Usage: morpheus instances add [type] [name]
     -h, --help                       Prints this help
 ```
 
-#### instances apply-security-groups
+#### morpheus instances apply-security-groups
 
 ```
 Usage: morpheus instances apply-security-groups [name] [-S] [-c]
@@ -1745,7 +1792,7 @@ Usage: morpheus instances apply-security-groups [name] [-S] [-c]
     -h, --help                       Prints this help
 ```
 
-#### instances backup
+#### morpheus instances backup
 
 ```
 Usage: morpheus instances backup [name]
@@ -1760,7 +1807,7 @@ Usage: morpheus instances backup [name]
     -h, --help                       Prints this help
 ```
 
-#### instances backups
+#### morpheus instances backups
 
 ```
 Usage: morpheus instances backups [name]
@@ -1775,7 +1822,7 @@ Usage: morpheus instances backups [name]
     -h, --help                       Prints this help
 ```
 
-#### instances clone
+#### morpheus instances clone
 
 ```
 Usage: morpheus instances clone [name] -g GROUP
@@ -1793,14 +1840,14 @@ Usage: morpheus instances clone [name] -g GROUP
     -h, --help                       Prints this help
 ```
 
-#### instances console
+#### morpheus instances console
 
 ```
 Usage: morpheus instances console [name]
     -n, --node NODE_ID               Scope console to specific Container or VM
 ```
 
-#### instances delenv
+#### morpheus instances delenv
 
 ```
 Usage: morpheus instances delenv [name] VAR
@@ -1814,7 +1861,7 @@ Usage: morpheus instances delenv [name] VAR
     -h, --help                       Prints this help
 ```
 
-#### instances eject
+#### morpheus instances eject
 
 ```
 Usage: morpheus instances eject restart [name]
@@ -1829,7 +1876,7 @@ Usage: morpheus instances eject restart [name]
     -h, --help                       Prints this help
 ```
 
-#### instances envs
+#### morpheus instances envs
 
 ```
 Usage: morpheus instances envs [name]
@@ -1843,7 +1890,7 @@ Usage: morpheus instances envs [name]
     -h, --help                       Prints this help
 ```
 
-#### instances firewall-disable
+#### morpheus instances firewall-disable
 
 ```
 Usage: morpheus instances firewall-disable [name]
@@ -1858,7 +1905,7 @@ Usage: morpheus instances firewall-disable [name]
     -h, --help                       Prints this help
 ```
 
-#### instances firewall-enable
+#### morpheus instances firewall-enable
 
 ```
 Usage: morpheus instances firewall-enable [name]
@@ -1873,7 +1920,7 @@ Usage: morpheus instances firewall-enable [name]
     -h, --help                       Prints this help
 ```
 
-#### instances get
+#### morpheus instances get
 
 ```
 Usage: morpheus instances get [name]
@@ -1893,7 +1940,7 @@ Usage: morpheus instances get [name]
     -h, --help                       Prints this help
 ```
 
-#### instances import-snapshot
+#### morpheus instances import-snapshot
 
 ```
 Usage: morpheus instances import-snapshot [name]
@@ -1909,7 +1956,7 @@ Usage: morpheus instances import-snapshot [name]
     -h, --help                       Prints this help
 ```
 
-#### instances list
+#### morpheus instances list
 
 ```
 Usage: morpheus instances list
@@ -1936,7 +1983,7 @@ Usage: morpheus instances list
     -h, --help                       Prints this help
 ```
 
-#### instances logs
+#### morpheus instances logs
 
 ```
 Usage: morpheus instances logs [name]
@@ -1961,7 +2008,7 @@ Usage: morpheus instances logs [name]
     -h, --help                       Prints this help
 ```
 
-#### instances remove
+#### morpheus instances remove
 
 ```
 Usage: morpheus instances remove [name] [-fB]
@@ -1979,7 +2026,7 @@ Usage: morpheus instances remove [name] [-fB]
     -h, --help                       Prints this help
 ```
 
-#### instances resize
+#### morpheus instances resize
 
 ```
 Usage: morpheus instances resize [name]
@@ -1995,7 +2042,7 @@ Usage: morpheus instances resize [name]
     -h, --help                       Prints this help
 ```
 
-#### instances restart
+#### morpheus instances restart
 
 ```
 Usage: morpheus instances restart [name]
@@ -2010,7 +2057,7 @@ Usage: morpheus instances restart [name]
     -h, --help                       Prints this help
 ```
 
-#### instances restart-service
+#### morpheus instances restart-service
 
 ```
 Usage: morpheus instances restart-service [name]
@@ -2025,7 +2072,7 @@ Usage: morpheus instances restart-service [name]
     -h, --help                       Prints this help
 ```
 
-#### instances run-workflow
+#### morpheus instances run-workflow
 
 ```
 Usage: morpheus instances run-workflow [name] [workflow] [options]
@@ -2041,7 +2088,7 @@ Usage: morpheus instances run-workflow [name] [workflow] [options]
     -h, --help                       Prints this help
 ```
 
-#### instances security-groups
+#### morpheus instances security-groups
 
 ```
 Usage: morpheus instances security-groups [name]
@@ -2055,7 +2102,7 @@ Usage: morpheus instances security-groups [name]
     -h, --help                       Prints this help
 ```
 
-#### instances setenv
+#### morpheus instances setenv
 
 ```
 Usage: morpheus instances setenv [name] VAR VALUE [-e]
@@ -2072,7 +2119,7 @@ Usage: morpheus instances setenv [name] VAR VALUE [-e]
     -h, --help                       Prints this help
 ```
 
-#### instances start
+#### morpheus instances start
 
 ```
 Usage: morpheus instances start [name]
@@ -2086,7 +2133,7 @@ Usage: morpheus instances start [name]
     -h, --help                       Prints this help
 ```
 
-#### instances start-service
+#### morpheus instances start-service
 
 ```
 Usage: morpheus instances start-service [name]
@@ -2100,7 +2147,7 @@ Usage: morpheus instances start-service [name]
     -h, --help                       Prints this help
 ```
 
-#### instances stats
+#### morpheus instances stats
 
 ```
 Usage: morpheus instances stats [name]
@@ -2114,7 +2161,7 @@ Usage: morpheus instances stats [name]
     -h, --help                       Prints this help
 ```
 
-#### instances status-check
+#### morpheus instances status-check
 
 ```
 Usage: morpheus instances status-check [name]
@@ -2128,7 +2175,7 @@ Usage: morpheus instances status-check [name]
     -h, --help                       Prints this help
 ```
 
-#### instances stop
+#### morpheus instances stop
 
 ```
 Usage: morpheus instances stop [name]
@@ -2143,7 +2190,7 @@ Usage: morpheus instances stop [name]
     -h, --help                       Prints this help
 ```
 
-#### instances stop-service
+#### morpheus instances stop-service
 
 ```
 Usage: morpheus instances stop-service [name]
@@ -2158,7 +2205,7 @@ Usage: morpheus instances stop-service [name]
     -h, --help                       Prints this help
 ```
 
-#### instances suspend
+#### morpheus instances suspend
 
 ```
 Usage: morpheus instances suspend [name]
@@ -2173,7 +2220,7 @@ Usage: morpheus instances suspend [name]
     -h, --help                       Prints this help
 ```
 
-#### instances update
+#### morpheus instances update
 
 ```
 Usage: morpheus instances update [name]
@@ -2190,7 +2237,7 @@ Usage: morpheus instances update [name]
 ```
 
 
-### key-pairs
+### morpheus key-pairs
 
 ```
 Usage: morpheus key-pairs [command] [options]
@@ -2202,7 +2249,7 @@ Commands:
 	update
 ```
 
-#### key-pairs add
+#### morpheus key-pairs add
 
 ```
 Usage: morpheus key-pairs add [name] [options]
@@ -2226,7 +2273,7 @@ Usage: morpheus key-pairs add [name] [options]
     -h, --help                       Prints this help
 ```
 
-#### key-pairs get
+#### morpheus key-pairs get
 
 ```
 Usage: morpheus key-pairs get [name]
@@ -2239,7 +2286,7 @@ Usage: morpheus key-pairs get [name]
     -h, --help                       Prints this help
 ```
 
-#### key-pairs list
+#### morpheus key-pairs list
 
 ```
 Usage: morpheus key-pairs list
@@ -2257,7 +2304,7 @@ Usage: morpheus key-pairs list
     -h, --help                       Prints this help
 ```
 
-#### key-pairs remove
+#### morpheus key-pairs remove
 
 ```
 Usage: morpheus key-pairs remove [name]
@@ -2272,7 +2319,7 @@ Usage: morpheus key-pairs remove [name]
     -h, --help                       Prints this help
 ```
 
-#### key-pairs update
+#### morpheus key-pairs update
 
 ```
 Usage: morpheus key-pairs update [name] [options]
@@ -2289,7 +2336,7 @@ Usage: morpheus key-pairs update [name] [options]
 ```
 
 
-### library
+### morpheus library
 
 ```
 Usage: morpheus library [command] [options]
@@ -2312,7 +2359,7 @@ Commands:
 	update
 ```
 
-#### library add
+#### morpheus library add
 
 ```
 Usage: morpheus library add
@@ -2326,7 +2373,7 @@ Usage: morpheus library add
     -h, --help                       Prints this help
 ```
 
-#### library add-version
+#### morpheus library add-version
 
 ```
 Usage: morpheus library add-version [name]
@@ -2339,7 +2386,7 @@ Usage: morpheus library add-version [name]
     -h, --help                       Prints this help
 ```
 
-#### library get
+#### morpheus library get
 
 ```
 Usage: morpheus library get [name]
@@ -2351,7 +2398,7 @@ Usage: morpheus library get [name]
     -h, --help                       Prints this help
 ```
 
-#### library list
+#### morpheus library list
 
 ```
 Usage: morpheus library list
@@ -2368,7 +2415,7 @@ Usage: morpheus library list
     -h, --help                       Prints this help
 ```
 
-#### library option-lists
+#### morpheus library option-lists
 
 ```
 Usage: morpheus library option-lists
@@ -2387,7 +2434,7 @@ Usage: morpheus library option-lists
 This outputs a list of custom Option List records.
 ```
 
-#### library option-lists-add
+#### morpheus library option-lists-add
 
 ```
 Usage: morpheus library option-lists-add [type] [options]
@@ -2412,7 +2459,7 @@ Usage: morpheus library option-lists-add [type] [options]
     -h, --help                       Prints this help
 ```
 
-#### library option-lists-get
+#### morpheus library option-lists-get
 
 ```
 Usage: morpheus library option-lists-get [name]
@@ -2426,7 +2473,7 @@ Usage: morpheus library option-lists-get [name]
 This outputs details about a particular Option List.
 ```
 
-#### library option-lists-remove
+#### morpheus library option-lists-remove
 
 ```
 Usage: morpheus library option-lists-remove [name]
@@ -2439,7 +2486,7 @@ Usage: morpheus library option-lists-remove [name]
     -h, --help                       Prints this help
 ```
 
-#### library option-lists-update
+#### morpheus library option-lists-update
 
 ```
 Usage: morpheus library option-lists-update [name] [options]
@@ -2463,7 +2510,7 @@ Usage: morpheus library option-lists-update [name] [options]
     -h, --help                       Prints this help
 ```
 
-#### library option-types
+#### morpheus library option-types
 
 ```
 Usage: morpheus library option-types
@@ -2480,7 +2527,7 @@ Usage: morpheus library option-types
     -h, --help                       Prints this help
 ```
 
-#### library option-types-add
+#### morpheus library option-types-add
 
 ```
 Usage: morpheus library option-types-add [options]
@@ -2504,7 +2551,7 @@ Usage: morpheus library option-types-add [options]
     -h, --help                       Prints this help
 ```
 
-#### library option-types-get
+#### morpheus library option-types-get
 
 ```
 Usage: morpheus library option-types-get [name]
@@ -2516,7 +2563,7 @@ Usage: morpheus library option-types-get [name]
     -h, --help                       Prints this help
 ```
 
-#### library option-types-remove
+#### morpheus library option-types-remove
 
 ```
 Usage: morpheus library option-types-remove [name]
@@ -2529,7 +2576,7 @@ Usage: morpheus library option-types-remove [name]
     -h, --help                       Prints this help
 ```
 
-#### library option-types-update
+#### morpheus library option-types-update
 
 ```
 Usage: morpheus library option-types-update [name] [options]
@@ -2553,7 +2600,7 @@ Usage: morpheus library option-types-update [name] [options]
     -h, --help                       Prints this help
 ```
 
-#### library remove
+#### morpheus library remove
 
 ```
 Usage: morpheus library remove [name]
@@ -2566,7 +2613,7 @@ Usage: morpheus library remove [name]
     -h, --help                       Prints this help
 ```
 
-#### library update
+#### morpheus library update
 
 ```
 Usage: morpheus library update [name] [options]
@@ -2581,7 +2628,7 @@ Usage: morpheus library update [name] [options]
 ```
 
 
-### license
+### morpheus license
 
 ```
 Usage: morpheus license [command] [options]
@@ -2590,7 +2637,7 @@ Commands:
 	get
 ```
 
-#### license apply
+#### morpheus license apply
 
 ```
 Usage: morpheus license apply [key]
@@ -2604,7 +2651,7 @@ Usage: morpheus license apply [key]
     -h, --help                       Prints this help
 ```
 
-#### license get
+#### morpheus license get
 
 ```
 Usage: morpheus license get
@@ -2619,7 +2666,7 @@ Usage: morpheus license get
 ```
 
 
-### load-balancers
+### morpheus load-balancers
 
 ```
 Usage: morpheus load-balancers [command] [options]
@@ -2632,7 +2679,7 @@ Commands:
 	update
 ```
 
-#### load-balancers add
+#### morpheus load-balancers add
 
 ```
 Usage: morpheus load-balancers add [name] -t LB_TYPE
@@ -2649,7 +2696,7 @@ Usage: morpheus load-balancers add [name] -t LB_TYPE
     -h, --help                       Prints this help
 ```
 
-#### load-balancers get
+#### morpheus load-balancers get
 
 ```
 Usage: morpheus load-balancers get [name]
@@ -2663,7 +2710,7 @@ Usage: morpheus load-balancers get [name]
     -h, --help                       Prints this help
 ```
 
-#### load-balancers list
+#### morpheus load-balancers list
 
 ```
 Usage: morpheus load-balancers list
@@ -2682,7 +2729,7 @@ Usage: morpheus load-balancers list
     -h, --help                       Prints this help
 ```
 
-#### load-balancers remove
+#### morpheus load-balancers remove
 
 ```
 Usage: morpheus load-balancers remove [name]
@@ -2697,7 +2744,7 @@ Usage: morpheus load-balancers remove [name]
     -h, --help                       Prints this help
 ```
 
-#### load-balancers types
+#### morpheus load-balancers types
 
 ```
 Usage: morpheus load-balancers types
@@ -2711,7 +2758,7 @@ Usage: morpheus load-balancers types
     -h, --help                       Prints this help
 ```
 
-#### load-balancers update
+#### morpheus load-balancers update
 
 ```
 Usage: morpheus load-balancers update [name] [options]
@@ -2728,7 +2775,7 @@ Usage: morpheus load-balancers update [name] [options]
 ```
 
 
-### login
+### morpheus login
 
 ```
 Usage: morpheus login
@@ -2745,7 +2792,7 @@ Usage: morpheus login
 ```
 
 
-### logout
+### morpheus logout
 
 ```
 Usage: morpheus logout
@@ -2758,7 +2805,7 @@ Usage: morpheus logout
 ```
 
 
-### monitoring-contacts
+### morpheus monitoring-contacts
 
 ```
 Usage: morpheus monitoring-contacts [command] [options]
@@ -2770,7 +2817,7 @@ Commands:
 	update
 ```
 
-#### monitoring-contacts add
+#### morpheus monitoring-contacts add
 
 ```
 Usage: morpheus monitoring-contacts add [id]
@@ -2787,7 +2834,7 @@ Usage: morpheus monitoring-contacts add [id]
     -h, --help                       Prints this help
 ```
 
-#### monitoring-contacts get
+#### morpheus monitoring-contacts get
 
 ```
 Usage: morpheus monitoring-contacts get [id list]
@@ -2809,7 +2856,7 @@ Usage: morpheus monitoring-contacts get [id list]
     -h, --help                       Prints this help
 ```
 
-#### monitoring-contacts list
+#### morpheus monitoring-contacts list
 
 ```
 Usage: morpheus monitoring-contacts list
@@ -2832,7 +2879,7 @@ Usage: morpheus monitoring-contacts list
     -h, --help                       Prints this help
 ```
 
-#### monitoring-contacts remove
+#### morpheus monitoring-contacts remove
 
 ```
 Usage: morpheus monitoring-contacts remove [id list]
@@ -2848,7 +2895,7 @@ Usage: morpheus monitoring-contacts remove [id list]
     -h, --help                       Prints this help
 ```
 
-#### monitoring-contacts update
+#### morpheus monitoring-contacts update
 
 ```
 Usage: morpheus monitoring-contacts update [id]
@@ -2866,7 +2913,7 @@ Usage: morpheus monitoring-contacts update [id]
 ```
 
 
-### remote
+### morpheus remote
 
 ```
 Usage: morpheus remote [command] [options]
@@ -2883,7 +2930,7 @@ Commands:
 	use
 ```
 
-#### remote add
+#### morpheus remote add
 
 ```
 Usage: morpheus remote add [name] [url]
@@ -2902,7 +2949,7 @@ This will add a new remote appliance to your configuration.
 If it's the first one, it will be made the current remote appliance.
 ```
 
-#### remote check
+#### morpheus remote check
 
 ```
 Usage: morpheus remote check [name]
@@ -2917,7 +2964,7 @@ It makes an api request to the configured appliance url, and stores the status
 of the server and other info, e.g. version, in the local morpheus cli configuration.
 ```
 
-#### remote current
+#### morpheus remote current
 
 ```
 Usage: morpheus remote current
@@ -2929,7 +2976,7 @@ Usage: morpheus remote current
 Print details about the current remote appliance.The default behavior is the same as 'remote get current'.
 ```
 
-#### remote get
+#### morpheus remote get
 
 ```
 Usage: morpheus remote get [name]
@@ -2947,7 +2994,7 @@ Usage: morpheus remote get [name]
     -h, --help                       Prints this help
 ```
 
-#### remote list
+#### morpheus remote list
 
 ```
 Usage: morpheus remote list
@@ -2960,7 +3007,7 @@ the current appliance. The current appliance is where morpheus will send
 its commands by default. That is, in absence of the '--remote' option.
 ```
 
-#### remote remove
+#### morpheus remote remove
 
 ```
 Usage: morpheus remote remove [name]
@@ -2973,7 +3020,7 @@ Usage: morpheus remote remove [name]
 This will delete an appliance from your list.
 ```
 
-#### remote setup
+#### morpheus remote setup
 
 ```
 Usage: morpheus remote setup
@@ -2991,7 +3038,7 @@ You will be prompted to create the master account.
 This is only available on a new, freshly installed, remote appliance.
 ```
 
-#### remote unuse
+#### morpheus remote unuse
 
 ```
 Usage: morpheus remote unuse
@@ -3003,7 +3050,7 @@ This clears the current remote appliance.
 You will need to use an appliance, or pass the --remote option to your commands.
 ```
 
-#### remote update
+#### morpheus remote update
 
 ```
 Usage: morpheus remote update [name]
@@ -3019,7 +3066,7 @@ Usage: morpheus remote update [name]
 This can be used to update remote appliance settings.
 ```
 
-#### remote use
+#### morpheus remote use
 
 ```
 Usage: morpheus remote use [name]
@@ -3034,7 +3081,7 @@ You may override this with the --remote option in your commands.
 ```
 
 
-### roles
+### morpheus roles
 
 ```
 Usage: morpheus roles [command] [options]
@@ -3053,7 +3100,7 @@ Commands:
 	update-instance-type-access
 ```
 
-#### roles add
+#### morpheus roles add
 
 ```
 Usage: morpheus roles add [options]
@@ -3079,7 +3126,7 @@ Usage: morpheus roles add [options]
     -h, --help                       Prints this help
 ```
 
-#### roles get
+#### morpheus roles get
 
 ```
 Usage: morpheus roles get [name]
@@ -3096,7 +3143,7 @@ Usage: morpheus roles get [name]
     -h, --help                       Prints this help
 ```
 
-#### roles list
+#### morpheus roles list
 
 ```
 Usage: morpheus roles list
@@ -3113,7 +3160,7 @@ Usage: morpheus roles list
     -h, --help                       Prints this help
 ```
 
-#### roles remove
+#### morpheus roles remove
 
 ```
 Usage: morpheus roles remove [name]
@@ -3126,7 +3173,7 @@ Usage: morpheus roles remove [name]
     -h, --help                       Prints this help
 ```
 
-#### roles update
+#### morpheus roles update
 
 ```
 Usage: morpheus roles update [name] [options]
@@ -3150,7 +3197,7 @@ Usage: morpheus roles update [name] [options]
     -h, --help                       Prints this help
 ```
 
-#### roles update-cloud-access
+#### morpheus roles update-cloud-access
 
 ```
 Usage: morpheus roles update-cloud-access [name] [cloud] [full|none]
@@ -3163,7 +3210,7 @@ Usage: morpheus roles update-cloud-access [name] [cloud] [full|none]
     -h, --help                       Prints this help
 ```
 
-#### roles update-feature-access
+#### morpheus roles update-feature-access
 
 ```
 Usage: morpheus roles update-feature-access [name] [code] [full|read|none]
@@ -3175,7 +3222,7 @@ Usage: morpheus roles update-feature-access [name] [code] [full|read|none]
     -h, --help                       Prints this help
 ```
 
-#### roles update-global-cloud-access
+#### morpheus roles update-global-cloud-access
 
 ```
 Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
@@ -3187,7 +3234,7 @@ Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
     -h, --help                       Prints this help
 ```
 
-#### roles update-global-group-access
+#### morpheus roles update-global-group-access
 
 ```
 Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom|none]
@@ -3199,7 +3246,7 @@ Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom
     -h, --help                       Prints this help
 ```
 
-#### roles update-global-instance-type-access
+#### morpheus roles update-global-instance-type-access
 
 ```
 Usage: morpheus roles update-global-instance-type-access [name] [full|custom|none]
@@ -3211,7 +3258,7 @@ Usage: morpheus roles update-global-instance-type-access [name] [full|custom|non
     -h, --help                       Prints this help
 ```
 
-#### roles update-group-access
+#### morpheus roles update-group-access
 
 ```
 Usage: morpheus roles update-group-access [name] [group] [full|read|none]
@@ -3223,7 +3270,7 @@ Usage: morpheus roles update-group-access [name] [group] [full|read|none]
     -h, --help                       Prints this help
 ```
 
-#### roles update-instance-type-access
+#### morpheus roles update-instance-type-access
 
 ```
 Usage: morpheus roles update-instance-type-access [name] [instance-type] [full|none]
@@ -3236,7 +3283,7 @@ Usage: morpheus roles update-instance-type-access [name] [instance-type] [full|n
 ```
 
 
-### security-group-rules
+### morpheus security-group-rules
 
 ```
 Usage: morpheus security-group-rules [command] [options]
@@ -3247,7 +3294,7 @@ Commands:
 	remove
 ```
 
-#### security-group-rules add-custom-rule
+#### morpheus security-group-rules add-custom-rule
 
 ```
 Usage: morpheus security-group-rules add-custom-rule SOURCE_CIDR PORT_RANGE PROTOCOL [options]
@@ -3263,7 +3310,7 @@ Usage: morpheus security-group-rules add-custom-rule SOURCE_CIDR PORT_RANGE PROT
     -h, --help                       Prints this help
 ```
 
-#### security-group-rules add-instance-rule
+#### morpheus security-group-rules add-instance-rule
 
 ```
 Usage: morpheus security-group-rules add_instance_rule SOURCE_CIDR INSTANCE_TYPE_ID [options]
@@ -3278,7 +3325,7 @@ Usage: morpheus security-group-rules add_instance_rule SOURCE_CIDR INSTANCE_TYPE
     -h, --help                       Prints this help
 ```
 
-#### security-group-rules list
+#### morpheus security-group-rules list
 
 ```
 Usage: morpheus security-group-rules list [id]
@@ -3290,7 +3337,7 @@ Usage: morpheus security-group-rules list [id]
     -h, --help                       Prints this help
 ```
 
-#### security-group-rules remove
+#### morpheus security-group-rules remove
 
 ```
 Usage: morpheus security-group-rules remove [id] [options]
@@ -3304,7 +3351,7 @@ Usage: morpheus security-group-rules remove [id] [options]
 ```
 
 
-### security-groups
+### morpheus security-groups
 
 ```
 Usage: morpheus security-groups [command] [options]
@@ -3317,7 +3364,7 @@ Commands:
 	use
 ```
 
-#### security-groups add
+#### morpheus security-groups add
 
 ```
 Usage: morpheus security-groups add [name] [options]
@@ -3330,7 +3377,7 @@ Usage: morpheus security-groups add [name] [options]
     -h, --help                       Prints this help
 ```
 
-#### security-groups get
+#### morpheus security-groups get
 
 ```
 Usage: morpheus security-groups get [id]
@@ -3342,7 +3389,7 @@ Usage: morpheus security-groups get [id]
     -h, --help                       Prints this help
 ```
 
-#### security-groups list
+#### morpheus security-groups list
 
 ```
 Usage: morpheus security-groups list
@@ -3354,7 +3401,7 @@ Usage: morpheus security-groups list
     -h, --help                       Prints this help
 ```
 
-#### security-groups remove
+#### morpheus security-groups remove
 
 ```
 Usage: morpheus security-groups remove [id]
@@ -3366,7 +3413,7 @@ Usage: morpheus security-groups remove [id]
     -h, --help                       Prints this help
 ```
 
-#### security-groups unuse
+#### morpheus security-groups unuse
 
 ```
 Usage: morpheus security-groups use [id] [--none]
@@ -3376,7 +3423,7 @@ Usage: morpheus security-groups use [id] [--none]
     -h, --help                       Prints this help
 ```
 
-#### security-groups use
+#### morpheus security-groups use
 
 ```
 Usage: morpheus security-groups use [id] [--none]
@@ -3387,7 +3434,7 @@ Usage: morpheus security-groups use [id] [--none]
 ```
 
 
-### shell
+### morpheus shell
 
 ```
 Usage: morpheus shell
@@ -3399,7 +3446,7 @@ Usage: morpheus shell
 ```
 
 
-### tasks
+### morpheus tasks
 
 ```
 Usage: morpheus tasks [command] [options]
@@ -3412,7 +3459,7 @@ Commands:
 	update
 ```
 
-#### tasks add
+#### morpheus tasks add
 
 ```
 Usage: morpheus tasks add [name] -t TASK_TYPE
@@ -3430,7 +3477,7 @@ Usage: morpheus tasks add [name] -t TASK_TYPE
     -h, --help                       Prints this help
 ```
 
-#### tasks get
+#### morpheus tasks get
 
 ```
 Usage: morpheus tasks get [task]
@@ -3444,7 +3491,7 @@ Usage: morpheus tasks get [task]
     -h, --help                       Prints this help
 ```
 
-#### tasks list
+#### morpheus tasks list
 
 ```
 Usage: morpheus tasks list
@@ -3463,7 +3510,7 @@ Usage: morpheus tasks list
     -h, --help                       Prints this help
 ```
 
-#### tasks remove
+#### morpheus tasks remove
 
 ```
 Usage: morpheus tasks remove [task]
@@ -3479,7 +3526,7 @@ Usage: morpheus tasks remove [task]
     -h, --help                       Prints this help
 ```
 
-#### tasks types
+#### morpheus tasks types
 
 ```
 Usage: morpheus tasks types
@@ -3493,7 +3540,7 @@ Usage: morpheus tasks types
     -h, --help                       Prints this help
 ```
 
-#### tasks update
+#### morpheus tasks update
 
 ```
 Usage: morpheus tasks update [task] [options]
@@ -3510,7 +3557,7 @@ Usage: morpheus tasks update [task] [options]
 ```
 
 
-### users
+### morpheus users
 
 ```
 Usage: morpheus users [command] [options]
@@ -3522,7 +3569,7 @@ Commands:
 	update
 ```
 
-#### users add
+#### morpheus users add
 
 ```
 Usage: morpheus users add [options]
@@ -3552,7 +3599,7 @@ Usage: morpheus users add [options]
     -h, --help                       Prints this help
 ```
 
-#### users get
+#### morpheus users get
 
 ```
 Usage: morpheus users get [username]
@@ -3568,7 +3615,7 @@ Usage: morpheus users get [username]
     -h, --help                       Prints this help
 ```
 
-#### users list
+#### morpheus users list
 
 ```
 Usage: morpheus users list
@@ -3587,7 +3634,7 @@ Usage: morpheus users list
     -h, --help                       Prints this help
 ```
 
-#### users remove
+#### morpheus users remove
 
 ```
 Usage: morpheus users remove [username]
@@ -3602,7 +3649,7 @@ Usage: morpheus users remove [username]
     -h, --help                       Prints this help
 ```
 
-#### users update
+#### morpheus users update
 
 ```
 Usage: morpheus users update [username] [options]
@@ -3633,7 +3680,7 @@ Usage: morpheus users update [username] [options]
 ```
 
 
-### version
+### morpheus version
 
 ```
 morpheus version
@@ -3644,7 +3691,7 @@ morpheus version
 ```
 
 
-### virtual-images
+### morpheus virtual-images
 
 ```
 Usage: morpheus virtual-images [command] [options]
@@ -3659,7 +3706,7 @@ Commands:
 	update
 ```
 
-#### virtual-images add
+#### morpheus virtual-images add
 
 ```
 Usage: morpheus virtual-images add [name] -t TYPE
@@ -3676,7 +3723,7 @@ Usage: morpheus virtual-images add [name] -t TYPE
     -h, --help                       Prints this help
 ```
 
-#### virtual-images add-file
+#### morpheus virtual-images add-file
 
 ```
 Usage: morpheus virtual-images add-file [name] [filepath]
@@ -3690,7 +3737,7 @@ Usage: morpheus virtual-images add-file [name] [filepath]
     -h, --help                       Prints this help
 ```
 
-#### virtual-images get
+#### morpheus virtual-images get
 
 ```
 Usage: morpheus virtual-images get [name]
@@ -3704,7 +3751,7 @@ Usage: morpheus virtual-images get [name]
     -h, --help                       Prints this help
 ```
 
-#### virtual-images list
+#### morpheus virtual-images list
 
 ```
 Usage: morpheus virtual-images list
@@ -3727,7 +3774,7 @@ Usage: morpheus virtual-images list
     -h, --help                       Prints this help
 ```
 
-#### virtual-images remove
+#### morpheus virtual-images remove
 
 ```
 Usage: morpheus virtual-images remove [name]
@@ -3742,7 +3789,7 @@ Usage: morpheus virtual-images remove [name]
     -h, --help                       Prints this help
 ```
 
-#### virtual-images remove-file
+#### morpheus virtual-images remove-file
 
 ```
 Usage: morpheus virtual-images remove-file [name] [filename]
@@ -3757,7 +3804,7 @@ Usage: morpheus virtual-images remove-file [name] [filename]
     -h, --help                       Prints this help
 ```
 
-#### virtual-images types
+#### morpheus virtual-images types
 
 ```
 Usage: morpheus virtual-images types
@@ -3771,7 +3818,7 @@ Usage: morpheus virtual-images types
     -h, --help                       Prints this help
 ```
 
-#### virtual-images update
+#### morpheus virtual-images update
 
 ```
 Usage: morpheus virtual-images update [name] [options]
@@ -3788,7 +3835,7 @@ Usage: morpheus virtual-images update [name] [options]
 ```
 
 
-### whoami
+### morpheus whoami
 
 ```
 Usage: morpheus whoami [options]
@@ -3806,7 +3853,7 @@ Usage: morpheus whoami [options]
 ```
 
 
-### workflows
+### morpheus workflows
 
 ```
 Usage: morpheus workflows [command] [options]
@@ -3818,7 +3865,7 @@ Commands:
 	update
 ```
 
-#### workflows add
+#### morpheus workflows add
 
 ```
 Usage: morpheus workflows add [name] --tasks x,y,z
@@ -3833,7 +3880,7 @@ Usage: morpheus workflows add [name] --tasks x,y,z
     -h, --help                       Prints this help
 ```
 
-#### workflows get
+#### morpheus workflows get
 
 ```
 Usage: morpheus workflows get [task]
@@ -3847,7 +3894,7 @@ Usage: morpheus workflows get [task]
     -h, --help                       Prints this help
 ```
 
-#### workflows list
+#### morpheus workflows list
 
 ```
 Usage: morpheus workflows list
@@ -3866,7 +3913,7 @@ Usage: morpheus workflows list
     -h, --help                       Prints this help
 ```
 
-#### workflows remove
+#### morpheus workflows remove
 
 ```
 Usage: morpheus workflows remove [name]
@@ -3882,7 +3929,7 @@ Usage: morpheus workflows remove [name]
     -h, --help                       Prints this help
 ```
 
-#### workflows update
+#### morpheus workflows update
 
 ```
 Usage: morpheus workflows update [name] --tasks x,y,z
