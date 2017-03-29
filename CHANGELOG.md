@@ -14,13 +14,14 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New option `--fields` for commands `hosts list`, `hosts get`, `instances list` and `instances get`
 * New commands `library option-types` and `library option-lists`
 * Aligned and right justified labels for Details output
-* Tweaks to `--help` output. The "Common Options" header was removed
-* New command `whoami --token`
-* New command `curl`
+* Tweaks to `--help` output.
+* New command `whoami -t` to print the token only
+* New command `curl` for adhoc api testing.
 * New command `man` for viewing the [CLI-Manual](CLI-Manual)
 
 ### Fixes
-* Add missing command `instances logs`
+* Fixed missing command `instances logs`
+* Errors are now written to STDERR.
 
 ## 2.10.3
 
