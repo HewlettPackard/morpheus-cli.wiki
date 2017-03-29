@@ -15,7 +15,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New command `whoami -t` to print your access token only.
 * New command `curl` for adhoc api testing.
 * New command `man` for viewing the [CLI-Manual](CLI-Manual).
-* Formatting changesfor Details output, aligned and right justified labels.
+* Formatting changes for Details output, aligned and right justified labels.
 * Formatting changes for `--help` output.
 
 ### Fixes
