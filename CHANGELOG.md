@@ -8,16 +8,15 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * Improved `remote` commands. Added `remote get`, `remote check`. Remote appliance status and session activity can now be seen.
-* New command `incidents` for managing monitoring incidents
-* New command `checks` for managing monitoring checks
-* New option `--csv`, for commands `hosts list`, `hosts get`, `instances list` and `instances get`
-* New option `--fields` for commands `hosts list`, `hosts get`, `instances list` and `instances get`
+* New command `incidents` for managing monitoring incidents.
+* New command `checks` for managing monitoring checks.
+* New options `--csv` and `--fields`.  Only available for `hosts` and `instances` at the moment.
 * New commands `library option-types` and `library option-lists`
-* Aligned and right justified labels for Details output
-* Tweaks to `--help` output.
-* New command `whoami -t` to print the token only
+* New command `whoami -t` to print your access token only.
 * New command `curl` for adhoc api testing.
-* New command `man` for viewing the [CLI-Manual](CLI-Manual)
+* New command `man` for viewing the [CLI-Manual](CLI-Manual).
+* Formatting changesfor Details output, aligned and right justified labels.
+* Formatting changes for `--help` output.
 
 ### Fixes
 * Fixed missing command `instances logs`
