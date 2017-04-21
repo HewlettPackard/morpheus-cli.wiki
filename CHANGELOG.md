@@ -4,6 +4,20 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 2.11.1
+
+### Enhancements
+* New command `containers action|actions|get|reject|restart|start|stop|suspend`
+* New command `instances containers` and `instances get --containers`
+* New command `instances scaling` and  `instances --scaling`
+* New command `instances scaling-update`
+* New command `instances action|actions`
+
+### Fixes
+* Fix `load-balancers add`
+* Fix issue with Virtual Image prompt being optional when provisioning a private image.
+* Fix issue with whoami --remote
+
 ## 2.11.0
 
 ### Enhancements
