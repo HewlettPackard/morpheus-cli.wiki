@@ -65,6 +65,7 @@ Commands:
 	apps
 	checks
 	clouds
+	containers
 	deploy
 	deployments
 	groups
@@ -474,8 +475,7 @@ Commands:
 
 ```
 Usage: morpheus apps add [name]
-        --name VALUE                 Name
-                                     Enter a name for this app
+        --name VALUE                 Name - Enter a name for this app
         --description VALUE          Description (optional)
     -g, --group GROUP                Group Name or ID
     -O, --option OPTION              Option in the format var="value"
@@ -631,8 +631,7 @@ Usage: morpheus apps security-groups [name]
 
 ```
 Usage: morpheus apps update [name]
-        --name VALUE                 Name (optional)
-                                     Enter a name for this app
+        --name VALUE                 Name (optional) - Enter a name for this app
         --description VALUE          Description (optional)
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
@@ -949,6 +948,167 @@ Usage: morpheus clouds update [name] [options]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+
+### morpheus containers
+
+```
+Usage: morpheus containers [command] [options]
+Commands:
+	action
+	actions
+	eject
+	get
+	restart
+	start
+	stop
+	suspend
+```
+
+#### morpheus containers action
+
+```
+Usage: morpheus containers action [id list] -a CODE
+    -a, --action CODE                Container Action CODE to execute
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Execute an action for a container or containers
+```
+
+#### morpheus containers actions
+
+```
+Usage: morpheus containers actions [id list]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This outputs the list of the actions available to specified container(s).
+```
+
+#### morpheus containers eject
+
+```
+Usage: morpheus containers eject [id list]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### morpheus containers get
+
+```
+Usage: morpheus containers get [name]
+        --actions                    Display Available Actions
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### morpheus containers restart
+
+```
+Usage: morpheus containers restart [id list]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### morpheus containers start
+
+```
+Usage: morpheus containers start [id list]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### morpheus containers stop
+
+```
+Usage: morpheus containers stop [id list]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
+#### morpheus containers suspend
+
+```
+Usage: morpheus containers suspend [id list]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
@@ -1314,6 +1474,7 @@ Usage: morpheus hosts get [name]
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
         --csv-quotes                 Quote values for CSV Output. Default: false
         --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
         --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -1330,6 +1491,25 @@ Usage: morpheus hosts get [name]
 Usage: morpheus hosts list
     -g, --group GROUP                Group Name or ID
     -c, --cloud CLOUD                Cloud Name or ID
+    -M, --managed                    Show only Managed Servers
+    -U, --unmanaged                  Show only Unmanaged Servers
+    -t, --type TYPE                  Show only Certain Server Types
+    -p, --power STATE                Filter by Power Status
+    -i, --ip IPADDRESS               Filter by IP Address
+        --vm
+                                     Show only virtual machines
+        --hypervisor
+                                     Show only VM Hypervisors
+        --container
+                                     Show only Container Hypervisors
+        --baremetal
+                                     Show only Baremetal Servers
+        --status STATUS
+                                     Filter by Status
+        --agent
+                                     Show only Servers with the agent installed
+        --noagent
+                                     Show only Servers with No agent
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -1337,6 +1517,7 @@ Usage: morpheus hosts list
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -1480,6 +1661,13 @@ Usage: morpheus hosts start [name]
 Usage: morpheus hosts stats [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -1767,12 +1955,15 @@ Usage: morpheus instance-types list
 ```
 Usage: morpheus instances [command] [options]
 Commands:
+	action
+	actions
 	add
 	apply-security-groups
 	backup
 	backups
 	clone
 	console
+	containers
 	delenv
 	eject
 	envs
@@ -1787,6 +1978,8 @@ Commands:
 	restart
 	restart-service
 	run-workflow
+	scaling
+	scaling-update
 	security-groups
 	setenv
 	start
@@ -1797,6 +1990,43 @@ Commands:
 	stop-service
 	suspend
 	update
+```
+
+#### morpheus instances action
+
+```
+Usage: morpheus instances action [id list] -a CODE
+    -a, --action CODE                Instance Action CODE to execute
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Execute an action for a instance or instances
+```
+
+#### morpheus instances actions
+
+```
+Usage: morpheus instances actions [id or name list]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+This outputs the list of the actions available to specified instance(s).
 ```
 
 #### morpheus instances add
@@ -1875,8 +2105,7 @@ Usage: morpheus instances backups [name]
 
 ```
 Usage: morpheus instances clone [name] -g GROUP
-        --name VALUE                 Name
-                                     Enter a name for the new instance
+        --name VALUE                 Name - Enter a name for the new instance
     -g, --group GROUP                Group Name or ID for the new instance
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
@@ -1897,6 +2126,28 @@ Usage: morpheus instances console [name]
     -n, --node NODE_ID               Scope console to specific Container or VM
 ```
 
+#### morpheus instances containers
+
+```
+Usage: morpheus instances containers [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+```
+
 #### morpheus instances delenv
 
 ```
@@ -1915,8 +2166,9 @@ Usage: morpheus instances delenv [name] VAR
 #### morpheus instances eject
 
 ```
-Usage: morpheus instances eject restart [name]
+Usage: morpheus instances eject [name]
     -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1979,8 +2231,14 @@ Usage: morpheus instances firewall-enable [name]
 
 ```
 Usage: morpheus instances get [name]
+        --containers                 Display Instance Containers
+        --nodes                      Alias for --containers
+        --vms                        Alias for --containers
+        --scaling                    Display Instance Scaling Settings
+        --lb                         Display Load Balancer Details
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -2026,6 +2284,7 @@ Usage: morpheus instances list
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -2108,6 +2367,7 @@ Usage: morpheus instances resize [name]
 ```
 Usage: morpheus instances restart [name]
     -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2124,6 +2384,7 @@ Usage: morpheus instances restart [name]
 ```
 Usage: morpheus instances restart-service [name]
     -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2150,6 +2411,63 @@ Usage: morpheus instances run-workflow [name] [workflow] [options]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging. 
     -h, --help                       Prints this help
+```
+
+#### morpheus instances scaling
+
+```
+Usage: morpheus instances scaling [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Show scaling threshold information for an instance.
+```
+
+#### morpheus instances scaling-update
+
+```
+Usage: morpheus instances scaling-update [name]
+        --autoUp on|off              Auto Upscale - Enable auto upscaling
+        --autoDown on|off            Auto Downscale - Enable auto downscaling
+        --zoneId ID                  Cloud (optional) - Choose a cloud to scale into.
+        --minCount NUMBER            Min Count (optional) - Minimum number of nodes
+        --maxCount NUMBER            Max Count (optional) - Maximum number of nodes
+        --memoryEnabled on|off       Enable Memory Threshold - Scale when memory thresholds are met.
+        --minMemory PERCENT          Min Memory (optional) - Minimum memory percent (0-100)
+        --maxMemory PERCENT          Max Memory (optional) - Maximum memory percent (0-100)
+        --diskEnabled on|off         Enable Disk Threshold - Scale when disk thresholds are met.
+        --minDisk PERCENT            Min Disk (optional) - Minimum storage percent (0-100)
+        --maxDisk PERCENT            Max Disk (optional) - Maximum storage percent (0-100)
+        --cpuEnabled on|off          Enable CPU Threshold - Scale when cpu thresholds are met.
+        --minCpu PERCENT             Min CPU (optional) - Minimum CPU percent (0-100)
+        --maxCpu PERCENT             Max CPU (optional) - Maximum CPU percent (0-100)
+    -O, --option OPTION              Option in the format var="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging. 
+    -h, --help                       Prints this help
+
+Update scaling threshold information for an instance.
 ```
 
 #### morpheus instances security-groups
@@ -2204,6 +2522,7 @@ Usage: morpheus instances start [name]
 
 ```
 Usage: morpheus instances start-service [name]
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2221,6 +2540,13 @@ Usage: morpheus instances start-service [name]
 Usage: morpheus instances stats [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Quote values for CSV Output. Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -2250,6 +2576,7 @@ Usage: morpheus instances status-check [name]
 ```
 Usage: morpheus instances stop [name]
     -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2266,6 +2593,7 @@ Usage: morpheus instances stop [name]
 ```
 Usage: morpheus instances stop-service [name]
     -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2282,6 +2610,7 @@ Usage: morpheus instances stop-service [name]
 ```
 Usage: morpheus instances suspend [name]
     -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2515,14 +2844,11 @@ Usage: morpheus library option-lists-add [type] [options]
     -t, --type TYPE                  Option List Type. (rest, manual)
         --name VALUE                 Name
         --description VALUE          Description (optional)
-        --sourceUrl VALUE            Source Url
-                                     A REST URL can be used to fetch list data and is cached in the appliance database.
-        --ignoreSSLErrors VALUE      Ignore SSL Errors (optional) Default: off
+        --sourceUrl VALUE            Source Url - A REST URL can be used to fetch list data and is cached in the appliance database.
+        --ignoreSSLErrors on|off     Ignore SSL Errors (optional) Default: off
         --sourceMethod VALUE         Source Method Default: GET
-        --initialDataset VALUE       Initial Dataset (optional)
-                                     Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
-        --translationScript VALUE    Translation Script (optional)
-                                     Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
+        --initialDataset VALUE       Initial Dataset (optional) - Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
+        --translationScript VALUE    Translation Script (optional) - Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
@@ -2566,14 +2892,11 @@ Usage: morpheus library option-lists-remove [name]
 Usage: morpheus library option-lists-update [name] [options]
         --name VALUE                 Name (optional)
         --description VALUE          Description (optional)
-        --sourceUrl VALUE            Source Url (optional)
-                                     A REST URL can be used to fetch list data and is cached in the appliance database.
-        --ignoreSSLErrors VALUE      Ignore SSL Errors (optional)
+        --sourceUrl VALUE            Source Url (optional) - A REST URL can be used to fetch list data and is cached in the appliance database.
+        --ignoreSSLErrors on|off     Ignore SSL Errors (optional)
         --sourceMethod VALUE         Source Method (optional)
-        --initialDataset VALUE       Initial Dataset (optional)
-                                     Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
-        --translationScript VALUE    Translation Script (optional)
-                                     Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
+        --initialDataset VALUE       Initial Dataset (optional) - Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
+        --translationScript VALUE    Translation Script (optional) - Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
@@ -2607,14 +2930,12 @@ Usage: morpheus library option-types
 Usage: morpheus library option-types-add [options]
         --name VALUE                 Name
         --description VALUE          Description (optional)
-        --fieldName VALUE            Field Name
-                                     This is the input fieldName property that the value gets assigned to.
+        --fieldName VALUE            Field Name - This is the input fieldName property that the value gets assigned to.
         --type VALUE                 Type Default: text
-        --fieldLabel VALUE           Field Label
-                                     This is the input label that shows typically to the left of a custom option.
+        --fieldLabel VALUE           Field Label - This is the input label that shows typically to the left of a custom option.
         --placeHolder VALUE          Placeholder (optional)
         --defaultValue VALUE         Default Value (optional)
-        --required VALUE             Required (optional) Default: off
+        --required on|off            Required (optional) Default: off
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
@@ -2656,14 +2977,12 @@ Usage: morpheus library option-types-remove [name]
 Usage: morpheus library option-types-update [name] [options]
         --name VALUE                 Name (optional)
         --description VALUE          Description (optional)
-        --fieldName VALUE            Field Name (optional)
-                                     This is the input fieldName property that the value gets assigned to.
+        --fieldName VALUE            Field Name (optional) - This is the input fieldName property that the value gets assigned to.
         --type VALUE                 Type (optional)
-        --fieldLabel VALUE           Field Label (optional)
-                                     This is the input label that shows typically to the left of a custom option.
+        --fieldLabel VALUE           Field Label (optional) - This is the input label that shows typically to the left of a custom option.
         --placeHolder VALUE          Placeholder (optional)
         --defaultValue VALUE         Default Value (optional)
-        --required VALUE             Required (optional)
+        --required on|off            Required (optional)
     -O, --option OPTION              Option in the format var="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
@@ -3206,8 +3525,7 @@ Usage: morpheus roles add [options]
         --description VALUE          Description (optional)
         --roleType VALUE             Role Type (optional) Default: user
         --baseRole VALUE             Copy From Role (optional)
-        --multitenant VALUE          Multitenant (optional) Default: off
-                                     A Multitenant role is automatically copied into all existing subaccounts as well as placed into a subaccount when created. Useful for providing a set of predefined roles a Customer can use
+        --multitenant on|off         Multitenant (optional) Default: off - A Multitenant role is automatically copied into all existing subaccounts as well as placed into a subaccount when created. Useful for providing a set of predefined roles a Customer can use
         --instanceLimits.maxStorage VALUE
                                      Max Storage (bytes) (optional)
         --instanceLimits.maxMemory VALUE
@@ -3277,8 +3595,7 @@ Usage: morpheus roles remove [name]
 Usage: morpheus roles update [name] [options]
         --authority VALUE            Name
         --description VALUE          Description (optional)
-        --multitenant VALUE          Multitenant (optional) Default: off
-                                     A Multitenant role is automatically copied into all existing subaccounts as well as placed into a subaccount when created. Useful for providing a set of predefined roles a Customer can use
+        --multitenant on|off         Multitenant (optional) Default: off - A Multitenant role is automatically copied into all existing subaccounts as well as placed into a subaccount when created. Useful for providing a set of predefined roles a Customer can use
         --instanceLimits.maxStorage VALUE
                                      Max Storage (bytes) (optional)
         --instanceLimits.maxMemory VALUE
@@ -3689,8 +4006,7 @@ Usage: morpheus users add [options]
                                      Max Memory (bytes) (optional)
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
-        --role VALUE                 Role (optional)
-                                     Role names (comma separated)
+        --role VALUE                 Role (optional) - Role names (comma separated)
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format var="value"
@@ -3769,8 +4085,7 @@ Usage: morpheus users update [username] [options]
                                      Max Memory (bytes) (optional)
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
-        --role VALUE                 Role (optional)
-                                     Role names (comma separated)
+        --role VALUE                 Role (optional) - Role names (comma separated)
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format var="value"
@@ -4073,9 +4388,41 @@ Morpheus has only one environment variable that it uses.
 
 The **MORPHEUS_CLI_HOME** variable is where morpheus CLI stores its configuration files.
 This can be set to allow a single system user to maintain many different configurations
-Only the default value will be automatically created if the directory does not yet exist.
-The default value is **$HOME/.morpheus**
+If the directory does not exist, morpheus will attempt to create it.
 
+The default home directory is **$HOME/.morpheus**
+
+To see how this works, run the following:
+
+```shell
+MORPHEUS_CLI_HOME=~/.morpheus_test morpheus shell
+```
+
+Now, in your new morpheus shell, you can see that it is a fresh environment.
+There are no remote appliances configured.
+
+```shell
+morpheus> remote list
+
+Morpheus Appliances
+==================
+
+You have no appliances configured. See the `remote add` command.
+
+```
+
+You can use this to create isolated environments (sandboxes), within which to execute your morpheus commands.
+
+```shell
+export MORPHEUS_CLI_HOME=~/morpheus_test
+morpheus remote add myremote https://testmorpheusappliance.mycompany.com --insecure
+morpheus instances list
+```
+
+Morpheus saves the remote appliance information, including api access tokens, 
+to the $MORPHEUS_HOME_DIRECTORY. These files are saved with file permissions **6000**.
+So, only one system user should be allowed to execute morpheus with that home directory.
+See [Configuration](#Configuration) for more information on the files morpheus reads and writes.
 
 ## CONFIGURATION
 
