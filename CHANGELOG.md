@@ -4,6 +4,24 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 2.11.3.2
+
+### Fixes
+* IP Address (optional) when using networks with IP Pools or DHCP.
+
+## 2.11.3.1
+
+### Fixes
+* Fix issues with `remote add --insecure` and `shell --insecure`
+
+## 2.11.2
+
+### Enhancements
+* New options for `instances add`. Automation inputs such as workflow, shutdown days, create backups, metadata.
+* New command `recent-activity`
+
+### Fixes
+
 ## 2.11.1
 
 ### Enhancements
