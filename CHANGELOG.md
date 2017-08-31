@@ -4,6 +4,19 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 2.11.3.4
+
+### Enhancements
+* `virtual-images` command uploads without multipart.
+
+### Fixes
+* `roles update-feature-access` should allow any access value eg. 'user' or 'view'
+
+## 2.11.3.3
+
+### Fixes
+* Fix issue with `remote setup --insecure`
+
 ## 2.11.3.2
 
 ### Fixes
