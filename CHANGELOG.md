@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.1.0
+
+### Enhancements
+* Changed format of command `instances add`. The old format of `instance add [type] [name]` is deprecated. The new format is `instances add [name] -t TYPE`
+* Updated command `instances add` for 3.0
+* Updated command `app-templates` for 3.0
+* Updated command `apps` for 3.0
+* New command `image-builder`
+* New command `archives`
+
 ## 2.11.3.4
 
 ### Enhancements
