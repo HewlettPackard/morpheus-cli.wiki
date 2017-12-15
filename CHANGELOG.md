@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.1.2
+
+### Enhancements
+* New command `storage-providers`
+* New command `networks`, `network-groups`, `network-pools`, and others
+* New option `--payload FILE` and `--payload-json JSON` for `instances add`
+
+### Fixes
+* Fix issue with `instances add` showing details after provisioning.
+
 ## 3.1.0
 
 ### Enhancements
