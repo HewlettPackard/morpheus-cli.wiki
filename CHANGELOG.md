@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.2.0
+
+### Enhancements
+* New commands `monitor-groups`, `monitor-groups`
+* Renamed command `checks` to `monitor-checks`
+* Renamed `incidents` to `monitor-incidents`
+* New command `user-groups`
+* New command `users passwd`
+* Updated `users` commands to support `--payload` options
+
 ## 3.1.2
 
 ### Enhancements
