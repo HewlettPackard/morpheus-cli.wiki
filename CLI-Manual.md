@@ -74,7 +74,14 @@ Commands:
 	instance-types
 	instances
 	key-pairs
-	library
+	library-file-templates
+	library-instance-types
+	library-layouts
+	library-node-types
+	library-option-lists
+	library-option-types
+	library-scripts
+	library-upgrades
 	license
 	load-balancers
 	login
@@ -92,6 +99,7 @@ Commands:
 	network-services
 	networks
 	policies
+	power-scheduling
 	recent-activity
 	remote
 	roles
@@ -101,6 +109,7 @@ Commands:
 	storage-providers
 	tasks
 	user-groups
+	user-sources
 	users
 	version
 	virtual-images
@@ -110,7 +119,7 @@ Options:
     -v, --version                    Print the version.
         --noprofile                  Do not read and execute the personal initialization script .morpheus_profile
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 For more information, see https://github.com/gomorpheus/morpheus-cli/wiki
@@ -123,6 +132,7 @@ For more information, see https://github.com/gomorpheus/morpheus-cli/wiki
 Usage: morpheus accounts [command] [options]
 Commands:
 	add
+	count
 	get
 	list
 	remove
@@ -152,8 +162,24 @@ Usage: morpheus accounts add [options]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus accounts count
+
+```
+Usage: morpheus accounts count [options]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get the number of accounts.
 ```
 
 #### morpheus accounts get
@@ -167,7 +193,7 @@ Usage: morpheus accounts get [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -180,6 +206,7 @@ Usage: morpheus accounts list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -187,8 +214,10 @@ Usage: morpheus accounts list
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+List accounts.
 ```
 
 #### morpheus accounts remove
@@ -203,7 +232,7 @@ Usage: morpheus accounts remove [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -230,7 +259,7 @@ Usage: morpheus accounts update [name] [options]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -280,7 +309,7 @@ For more information, see https://github.com/gomorpheus/morpheus-cli/wiki/Alias
 ```
 Usage: morpheus alias export [alias] [alias2] [alias3]
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Export an alias, saving it to your .morpheus_profile for future use
@@ -299,7 +328,7 @@ Usage: morpheus alias list
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This outputs a list of your defined aliases.
@@ -310,7 +339,7 @@ This outputs a list of your defined aliases.
 ```
 Usage: morpheus alias remove [alias1] [alias2]
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This is how you remove alias definitions from your .morpheus_profile
@@ -356,8 +385,11 @@ Usage: morpheus app-templates add [name] [options]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new app template.
@@ -378,7 +410,7 @@ Usage: morpheus app-templates add-instance [template] [tier] [instance-type]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update an app template, adding an instance.
@@ -404,7 +436,7 @@ Usage: morpheus app-templates add-instance-config [template] [tier] [instance]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update an app template, adding an instance config.
@@ -429,7 +461,7 @@ Usage: morpheus app-templates add-tier [template] [tier]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -440,8 +472,11 @@ Usage: morpheus app-templates available-tiers
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -452,8 +487,11 @@ Usage: morpheus app-templates connect-tiers [template] [Tier1] [Tier2]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -464,8 +502,11 @@ Usage: morpheus app-templates disconnect-tiers [template] [Tier1] [Tier2]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -477,8 +518,11 @@ Usage: morpheus app-templates duplicate [template] [new name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Duplicate an app template.
@@ -505,7 +549,7 @@ Usage: morpheus app-templates get [template]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about an app template.
@@ -523,9 +567,19 @@ Usage: morpheus app-templates list
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List app templates.
@@ -539,8 +593,11 @@ Usage: morpheus app-templates remove [template]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete an app template.
@@ -555,8 +612,11 @@ Usage: morpheus app-templates remove-instance [template] [tier] [instance]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -571,8 +631,11 @@ Usage: morpheus app-templates remove-instance-config [template] [tier] [instance
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update an app template, removing a specified instance config.
@@ -590,8 +653,11 @@ Usage: morpheus app-templates remove-tier [template] [tier]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -611,8 +677,11 @@ Usage: morpheus app-templates update [template] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update an app template.
@@ -637,7 +706,7 @@ Usage: morpheus app-templates update-tier [template] [tier]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -653,7 +722,7 @@ Usage: morpheus app-templates upload-image [template] [file]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Upload an image file to be used as the icon for an app template.
@@ -700,7 +769,7 @@ Usage: morpheus apps add [name] [options]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new app.
@@ -717,7 +786,7 @@ Usage: morpheus apps add-instance [app] [instance] [tier]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Add an existing instance to an app.
@@ -736,7 +805,7 @@ Usage: morpheus apps apply-security-groups [app] [--clear] [-s]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -748,7 +817,7 @@ Usage: morpheus apps firewall-disable [app]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -760,7 +829,7 @@ Usage: morpheus apps firewall-enable [app]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -772,7 +841,7 @@ Usage: morpheus apps get [app]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about an app.
@@ -792,7 +861,7 @@ Usage: morpheus apps list
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List apps.
@@ -811,7 +880,7 @@ Usage: morpheus apps logs [app]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List logs for an app.
@@ -833,7 +902,7 @@ Usage: morpheus apps remove [app] [-fB]
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete an app.
@@ -850,7 +919,7 @@ Usage: morpheus apps remove-instance [app] [instance]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Remove an instance from an app.
@@ -866,7 +935,7 @@ Usage: morpheus apps security-groups [app]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -883,7 +952,7 @@ Usage: morpheus apps update [app] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update an app.
@@ -937,7 +1006,7 @@ Usage: morpheus archives add [options]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new archive bucket.
@@ -953,7 +1022,7 @@ Usage: morpheus archives add-file-link [bucket:/path]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a public link to a file.
@@ -970,7 +1039,7 @@ Usage: morpheus archives download [bucket:/path] [local-file]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Download an archive file or directory.
@@ -988,7 +1057,7 @@ Usage: morpheus archives download-bucket [bucket] [local-file]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Download an entire archive bucket as a .zip file.
@@ -1006,7 +1075,7 @@ Usage: morpheus archives download-link [link-key] [local-file]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Download an archive file link.
@@ -1024,7 +1093,7 @@ Usage: morpheus archives file [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about an archive file.
@@ -1045,7 +1114,7 @@ Usage: morpheus archives file-history [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List history log events for an archive file.
@@ -1064,7 +1133,7 @@ Usage: morpheus archives file-links [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List links for an archive file.
@@ -1078,7 +1147,7 @@ Usage: morpheus archives get [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Display archive bucket details and files. 
@@ -1099,7 +1168,7 @@ Usage: morpheus archives list
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List archive buckets.
@@ -1119,7 +1188,7 @@ Usage: morpheus archives list-files [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List files in an archive bucket. 
@@ -1143,7 +1212,7 @@ Usage: morpheus archives ls [bucket/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Print filenames for a given archive location.
@@ -1157,7 +1226,7 @@ Usage: morpheus archives read [bucket:/path]
     -y, --yes                        Auto Confirm
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Print the contents of an archive file.
@@ -1175,7 +1244,7 @@ Usage: morpheus archives remove [bucket]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1189,7 +1258,7 @@ Usage: morpheus archives remove-file [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete an archive file or directory.
@@ -1203,7 +1272,7 @@ Usage: morpheus archives remove-file-link [bucket:/path] [token]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a public link to a file.
@@ -1220,7 +1289,7 @@ Usage: morpheus archives remove-file [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete an archive file or directory.
@@ -1245,7 +1314,7 @@ Usage: morpheus archives update [bucket] [options]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update an existing archive bucket.
@@ -1262,7 +1331,7 @@ Usage: morpheus archives upload [local-file] [bucket:/path]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Upload a local file or folder to an archive bucket. 
@@ -1307,7 +1376,7 @@ Usage: morpheus clouds add [name] --group GROUP --type TYPE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1324,7 +1393,7 @@ Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1339,7 +1408,7 @@ Usage: morpheus clouds firewall-disable [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1354,7 +1423,7 @@ Usage: morpheus clouds firewall-enable [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1369,7 +1438,7 @@ Usage: morpheus clouds get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1391,7 +1460,7 @@ Usage: morpheus clouds list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1408,7 +1477,7 @@ Usage: morpheus clouds remove [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1423,7 +1492,7 @@ Usage: morpheus clouds security-groups [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1438,7 +1507,7 @@ Usage: morpheus clouds types
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1455,7 +1524,7 @@ Usage: morpheus clouds update [name] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1489,7 +1558,7 @@ Usage: morpheus containers action [id list] -a CODE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Execute an action for a container or containers
@@ -1506,7 +1575,7 @@ Usage: morpheus containers actions [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This outputs the list of the actions available to specified container(s).
@@ -1525,7 +1594,7 @@ Usage: morpheus containers eject [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1548,7 +1617,7 @@ Usage: morpheus containers get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1565,7 +1634,7 @@ Usage: morpheus containers restart [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1582,7 +1651,7 @@ Usage: morpheus containers start [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1599,7 +1668,7 @@ Usage: morpheus containers stop [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1616,7 +1685,7 @@ Usage: morpheus containers suspend [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1626,7 +1695,7 @@ Usage: morpheus containers suspend [id list]
 ```
 Usage: morpheus deploy [environment]
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Deploy to an environment using the morpheus.yml file, located in the working directory.
@@ -1659,7 +1728,7 @@ Usage: morpheus deployments add [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1679,7 +1748,7 @@ Usage: morpheus deployments list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1695,7 +1764,7 @@ Usage: morpheus deployments remove [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1712,7 +1781,7 @@ Usage: morpheus deployments update [name] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1732,7 +1801,7 @@ Usage: morpheus deployments versions [name] versions
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -1771,7 +1840,7 @@ Usage: morpheus groups add [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new group.
@@ -1788,7 +1857,7 @@ Usage: morpheus groups add-cloud [name] CLOUD
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Add a cloud to a group.
@@ -1799,7 +1868,7 @@ Add a cloud to a group.
 ```
 Usage: morpheus groups current
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Prints the name of the current active group
@@ -1815,7 +1884,7 @@ Usage: morpheus groups get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This outputs details about a specific group.
@@ -1836,7 +1905,7 @@ Usage: morpheus groups list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This outputs a paginated list of groups.
@@ -1854,7 +1923,7 @@ Usage: morpheus groups remove [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a group.
@@ -1871,7 +1940,7 @@ Usage: morpheus groups remove-cloud [name] CLOUD
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Remove a cloud from a group.
@@ -1882,7 +1951,7 @@ Remove a cloud from a group.
 ```
 Usage: morpheus groups unuse
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This will clear the current active group.
@@ -1905,7 +1974,7 @@ Usage: morpheus groups update [name] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update an existing group.
@@ -1916,7 +1985,7 @@ Update an existing group.
 ```
 Usage: morpheus groups use [name]
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This sets the active group.
@@ -1931,6 +2000,7 @@ You can still use the --group option to override this.
 Usage: morpheus hosts [command] [options]
 Commands:
 	add
+	count
 	get
 	list
 	logs
@@ -1962,8 +2032,24 @@ Usage: morpheus hosts add [cloud] [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus hosts count
+
+```
+Usage: morpheus hosts count [options]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get the number of hosts.
 ```
 
 #### morpheus hosts get
@@ -1984,7 +2070,7 @@ Usage: morpheus hosts get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2018,6 +2104,7 @@ Usage: morpheus hosts list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
@@ -2032,8 +2119,10 @@ Usage: morpheus hosts list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+List hosts.
 ```
 
 #### morpheus hosts logs
@@ -2052,7 +2141,7 @@ Usage: morpheus hosts logs [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2071,7 +2160,7 @@ Usage: morpheus hosts make-managed [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2094,7 +2183,7 @@ Usage: morpheus hosts remove [name] [-fS]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2112,7 +2201,7 @@ Usage: morpheus hosts resize [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2128,7 +2217,7 @@ Usage: morpheus hosts run-workflow [name] [workflow]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2142,7 +2231,7 @@ Usage: morpheus hosts server-types [cloud]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2158,7 +2247,7 @@ Usage: morpheus hosts start [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2180,7 +2269,7 @@ Usage: morpheus hosts stats [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2196,7 +2285,7 @@ Usage: morpheus hosts stop [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2212,7 +2301,7 @@ Usage: morpheus hosts upgrade-agent [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2263,7 +2352,7 @@ Usage: morpheus image-builder add [options]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2287,7 +2376,7 @@ Usage: morpheus image-builder get [image-build]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2304,7 +2393,7 @@ Usage: morpheus image-builder list
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2321,7 +2410,7 @@ Usage: morpheus image-builder list-runs [image-build]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Display a list of executions for an image build.
@@ -2351,7 +2440,7 @@ Usage: morpheus image-builder remove [image-build]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2366,7 +2455,7 @@ Usage: morpheus image-builder run [image-build]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2400,7 +2489,7 @@ Usage: morpheus image-builder update [image-build] [options]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2420,10 +2509,23 @@ Commands:
 Usage: morpheus instance-types get [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Get instance type details.
+[name] is required. This is the name or id of an instance type.
 ```
 
 #### morpheus instance-types list
@@ -2435,12 +2537,28 @@ Usage: morpheus instance-types list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+        --category VALUE             Filter by category
+        --code VALUE                 Filter by code
+        --technology VALUE           Filter by technology
+
+List instance types.
 ```
 
 
@@ -2458,6 +2576,7 @@ Commands:
 	clone
 	console
 	containers
+	count
 	delenv
 	eject
 	envs
@@ -2500,7 +2619,7 @@ Usage: morpheus instances action [id list] -a CODE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Execute an action for a instance or instances
@@ -2517,7 +2636,7 @@ Usage: morpheus instances actions [id or name list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This outputs the list of the actions available to specified instance(s).
@@ -2535,7 +2654,7 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
         --workflow ID                Automation: Workflow ID
         --shutdown-days NUMBER       Automation: Shutdown Days
         --expire-days NUMBER         Automation: Expiration Days
-        --create-backup on|off       Automation: Create Backups.  Default is off
+        --create-backup on|off       Automation: Create Backups.  Default is off.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
@@ -2549,7 +2668,7 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2567,7 +2686,7 @@ Usage: morpheus instances apply-security-groups [name] [-S] [-c]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2583,7 +2702,7 @@ Usage: morpheus instances backup [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2599,7 +2718,7 @@ Usage: morpheus instances backups [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2617,7 +2736,7 @@ Usage: morpheus instances clone [name] -g GROUP
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2630,7 +2749,7 @@ Usage: morpheus instances console [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2652,8 +2771,24 @@ Usage: morpheus instances containers [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus instances count
+
+```
+Usage: morpheus instances count [options]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get the number of instances.
 ```
 
 #### morpheus instances delenv
@@ -2667,7 +2802,7 @@ Usage: morpheus instances delenv [name] VAR
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2684,7 +2819,7 @@ Usage: morpheus instances eject [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2699,7 +2834,7 @@ Usage: morpheus instances envs [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2715,7 +2850,7 @@ Usage: morpheus instances firewall-disable [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2731,7 +2866,7 @@ Usage: morpheus instances firewall-enable [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2758,7 +2893,7 @@ Usage: morpheus instances get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2775,7 +2910,7 @@ Usage: morpheus instances import-snapshot [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2791,6 +2926,7 @@ Usage: morpheus instances list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
@@ -2805,8 +2941,10 @@ Usage: morpheus instances list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+List instances.
 ```
 
 #### morpheus instances logs
@@ -2819,6 +2957,7 @@ Usage: morpheus instances logs [name]
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --csv                        CSV Output
@@ -2831,7 +2970,7 @@ Usage: morpheus instances logs [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2852,7 +2991,7 @@ Usage: morpheus instances remove [name] [-fB]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2869,7 +3008,7 @@ Usage: morpheus instances resize [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2877,6 +3016,7 @@ Usage: morpheus instances resize [name]
 
 ```
 Usage: morpheus instances restart [name]
+        --muteMonitoring [on|off]    Mute monitoring. Default is on.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -2886,7 +3026,7 @@ Usage: morpheus instances restart [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2894,6 +3034,7 @@ Usage: morpheus instances restart [name]
 
 ```
 Usage: morpheus instances restart-service [name]
+        --muteMonitoring [on|off]    Mute monitoring. Default is on.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -2903,7 +3044,7 @@ Usage: morpheus instances restart-service [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2920,7 +3061,7 @@ Usage: morpheus instances run-workflow [name] [workflow] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -2942,7 +3083,7 @@ Usage: morpheus instances scaling [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Show scaling threshold information for an instance.
@@ -2975,7 +3116,7 @@ Usage: morpheus instances scaling-update [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update scaling threshold information for an instance.
@@ -2992,7 +3133,7 @@ Usage: morpheus instances security-groups [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3010,7 +3151,7 @@ Usage: morpheus instances setenv [name] VAR VALUE [-e]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3025,7 +3166,7 @@ Usage: morpheus instances start [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3041,7 +3182,7 @@ Usage: morpheus instances start-service [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3063,7 +3204,7 @@ Usage: morpheus instances stats [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3078,7 +3219,7 @@ Usage: morpheus instances status-check [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3086,6 +3227,7 @@ Usage: morpheus instances status-check [name]
 
 ```
 Usage: morpheus instances stop [name]
+        --muteMonitoring [on|off]    Mute monitoring. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -3095,7 +3237,7 @@ Usage: morpheus instances stop [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3103,6 +3245,7 @@ Usage: morpheus instances stop [name]
 
 ```
 Usage: morpheus instances stop-service [name]
+        --muteMonitoring [on|off]    Mute monitoring. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -3112,7 +3255,7 @@ Usage: morpheus instances stop-service [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3120,6 +3263,7 @@ Usage: morpheus instances stop-service [name]
 
 ```
 Usage: morpheus instances suspend [name]
+        --muteMonitoring [on|off]    Mute monitoring. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -3129,7 +3273,7 @@ Usage: morpheus instances suspend [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3146,7 +3290,7 @@ Usage: morpheus instances update [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3183,7 +3327,7 @@ Usage: morpheus key-pairs add [name] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3196,7 +3340,7 @@ Usage: morpheus key-pairs get [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3214,7 +3358,7 @@ Usage: morpheus key-pairs list
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3229,7 +3373,7 @@ Usage: morpheus key-pairs remove [name]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3237,6 +3381,7 @@ Usage: morpheus key-pairs remove [name]
 
 ```
 Usage: morpheus key-pairs update [name] [options]
+        --name VALUE                 Name
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
@@ -3245,113 +3390,611 @@ Usage: morpheus key-pairs update [name] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
 
-### morpheus library
+### morpheus library-file-templates
 
 ```
-Usage: morpheus library [command] [options]
+Usage: morpheus library-file-templates [command] [options]
 Commands:
 	add
-	add-version
 	get
 	list
-	option-lists
-	option-lists-add
-	option-lists-get
-	option-lists-remove
-	option-lists-update
-	option-types
-	option-types-add
-	option-types-get
-	option-types-remove
-	option-types-update
 	remove
 	update
 ```
 
-#### morpheus library add
+#### morpheus library-file-templates add
 
 ```
-Usage: morpheus library add
+Usage: morpheus library-file-templates add [name]
+        --name VALUE                 Name
+        --phase [start|stop|postProvision]
+                                     Template Phase. Default is 'provision'
+        --category VALUE             Category
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Create a new file template.
+[name] is required and can be passed as --name instead.
 ```
 
-#### morpheus library add-version
+#### morpheus library-file-templates get
 
 ```
-Usage: morpheus library add-version [name]
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+Usage: morpheus library-file-templates get [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
-    -h, --help                       Prints this help
-```
-
-#### morpheus library get
-
-```
-Usage: morpheus library get [name]
-    -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library list
+#### morpheus library-file-templates list
 
 ```
-Usage: morpheus library list
+Usage: morpheus library-file-templates list
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library option-lists
+#### morpheus library-file-templates remove
 
 ```
-Usage: morpheus library option-lists
+Usage: morpheus library-file-templates remove [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -y, --yes                        Auto Confirm
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-file-templates update
+
+```
+Usage: morpheus library-file-templates update [name]
+        --name VALUE                 Name
+        --phase [start|stop]         Template Phase
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a file template.
+[name] is required. This is the name or id of a file template.
+```
+
+
+### morpheus library-instance-types
+
+```
+Usage: morpheus library-instance-types [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+	update-logo
+```
+
+#### morpheus library-instance-types add
+
+```
+Usage: morpheus library-instance-types add
+        --name VALUE                 Name
+        --code VALUE                 Code - Useful shortcode for provisioning naming schemes and export reference.
+        --description VALUE          Description (optional)
+        --category VALUE             Category
+        --logo VALUE                 Icon File (optional)
+        --visibility VALUE           Visibility (optional) Default: private
+        --environmentPrefix VALUE    Environment Prefix (optional) - Used for exportable environment variables when tying instance types together in app contexts. If not specified a name will be generated.
+        --hasSettings on|off         Enable Settings (optional)
+        --hasAutoScale on|off        Enable Scaling (Horizontal) (optional)
+        --hasDeployment on|off       Supports Deployments (optional) - Requires a data volume be configured on each version. Files will be copied into this location.
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new instance type.
+```
+
+#### morpheus library-instance-types get
+
+```
+Usage: morpheus library-instance-types get [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-instance-types list
+
+```
+Usage: morpheus library-instance-types list
+        --category VALUE             Filter by category
+        --code VALUE                 Filter by code
+        --technology VALUE           Filter by technology
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-This outputs a list of custom Option List records.
+List instance types.
 ```
 
-#### morpheus library option-lists-add
+#### morpheus library-instance-types remove
 
 ```
-Usage: morpheus library option-lists-add [type] [options]
+Usage: morpheus library-instance-types remove [name]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete an instance type.
+```
+
+#### morpheus library-instance-types update
+
+```
+Usage: morpheus library-instance-types update [name] [options]
+        --name VALUE                 Name
+        --code VALUE                 Code - Useful shortcode for provisioning naming schemes and export reference.
+        --description VALUE          Description (optional)
+        --category VALUE             Category
+        --visibility VALUE           Visibility (optional) Default: private
+        --environmentPrefix VALUE    Environment Prefix (optional) - Used for exportable environment variables when tying instance types together in app contexts. If not specified a name will be generated.
+        --hasSettings on|off         Enable Settings (optional)
+        --hasAutoScale on|off        Enable Scaling (Horizontal) (optional)
+        --hasDeployment on|off       Supports Deployments (optional) - Requires a data volume be configured on each version. Files will be copied into this location.
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update an instance type.
+[name] is required. This is the name or id of a instance type.
+```
+
+#### morpheus library-instance-types update-logo
+
+```
+Usage: morpheus library-instance-types update-logo [name] [file]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update the logo for an instance type.
+[name] is required. This is the name or id of a instance type.
+[file] is required. This is the path of the logo file
+```
+
+
+### morpheus library-layouts
+
+```
+Usage: morpheus library-layouts [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-layouts add
+
+```
+Usage: morpheus library-layouts add [instance-type]
+        --instance-type ID           Instance Type
+        --name VALUE                 Name for this layout
+        --version VALUE              Version
+        --description VALUE          Description
+        --technology CODE            Technology
+        --min-memory VALUE           Minimum Memory (MB)
+        --workflow ID                Workflow
+        --option-types x,y,z         List of Option Type IDs
+        --node-types x,y,z           List of Node Type IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new layout.
+[instance-type] is required and can be passed as --instance-type instead.
+```
+
+#### morpheus library-layouts get
+
+```
+Usage: morpheus library-layouts get [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-layouts list
+
+```
+Usage: morpheus library-layouts list
+        --instance-type ID           Filter by Instance Type
+        --category VALUE             Filter by category
+        --code VALUE                 Filter by code
+        --technology VALUE           Filter by technology
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List layouts.
+```
+
+#### morpheus library-layouts remove
+
+```
+Usage: morpheus library-layouts remove [name]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a layout.
+```
+
+#### morpheus library-layouts update
+
+```
+Usage: morpheus library-layouts update [name] [options]
+        --name VALUE                 Name for this layout
+        --version VALUE              Version
+        --description VALUE          Description
+        --min-memory VALUE           Minimum Memory (MB)
+        --workflow ID                Workflow
+        --option-types x,y,z         List of Option Type IDs
+        --node-types x,y,z           List of Node Type IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a layout.
+```
+
+
+### morpheus library-node-types
+
+```
+Usage: morpheus library-node-types [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-node-types add
+
+```
+Usage: morpheus library-node-types add
+        --name VALUE                 Name for this node type
+        --shortName VALUE            Short Name
+        --version VALUE              Version
+        --technology CODE            Technology. This is the provision type code.
+        --scripts x,y,z              List of Script IDs
+        --file-templates x,y,z       List of File Template IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a node type.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus library-node-types get
+
+```
+Usage: morpheus library-node-types get [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Display node type details.
+[name] is required. This is the name or id of a node type.
+```
+
+#### morpheus library-node-types list
+
+```
+Usage: morpheus library-node-types list
+        --layout ID                  Filter by Layout
+        --technology VALUE           Filter by technology
+        --category VALUE             Filter by category
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List node types.
+```
+
+#### morpheus library-node-types remove
+
+```
+Usage: morpheus library-node-types remove [name]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a node type.
+```
+
+#### morpheus library-node-types update
+
+```
+Usage: morpheus library-node-types update [name] [options]
+        --name VALUE                 Name for this layout
+        --shortName VALUE            Short Name
+        --version VALUE              Version
+        --scripts x,y,z              List of Script IDs
+        --file-templates x,y,z       List of File Template IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a node type.
+```
+
+
+### morpheus library-option-lists
+
+```
+Usage: morpheus library-option-lists [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-option-lists add
+
+```
+Usage: morpheus library-option-lists add [type] [options]
     -t, --type TYPE                  Option List Type. (rest, manual)
         --name VALUE                 Name
         --description VALUE          Description (optional)
@@ -3365,42 +4008,74 @@ Usage: morpheus library option-lists-add [type] [options]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library option-lists-get
+#### morpheus library-option-lists get
 
 ```
-Usage: morpheus library option-lists-get [name]
+Usage: morpheus library-option-lists get [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This outputs details about a particular Option List.
 ```
 
-#### morpheus library option-lists-remove
+#### morpheus library-option-lists list
 
 ```
-Usage: morpheus library option-lists-remove [name]
+Usage: morpheus library-option-lists list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+This outputs a list of custom Option List records.
+```
+
+#### morpheus library-option-lists remove
+
+```
+Usage: morpheus library-option-lists remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library option-lists-update
+#### morpheus library-option-lists update
 
 ```
-Usage: morpheus library option-lists-update [name] [options]
+Usage: morpheus library-option-lists update [name] [options]
         --name VALUE                 Name (optional)
         --description VALUE          Description (optional)
         --sourceUrl VALUE            Source Url (optional) - A REST URL can be used to fetch list data and is cached in the appliance database.
@@ -3413,32 +4088,31 @@ Usage: morpheus library option-lists-update [name] [options]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library option-types
+
+### morpheus library-option-types
 
 ```
-Usage: morpheus library option-types
-    -m, --max MAX                    Max Results
-    -o, --offset OFFSET              Offset Results
-    -s, --search PHRASE              Search Phrase
-    -S, --sort ORDER                 Sort Order
-    -D, --desc                       Reverse Sort Order
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
-    -h, --help                       Prints this help
+Usage: morpheus library-option-types [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
 ```
 
-#### morpheus library option-types-add
+#### morpheus library-option-types add
 
 ```
-Usage: morpheus library option-types-add [options]
+Usage: morpheus library-option-types add [options]
         --name VALUE                 Name
         --description VALUE          Description (optional)
         --fieldName VALUE            Field Name - This is the input fieldName property that the value gets assigned to.
@@ -3452,40 +4126,79 @@ Usage: morpheus library option-types-add [options]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library option-types-get
+#### morpheus library-option-types get
 
 ```
-Usage: morpheus library option-types-get [name]
+Usage: morpheus library-option-types get [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library option-types-remove
+#### morpheus library-option-types list
 
 ```
-Usage: morpheus library option-types-remove [name]
+Usage: morpheus library-option-types list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List option types.
+```
+
+#### morpheus library-option-types remove
+
+```
+Usage: morpheus library-option-types remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library option-types-update
+#### morpheus library-option-types update
 
 ```
-Usage: morpheus library option-types-update [name] [options]
+Usage: morpheus library-option-types update [name] [options]
         --name VALUE                 Name (optional)
         --description VALUE          Description (optional)
         --fieldName VALUE            Field Name (optional) - This is the input fieldName property that the value gets assigned to.
@@ -3499,36 +4212,297 @@ Usage: morpheus library option-types-update [name] [options]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
-#### morpheus library remove
+
+### morpheus library-scripts
 
 ```
-Usage: morpheus library remove [name]
+Usage: morpheus library-scripts [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-scripts add
+
+```
+Usage: morpheus library-scripts add [name]
+        --name VALUE                 Name
+        --type [bash|powershell]     Script Type. Default is 'bash'
+        --phase [start|stop|postProvision]
+                                     Script Phase. Default is 'postProvision'
+        --category VALUE             Category
+        --script TEXT                Contents of the script.
+        --file FILE                  File containing the script. This can be used instead --script
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new container script.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus library-scripts get
+
+```
+Usage: morpheus library-scripts get [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-scripts list
+
+```
+Usage: morpheus library-scripts list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List container scripts.
+```
+
+#### morpheus library-scripts remove
+
+```
+Usage: morpheus library-scripts remove [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -y, --yes                        Auto Confirm
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-scripts update
+
+```
+Usage: morpheus library-scripts update [name]
+        --name VALUE                 Name
+        --type [bash|powershell]     Script Type
+        --phase [start|stop]         Script Phase
+        --category VALUE             Category
+        --script TEXT                Contents of the script.
+        --file FILE                  File containing the script. This can be used instead --script
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a container script.
+[name] is required. This is the name or id of a container script.
+```
+
+
+### morpheus library-upgrades
+
+```
+Usage: morpheus library-upgrades [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-upgrades add
+
+```
+Usage: morpheus library-upgrades add [instance-type] [name]
+        --instance-type ID           Instance Type this upgrade belongs to
+        --name VALUE                 Name for this upgrade
+        --code CODE                  Code
+        --description VALUE          Description
+        --source-layout ID           Source Layout ID to upgrade from
+        --target-layout ID           Target Layout ID to upgrade to
+        --upgradeCommand TEXT        Upgrade Command
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new upgrade.
+[instance-type] is required.
+```
+
+#### morpheus library-upgrades get
+
+```
+Usage: morpheus library-upgrades get [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about an upgrade.
+[instance-type] is required.
+[name] is required. This is the name or id of an upgrade.
+```
+
+#### morpheus library-upgrades list
+
+```
+Usage: morpheus library-upgrades list [instance-type]
+        --code VALUE                 Filter by code
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List upgrades.
+[instance-type] is required.
+```
+
+#### morpheus library-upgrades remove
+
+```
+Usage: morpheus library-upgrades remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Delete a upgrade.
 ```
 
-#### morpheus library update
+#### morpheus library-upgrades update
 
 ```
-Usage: morpheus library update [name] [options]
+Usage: morpheus library-upgrades update [name] [options]
+        --name VALUE                 Name for this upgrade
+        --version VALUE              Version
+        --description VALUE          Description
+        --min-memory VALUE           Minimum Memory (MB)
+        --workflow ID                Workflow
+        --option-types x,y,z         List of Option Type IDs
+        --node-types x,y,z           List of Node Type IDs
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Update a upgrade.
 ```
 
 
@@ -3553,7 +4527,7 @@ Usage: morpheus license apply [key]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3568,7 +4542,7 @@ Usage: morpheus license decode [key]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Decode a license key.
@@ -3585,7 +4559,7 @@ Usage: morpheus license get
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3617,7 +4591,7 @@ Usage: morpheus load-balancers add [name] -t LB_TYPE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3639,7 +4613,7 @@ Usage: morpheus load-balancers get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3666,7 +4640,7 @@ Usage: morpheus load-balancers list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3682,7 +4656,7 @@ Usage: morpheus load-balancers remove [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3697,7 +4671,7 @@ Usage: morpheus load-balancers types
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3714,7 +4688,7 @@ Usage: morpheus load-balancers update [name] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3732,7 +4706,7 @@ Usage: morpheus login
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3746,7 +4720,7 @@ Usage: morpheus logout
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3789,7 +4763,7 @@ Usage: morpheus monitor-apps add [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new app of monitoring checks.
@@ -3815,7 +4789,7 @@ Usage: morpheus monitor-apps get [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3844,7 +4818,7 @@ Usage: morpheus monitor-apps list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3866,7 +4840,7 @@ Usage: morpheus monitor-apps mute [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Mute a monitoring app. This prevents it from creating new incidents.
@@ -3882,7 +4856,7 @@ Usage: morpheus monitor-apps remove [name]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -3901,7 +4875,7 @@ Usage: morpheus monitor-apps unmute [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Unmute a monitoring app.
@@ -3932,7 +4906,7 @@ Usage: morpheus monitor-apps update [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a monitoring app.
@@ -3980,7 +4954,7 @@ Usage: morpheus monitor-checks add [name] -t CODE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List monitoring checks.
@@ -4004,7 +4978,7 @@ Usage: morpheus monitor-checks get [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4032,7 +5006,7 @@ Usage: morpheus monitor-checks history [name] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4061,7 +5035,7 @@ Usage: morpheus monitor-checks list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4088,7 +5062,7 @@ Usage: morpheus monitor-checks list-types
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List monitoring check types.
@@ -4112,7 +5086,7 @@ Usage: morpheus monitor-checks mute [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Mute a check. This prevents it from creating new incidents.
@@ -4131,7 +5105,7 @@ Usage: morpheus monitor-checks remove [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4150,7 +5124,7 @@ Usage: morpheus monitor-checks unmute [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Unmute a check.
@@ -4179,7 +5153,7 @@ Usage: morpheus monitor-checks update [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a monitoring check.
@@ -4213,7 +5187,7 @@ Usage: morpheus monitor-contacts add [id]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4236,7 +5210,7 @@ Usage: morpheus monitor-contacts get [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4259,7 +5233,7 @@ Usage: morpheus monitor-contacts list
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4276,7 +5250,7 @@ Usage: morpheus monitor-contacts remove [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4293,7 +5267,7 @@ Usage: morpheus monitor-contacts update [id]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4336,7 +5310,7 @@ Usage: morpheus monitor-groups add [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new group of monitoring checks.
@@ -4362,7 +5336,7 @@ Usage: morpheus monitor-groups get [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4391,7 +5365,7 @@ Usage: morpheus monitor-groups history [name] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4420,7 +5394,7 @@ Usage: morpheus monitor-groups list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4442,7 +5416,7 @@ Usage: morpheus monitor-groups mute [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Mute a check group. This prevents it from creating new incidents.
@@ -4458,7 +5432,7 @@ Usage: morpheus monitor-groups remove [name]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4477,7 +5451,7 @@ Usage: morpheus monitor-groups unmute [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Unmute a check group.
@@ -4507,7 +5481,7 @@ Usage: morpheus monitor-groups update [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a check group.
@@ -4545,7 +5519,7 @@ Usage: morpheus monitor-incidents close [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4569,7 +5543,7 @@ Usage: morpheus monitor-incidents get [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4597,7 +5571,7 @@ Usage: morpheus monitor-incidents history [id] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4627,7 +5601,7 @@ Usage: morpheus monitor-incidents list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4649,7 +5623,7 @@ Usage: morpheus monitor-incidents mute [id]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Mute an incident.
@@ -4678,7 +5652,7 @@ Usage: morpheus monitor-incidents notifications [id] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4695,7 +5669,7 @@ Usage: morpheus monitor-incidents reopen [id list]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4722,7 +5696,7 @@ Usage: morpheus monitor-incidents stats
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4741,7 +5715,7 @@ Usage: morpheus monitor-incidents unmute [id]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Unmute an incident.
@@ -4768,7 +5742,7 @@ Usage: morpheus monitor-incidents update [id]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -4813,7 +5787,7 @@ Usage: morpheus network-domains add
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new network domain.
@@ -4838,7 +5812,7 @@ Usage: morpheus network-domains get [network-domain]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a network domain.
@@ -4868,7 +5842,7 @@ Usage: morpheus network-domains list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List network domains.
@@ -4888,7 +5862,7 @@ Usage: morpheus network-domains remove [network-domain]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a network domain.
@@ -4914,7 +5888,7 @@ Usage: morpheus network-domains update [network-domain] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a network domain.
@@ -4961,7 +5935,7 @@ Usage: morpheus network-groups add --networks [id,id,id]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new network group.
@@ -4986,7 +5960,7 @@ Usage: morpheus network-groups get [network-group]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a network group.
@@ -5016,7 +5990,7 @@ Usage: morpheus network-groups list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List network groups.
@@ -5036,7 +6010,7 @@ Usage: morpheus network-groups remove [network-group]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a network group.
@@ -5069,7 +6043,7 @@ Usage: morpheus network-groups update [network-group] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a network group.
@@ -5108,7 +6082,7 @@ Usage: morpheus network-pool-servers add
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new network pool server.
@@ -5133,7 +6107,7 @@ Usage: morpheus network-pool-servers get [network-pool-server]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a network pool server.
@@ -5163,7 +6137,7 @@ Usage: morpheus network-pool-servers list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List network pool servers.
@@ -5183,7 +6157,7 @@ Usage: morpheus network-pool-servers remove [network-pool-server]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a network pool server.
@@ -5208,7 +6182,7 @@ Usage: morpheus network-pool-servers update [network-pool-server] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a network pool server.
@@ -5248,7 +6222,7 @@ Usage: morpheus network-pools add
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new network pool.
@@ -5273,7 +6247,7 @@ Usage: morpheus network-pools get [network-pool]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a network pool.
@@ -5303,7 +6277,7 @@ Usage: morpheus network-pools list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List network pools.
@@ -5323,7 +6297,7 @@ Usage: morpheus network-pools remove [network-pool]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a network pool.
@@ -5349,7 +6323,7 @@ Usage: morpheus network-pools update [network-pool] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a network pool.
@@ -5396,7 +6370,7 @@ Usage: morpheus network-proxies add
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new network proxy.
@@ -5421,7 +6395,7 @@ Usage: morpheus network-proxies get [network-proxy]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a network proxy.
@@ -5451,7 +6425,7 @@ Usage: morpheus network-proxies list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List network proxies.
@@ -5471,7 +6445,7 @@ Usage: morpheus network-proxies remove [network-proxy]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a network proxy.
@@ -5504,7 +6478,7 @@ Usage: morpheus network-proxies update [network-proxy] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a network proxy.
@@ -5543,7 +6517,7 @@ Usage: morpheus network-services list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List network services.
@@ -5599,7 +6573,7 @@ Usage: morpheus networks add -t TYPE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new network.
@@ -5624,7 +6598,7 @@ Usage: morpheus networks get [network]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a network.
@@ -5655,7 +6629,7 @@ Usage: morpheus networks list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List networks.
@@ -5675,7 +6649,7 @@ Usage: morpheus networks remove [network]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a network.
@@ -5716,7 +6690,7 @@ Usage: morpheus networks update [network] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a network.
@@ -5762,7 +6736,7 @@ Usage: morpheus policies add -t TYPE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new policy.
@@ -5787,7 +6761,7 @@ Usage: morpheus policies get [policy]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a policy.
@@ -5805,7 +6779,7 @@ Usage: morpheus policies get-type [policy-type]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a policy type.
@@ -5838,7 +6812,7 @@ Usage: morpheus policies list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List policies.
@@ -5855,7 +6829,7 @@ Usage: morpheus policies list-types
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List policy types.
@@ -5875,7 +6849,7 @@ Usage: morpheus policies remove [policy]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a policy.
@@ -5902,11 +6876,271 @@ Usage: morpheus policies update [policy] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a policy.
 [policy] is required. This is the id of a policy.
+```
+
+
+### morpheus power-scheduling
+
+```
+Usage: morpheus power-scheduling [command] [options]
+Commands:
+	add
+	add-hosts
+	add-instances
+	get
+	list
+	remove
+	remove-hosts
+	remove-instances
+	update
+```
+
+#### morpheus power-scheduling add
+
+```
+Usage: morpheus power-scheduling add [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --type [power|power off]     Type of Schedule. Default is 'power'
+        --timezone CODE              The timezone. Default is UTC.
+        --sundayOn [0-24]            Sunday start hour. Default is 0.
+        --sundayOff [0-24]           Sunday end hour. Default is 24.
+        --mondayOn [0-24]            Monday start hour. Default is 0.
+        --mondayOff [0-24]           Monday end hour. Default is 24.
+        --tuesdayOn [0-24]           Tuesday start hour. Default is 0.
+        --tuesdayOff [0-24]          Tuesday end hour. Default is 24.
+        --wednesdayOn [0-24]         Wednesday start hour. Default is 0.
+        --wednesdayOff [0-24]        Wednesday end hour. Default is 24.
+        --thursdayOn [0-24]          Thursday start hour. Default is 0.
+        --thursdayOff [0-24]         Thursday end hour. Default is 24.
+        --fridayOn [0-24]            Friday start hour. Default is 0.
+        --fridayOff [0-24]           Friday end hour. Default is 24.
+        --saturdayOn [0-24]          Saturday start hour. Default is 0.
+        --saturdayOff [0-24]         Saturday end hour. Default is 24.
+        --enabled [on|off]           Can be used to disable it
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new power schedule.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus power-scheduling add-hosts
+
+```
+Usage: morpheus power-scheduling add-hosts [name] [host]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Assign hosts to a power schedule.
+[name] is required. This is the name or id of a power schedule.
+[host] is required. This is the name or id of a host. More than one can be passed.
+```
+
+#### morpheus power-scheduling add-instances
+
+```
+Usage: morpheus power-scheduling add-instances [name] [instance]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Assign instances to a power schedule.
+[name] is required. This is the name or id of a power schedule.
+[instance] is required. This is the name or id of an instance. More than one can be passed.
+```
+
+#### morpheus power-scheduling get
+
+```
+Usage: morpheus power-scheduling get [name]
+        --max-instances VALUE        Display a limited number of instances in schedule. Default is 25
+        --max-hosts VALUE            Display a limited number of hosts in schedule. Default is 25
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus power-scheduling list
+
+```
+Usage: morpheus power-scheduling list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus power-scheduling remove
+
+```
+Usage: morpheus power-scheduling remove [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -y, --yes                        Auto Confirm
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus power-scheduling remove-hosts
+
+```
+Usage: morpheus power-scheduling remove-hosts [name] [host]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Remove hosts from a power schedule.
+[name] is required. This is the name or id of a power schedule.
+[host] is required. This is the name or id of a host. More than one can be passed.
+```
+
+#### morpheus power-scheduling remove-instances
+
+```
+Usage: morpheus power-scheduling remove-instances [name] [instance]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Remove instances from a power schedule.
+[name] is required. This is the name or id of a power schedule.
+[instance] is required. This is the name or id of an instance. More than one can be passed.
+```
+
+#### morpheus power-scheduling update
+
+```
+Usage: morpheus power-scheduling update [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --type [power|power off]     Type of Schedule. Default is 'power'
+        --timezone CODE              The timezone. Default is UTC.
+        --sundayOn [0-24]            Sunday on hour. Default is 0.
+        --sundayOff [0-24]           Sunday off hour. Default is 24.
+        --mondayOn [0-24]            Monday on hour. Default is 0.
+        --mondayOff [0-24]           Monday off hour. Default is 24.
+        --tuesdayOn [0-24]           Tuesday on hour. Default is 0.
+        --tuesdayOff [0-24]          Tuesday off hour. Default is 24.
+        --wednesdayOn [0-24]         Wednesday on hour. Default is 0.
+        --wednesdayOff [0-24]        Wednesday off hour. Default is 24.
+        --thursdayOn [0-24]          Thursday on hour. Default is 0.
+        --thursdayOff [0-24]         Thursday off hour. Default is 24.
+        --fridayOn [0-24]            Friday on hour. Default is 0.
+        --fridayOff [0-24]           Friday off hour. Default is 24.
+        --saturdayOn [0-24]          Saturday on hour. Default is 0.
+        --saturdayOff [0-24]         Saturday off hour. Default is 24.
+        --enabled [on|off]           Can be used to disable it
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a power schedule.
+[name] is required. This is the name or id of a power schedule.
 ```
 
 
@@ -5937,7 +7171,7 @@ Usage: morpheus recent-activity
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -5971,7 +7205,7 @@ Usage: morpheus remote add [name] [url]
         --insecure                   Allow insecure HTTPS communication.  i.e. Ignore SSL errors.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This will add a new remote appliance to your morpheus client configuration.
@@ -5988,7 +7222,7 @@ Usage: morpheus remote check [name]
     -a, --all                        Refresh all appliances
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This can be used to refresh a remote appliance status.
@@ -6002,7 +7236,7 @@ of the server and other info, e.g. version, in the local morpheus cli configurat
 Usage: morpheus remote current
     -n, --name                       Print only the name.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Print details about the current remote appliance.The default behavior is the same as 'remote get current'.
@@ -6022,7 +7256,7 @@ Usage: morpheus remote get [name]
         --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6040,7 +7274,7 @@ Usage: morpheus remote list
         --csv-no-header              Exclude header for CSV Output.
         --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This outputs a list of the configured remote appliances. It also indicates
@@ -6055,7 +7289,7 @@ Usage: morpheus remote remove [name]
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This will delete an appliance from your list.
@@ -6071,7 +7305,7 @@ Usage: morpheus remote setup
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
 
@@ -6085,7 +7319,7 @@ This is only available on a new, freshly installed, remote appliance.
 ```
 Usage: morpheus remote unuse
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This clears the current remote appliance.
@@ -6102,7 +7336,7 @@ Usage: morpheus remote update [name]
         --use                        Make this the current appliance
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 This can be used to update remote appliance settings.
@@ -6114,7 +7348,7 @@ This can be used to update remote appliance settings.
 Usage: morpheus remote use [name]
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Make an appliance the current remote appliance.
@@ -6163,7 +7397,7 @@ Usage: morpheus roles add [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6180,7 +7414,7 @@ Usage: morpheus roles get [name]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6197,7 +7431,7 @@ Usage: morpheus roles list
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6210,7 +7444,7 @@ Usage: morpheus roles remove [name]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6233,7 +7467,7 @@ Usage: morpheus roles update [name] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6246,7 +7480,7 @@ Usage: morpheus roles update-cloud-access [name] [cloud] [full|none]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6258,7 +7492,7 @@ Usage: morpheus roles update-feature-access [name] [code] [full|read|user|yes|no
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6270,7 +7504,7 @@ Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6282,7 +7516,7 @@ Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6294,7 +7528,7 @@ Usage: morpheus roles update-global-instance-type-access [name] [full|custom|non
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6306,7 +7540,7 @@ Usage: morpheus roles update-group-access [name] [group] [full|read|none]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6318,7 +7552,7 @@ Usage: morpheus roles update-instance-type-access [name] [instance-type] [full|n
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6346,7 +7580,7 @@ Usage: morpheus security-group-rules add-custom-rule SOURCE_CIDR PORT_RANGE PROT
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6361,7 +7595,7 @@ Usage: morpheus security-group-rules add_instance_rule SOURCE_CIDR INSTANCE_TYPE
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6373,7 +7607,7 @@ Usage: morpheus security-group-rules list [id]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6386,7 +7620,7 @@ Usage: morpheus security-group-rules remove [id] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6413,7 +7647,7 @@ Usage: morpheus security-groups add [name] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6425,7 +7659,7 @@ Usage: morpheus security-groups get [id]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6437,7 +7671,7 @@ Usage: morpheus security-groups list
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6449,7 +7683,7 @@ Usage: morpheus security-groups remove [id]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6459,7 +7693,7 @@ Usage: morpheus security-groups remove [id]
 Usage: morpheus security-groups use [id] [--none]
         --none                       Do not use an active group.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6469,7 +7703,7 @@ Usage: morpheus security-groups use [id] [--none]
 Usage: morpheus security-groups use [id] [--none]
         --none                       Do not use an active group.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6481,7 +7715,7 @@ Usage: morpheus shell
         --norc                       Do not read and execute the personal initialization script .morpheusrc
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6525,7 +7759,7 @@ Usage: morpheus storage-providers add
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new storage provider.
@@ -6550,7 +7784,7 @@ Usage: morpheus storage-providers get [storage-provider]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a storage provider.
@@ -6580,7 +7814,7 @@ Usage: morpheus storage-providers list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List storage providers.
@@ -6600,7 +7834,7 @@ Usage: morpheus storage-providers remove [storage-provider]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a storage provider.
@@ -6633,7 +7867,7 @@ Usage: morpheus storage-providers update [storage-provider] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a storage provider.
@@ -6669,7 +7903,7 @@ Usage: morpheus tasks add [name] -t TASK_TYPE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6684,7 +7918,7 @@ Usage: morpheus tasks get [task]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6704,7 +7938,7 @@ Usage: morpheus tasks list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6721,7 +7955,7 @@ Usage: morpheus tasks remove [task]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6736,7 +7970,7 @@ Usage: morpheus tasks types
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6753,7 +7987,7 @@ Usage: morpheus tasks update [task] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6794,7 +8028,7 @@ Usage: morpheus user-groups add [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Create a new user group.
@@ -6813,7 +8047,7 @@ Usage: morpheus user-groups add-user [name] [user]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Add a user to a user group.
@@ -6839,7 +8073,7 @@ Usage: morpheus user-groups get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6866,7 +8100,7 @@ Usage: morpheus user-groups list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6880,7 +8114,7 @@ Usage: morpheus user-groups remove [name]
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -6896,7 +8130,7 @@ Usage: morpheus user-groups remove-user [name] [user]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Remove a user from a user group.
@@ -6925,11 +8159,274 @@ Usage: morpheus user-groups update [name]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Update a user group.
 [name] is required. This is the name or id of a user group.
+```
+
+
+### morpheus user-sources
+
+```
+Usage: morpheus user-sources [command] [options]
+Commands:
+	activate
+	add
+	deactivate
+	get
+	get-type
+	list
+	list-types
+	remove
+	update
+	update-subdomain
+```
+
+#### morpheus user-sources activate
+
+```
+Usage: morpheus user-sources activate [name]
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Activate a user source.
+[name] is required. This is the name or id of a user source.
+```
+
+#### morpheus user-sources add
+
+```
+Usage: morpheus user-sources add [account] [name]
+        --account ID                 Account this user source belongs to
+        --type CODE                  User Source Type
+        --name VALUE                 Name for this user source
+        --description VALUE          Description
+        --role-mappings MAPPINGS     Role Mappings FQN in the format id1:FQN1,id2:FQN2
+        --role-mapping-names MAPPINGS
+                                     Role Mapping Names in the format id1:Name1,id2:Name2
+        --default-role ID            Default Role ID
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new user source.
+[account] is required. This is the name or id of an account.
+```
+
+#### morpheus user-sources deactivate
+
+```
+Usage: morpheus user-sources deactivate [name]
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Deactivate a user source.
+[name] is required. This is the name or id of a user source.
+```
+
+#### morpheus user-sources get
+
+```
+Usage: morpheus user-sources get [name]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about an user source.
+[name] is required. This is the name or id of an user source.
+```
+
+#### morpheus user-sources get-type
+
+```
+Usage: morpheus user-sources get-type [type]
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about a user source type.
+[type] is required. This is the type identifier.
+```
+
+#### morpheus user-sources list
+
+```
+Usage: morpheus user-sources list
+        --account ID                 Filter by Tenant
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List user sources.
+```
+
+#### morpheus user-sources list-types
+
+```
+Usage: morpheus user-sources list-types
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List user source types.
+```
+
+#### morpheus user-sources remove
+
+```
+Usage: morpheus user-sources remove [name]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a user_source.
+```
+
+#### morpheus user-sources update
+
+```
+Usage: morpheus user-sources update [name] [options]
+        --name VALUE                 Name for this user source
+        --description VALUE          Description
+        --role-mappings MAPPINGS     Role Mappings in the format id1:FQN,id2:FQN2
+        --role-mapping-names MAPPINGS
+                                     Role Mapping Names in the format id1:Name1,id2:Name2
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a user source.
+[name] is required. This is the name or id of a user source.
+```
+
+#### morpheus user-sources update-subdomain
+
+```
+Usage: morpheus user-sources update-subdomain [name]
+        --subdomain VALUE            New subdomain for this user source
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+        --json-raw                   JSON Output that is not so pretty.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update subdomain for a user source.
+[name] is required. This is the name or id of a user source.
 ```
 
 
@@ -6939,6 +8436,7 @@ Update a user group.
 Usage: morpheus users [command] [options]
 Commands:
 	add
+	count
 	get
 	list
 	passwd
@@ -6974,8 +8472,26 @@ Usage: morpheus users add [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus users count
+
+```
+Usage: morpheus users count [options]
+    -a, --account ACCOUNT            Account Name
+    -A, --account-id ID              Account ID
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get the number of users.
 ```
 
 #### morpheus users get
@@ -7000,7 +8516,7 @@ Usage: morpheus users get [username]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about a user.
@@ -7018,6 +8534,7 @@ Usage: morpheus users list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
         --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
@@ -7032,7 +8549,7 @@ Usage: morpheus users list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 List users.
@@ -7054,7 +8571,7 @@ Usage: morpheus users passwd [username] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7069,7 +8586,7 @@ Usage: morpheus users remove [username]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7101,7 +8618,7 @@ Usage: morpheus users update [username] [options]
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7112,7 +8629,7 @@ Usage: morpheus users update [username] [options]
 morpheus version
     -v, --short                      Print only the client version number
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7137,6 +8654,7 @@ Commands:
 ```
 Usage: morpheus virtual-images add [name] -t TYPE
     -t, --type TYPE                  Virtual Image Type
+    -U, --url URL                    Image File URL. This can be used instead of uploading local files.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
@@ -7146,7 +8664,7 @@ Usage: morpheus virtual-images add [name] -t TYPE
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7154,14 +8672,16 @@ Usage: morpheus virtual-images add [name] -t TYPE
 
 ```
 Usage: morpheus virtual-images add-file [name] [filepath]
+    -U, --url URL                    Image File URL. This can be used instead of [filepath]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7176,7 +8696,7 @@ Usage: morpheus virtual-images get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7200,7 +8720,7 @@ Usage: morpheus virtual-images list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7216,7 +8736,7 @@ Usage: morpheus virtual-images remove [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7232,7 +8752,7 @@ Usage: morpheus virtual-images remove-file [name] [filename]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7247,7 +8767,7 @@ Usage: morpheus virtual-images types
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7264,7 +8784,7 @@ Usage: morpheus virtual-images update [name] [options]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7283,7 +8803,7 @@ Usage: morpheus whoami [options]
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7312,7 +8832,7 @@ Usage: morpheus workflows add [name] --tasks x,y,z
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7327,7 +8847,7 @@ Usage: morpheus workflows get [task]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7347,7 +8867,7 @@ Usage: morpheus workflows list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7364,7 +8884,7 @@ Usage: morpheus workflows remove [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
@@ -7382,7 +8902,7 @@ Usage: morpheus workflows update [name] --tasks x,y,z
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging. 
+    -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 ```
 
