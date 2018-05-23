@@ -4,7 +4,7 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
-## 3.2.0
+## 3.3.2
 
 ### Enhancements
 * New commands `library-*` to replace old `library` command
