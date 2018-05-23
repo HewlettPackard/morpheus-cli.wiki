@@ -7,11 +7,10 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 3.2.0
 
 ### Enhancements
-* New commands `library-*`
-* Removed old `library` command
+* New commands `library-*` to replace old `library` command
 * New command `user-sources`
 * Improved option `-F --fields`. You can now use field `as Label` eg. `--fields "id,name,plan.id as planId"`
-* New option `-Q --query` for several commands. This allows aritrary querying.
+* New option `-Q --query` for several `list` commands. This allows filtering with arbitrary query params.
 * `shell` now supports simple use `||` and `&&` operators
 
 ## 3.2.0
