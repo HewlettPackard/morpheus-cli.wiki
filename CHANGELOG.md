@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.3.2.2
+
+### Fixes
+* Fix issue with `library-file-template add --file`.
+
 ## 3.3.2.1
 
 ### Enhancements

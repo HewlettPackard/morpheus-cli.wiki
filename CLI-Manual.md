@@ -3412,9 +3412,13 @@ Commands:
 ```
 Usage: morpheus library-file-templates add [name]
         --name VALUE                 Name
+        --fileName VALUE             File Name
+        --filePath VALUE             File Path
         --phase [start|stop|postProvision]
                                      Template Phase. Default is 'provision'
         --category VALUE             Category
+        --template TEXT              Contents of the template.
+        --file FILE                  File containing the template. This can be used instead --template
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
@@ -3503,7 +3507,11 @@ Usage: morpheus library-file-templates remove [name]
 ```
 Usage: morpheus library-file-templates update [name]
         --name VALUE                 Name
+        --fileName VALUE             File Name
+        --filePath VALUE             File Path
         --phase [start|stop]         Template Phase
+        --template TEXT              Contents of the template.
+        --file FILE                  File containing the template. This can be used instead --template
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
