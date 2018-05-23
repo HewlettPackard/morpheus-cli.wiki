@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.3.2.1
+
+### Enhancements
+* `morpheus` now parses pipe `|` input as command arguments. eg. `cat my_host_ids.txt | morpheus instances get`
+
 ## 3.3.2
 
 ### Enhancements
