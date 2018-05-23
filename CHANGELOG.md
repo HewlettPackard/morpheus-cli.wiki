@@ -11,7 +11,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New command `user-sources`
 * Improved option `-F --fields`. You can now use field `as Label` eg. `--fields "id,name,plan.id as planId"`
 * New option `-Q --query` for several `list` commands. This allows filtering with arbitrary query params.
-* `shell` now supports simple use `||` and `&&` operators
+* `shell` now supports simple use of `||` and `&&` operators
 
 ## 3.2.0
 
