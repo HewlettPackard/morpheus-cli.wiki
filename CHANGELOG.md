@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.3.2.3
+
+### Enhancements
+* Improved commands `workflows` and `tasks`
+* New commands `edit-profile` and `edit-rc`
+* Removed `--json-raw` from help output.
+
 ## 3.3.2.2
 
 ### Fixes
