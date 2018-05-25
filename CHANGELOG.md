@@ -38,6 +38,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * `shell` now supports simple use of `||` and `&&` operators
 * New option `shell -e` for executing shell scripts
 * New option `shell -Z` for Incognito mode
+* New commands `edit-profile` and `edit-rc` for editing init scripts
 
 ## 3.2.0
 
