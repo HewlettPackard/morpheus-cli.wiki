@@ -2617,9 +2617,12 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
     -g, --group GROUP                Group Name or ID
     -c, --cloud CLOUD                Cloud Name or ID
     -t, --type CODE                  Instance Type
+        --name NAME                  Instance Name
         --copies NUMBER              Number of copies to provision
         --layout-size NUMBER         Apply a multiply factor of containers/vms within the instance
         --workflow ID                Automation: Workflow ID
+        --create-user on|off         User Config: Create Your User. Default is on
+        --user-group USERGROUP       User Config: User Group
         --shutdown-days NUMBER       Automation: Shutdown Days
         --expire-days NUMBER         Automation: Expiration Days
         --create-backup on|off       Automation: Create Backups.  Default is off.
@@ -2637,6 +2640,10 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Create a new instance.
+[name] is required. This is the new instance name.
+The available options vary by --type.
 ```
 
 #### morpheus instances apply-security-groups

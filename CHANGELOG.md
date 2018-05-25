@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.3.2.4
+
+### Enhancements
+* `instances add` has new options `--name`, `--create-user` and `--user-group`
+* `instances add` uses `--create-user=on` by default
+* `instances add` will combine options on top of `--payload`
+
 ## 3.3.2.3
 
 ### Enhancements
