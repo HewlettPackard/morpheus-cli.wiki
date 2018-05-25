@@ -36,6 +36,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Improved option `-F --fields`. You can now use field `as Label` eg. `--fields "id,name,plan.id as planId"`
 * New option `-Q --query` for several `list` commands. This allows filtering with arbitrary query params.
 * `shell` now supports simple use of `||` and `&&` operators
+* New option `shell -e` for executing shell scripts
+* New option `shell -Z` for Incognito mode
 
 ## 3.2.0
 
