@@ -1307,6 +1307,7 @@ Usage: morpheus clouds [command] [options]
 Commands:
 	add
 	apply-security-groups
+	count
 	firewall-disable
 	firewall-enable
 	get
@@ -1324,8 +1325,12 @@ Usage: morpheus clouds add [name] --group GROUP --type TYPE
     -g, --group GROUP                Group Name
     -t, --type TYPE                  Cloud Type
         --description DESCRIPTION    Description (optional)
+        --certificate-provider CODE  Certificate Provider. Default is 'internal'
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1352,6 +1357,22 @@ Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus clouds count
+
+```
+Usage: morpheus clouds count [options]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get the number of clouds.
 ```
 
 #### morpheus clouds firewall-disable
@@ -1389,7 +1410,13 @@ Usage: morpheus clouds firewall-enable [name]
 ```
 Usage: morpheus clouds get [name]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -1397,6 +1424,9 @@ Usage: morpheus clouds get [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Get details about a cloud.
+[name] is required. This is the name or id of a cloud.
 ```
 
 #### morpheus clouds list
@@ -1410,8 +1440,15 @@ Usage: morpheus clouds list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -1419,6 +1456,8 @@ Usage: morpheus clouds list
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+List clouds.
 ```
 
 #### morpheus clouds remove
@@ -1474,6 +1513,9 @@ Usage: morpheus clouds types
 Usage: morpheus clouds update [name] [options]
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2181,9 +2223,13 @@ Usage: morpheus hosts resize [name]
 #### morpheus hosts run-workflow
 
 ```
-Usage: morpheus hosts run-workflow [name] [workflow]
+Usage: morpheus hosts run-workflow [name] [workflow] [options]
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.

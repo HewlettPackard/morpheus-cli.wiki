@@ -4,6 +4,19 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.3.2.6
+
+### Enhancements
+* Enhanced expression parsing for `morpheus shell`. Parenthesis can be used in conjuction with operators. eg. `(whoami || login) && (instances list -m 5; hosts list -m 5)`
+
+### Enhancements
+* Updated `clouds list` supports more standard options
+* Updated `clouds get` supports multiple arguments
+* Updated `clouds add` and `clouds update` to support the `--payload` option.
+
+### Fixes
+* Fix issue with `clouds add` not including the default `config.certificateProvider` value, which the 3.3.2 api (incorrectly) requires.
+
 ## 3.3.2.4
 
 ### Enhancements
