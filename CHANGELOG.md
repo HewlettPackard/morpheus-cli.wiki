@@ -9,6 +9,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * Enhanced expression parsing for `morpheus shell`. Parenthesis can be used in conjuction with operators. eg. `(whoami || login) && (instances list -m 5; hosts list -m 5)`
 
+## 3.3.2.5
+
 ### Enhancements
 * Updated `clouds list` supports more standard options
 * Updated `clouds get` supports multiple arguments
