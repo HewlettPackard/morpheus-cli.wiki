@@ -4,6 +4,20 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.4.1.1
+
+### Fixes
+* Fix error with `policies` command.
+
+## 3.4.1
+
+### Enhancements
+* New command `datastores` for managing cloud datastores
+* New command `accounts groups` for managing subtenant groups
+
+### Fixes
+* Fix `--fields` option for lots of `list` and `get` commands
+
 ## 3.3.2.6
 
 ### Enhancements

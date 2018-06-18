@@ -66,6 +66,7 @@ Commands:
 	archives
 	clouds
 	containers
+	datastores
 	deploy
 	deployments
 	edit-profile
@@ -136,6 +137,7 @@ Commands:
 	add
 	count
 	get
+	groups
 	list
 	remove
 	update
@@ -197,6 +199,20 @@ Usage: morpheus accounts get [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus accounts groups
+
+```
+Usage: morpheus account groups [command] [options]
+Commands:
+	add
+	add-cloud
+	get
+	list
+	remove
+	remove-cloud
+	update
 ```
 
 #### morpheus accounts list
@@ -1603,6 +1619,7 @@ Usage: morpheus containers get [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -1684,6 +1701,102 @@ Usage: morpheus containers suspend [id list]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+
+### morpheus datastores
+
+```
+Usage: morpheus datastores [command] [options]
+Commands:
+	get
+	list
+	update
+```
+
+#### morpheus datastores get
+
+```
+Usage: morpheus datastores get [datastore]
+    -c, --cloud CLOUD                Cloud Name or ID
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about a datastore.
+[datastore] is required. This is the name or id of a datastore.
+-c [cloud] is required. This is the name or id of the cloud.
+```
+
+#### morpheus datastores list
+
+```
+Usage: morpheus datastores list -c [cloud]
+    -c, --cloud CLOUD                Cloud Name or ID
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List datastores for a cloud.
+-c [cloud] is required. This is the name or id of the cloud.
+```
+
+#### morpheus datastores update
+
+```
+Usage: morpheus datastores update [datastore] -c [cloud] [options]
+    -c, --cloud CLOUD                Cloud Name or ID
+        --group-access-all [on|off]  Toggle Access for all groups.
+        --group-access LIST          Group Access, comma separated list of group IDs.
+        --tenants LIST               Tenant Access, comma separated list of account IDs
+        --visibility [private|public]
+                                     Visibility
+        --active [on|off]            Can be used to disable a datastore
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a datastore.
+[datastore] is required. This is the id of a datstore.
 ```
 
 
@@ -2080,6 +2193,7 @@ Usage: morpheus hosts get [name]
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -2277,6 +2391,7 @@ Usage: morpheus hosts stats [name]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -4560,6 +4675,7 @@ Usage: morpheus load-balancers get [name]
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -4587,6 +4703,7 @@ Usage: morpheus load-balancers list
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -4937,6 +5054,7 @@ Usage: morpheus monitor-checks history [name] [options]
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
         --last-updated TIME          Filter by Last Updated (gte)
+        --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -5165,6 +5283,8 @@ Usage: morpheus monitor-contacts list
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
+        --yml                        alias for --yaml
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
@@ -5461,6 +5581,7 @@ Usage: morpheus monitor-incidents get [id list]
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -5492,6 +5613,8 @@ Usage: morpheus monitor-incidents history [id] [options]
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
+        --yml                        alias for --yaml
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
@@ -5519,6 +5642,7 @@ Usage: morpheus monitor-incidents list
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -5572,6 +5696,8 @@ Usage: morpheus monitor-incidents notifications [id] [options]
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
+        --yml                        alias for --yaml
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
@@ -5613,6 +5739,7 @@ Usage: morpheus monitor-incidents stats
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -7040,6 +7167,7 @@ Usage: morpheus recent-activity
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -7146,6 +7274,7 @@ Usage: morpheus remote get [name]
 Usage: morpheus remote list
     -a, --all                        Show all the appliance activity details
     -j, --json                       JSON Output
+        --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -7821,6 +7950,7 @@ Usage: morpheus tasks list
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
@@ -8525,11 +8655,12 @@ Commands:
 ```
 Usage: morpheus virtual-images add [name] -t TYPE
     -t, --type TYPE                  Virtual Image Type
+        --filename NAME              Image File Name. Specify a name for the uploaded file.
     -U, --url URL                    Image File URL. This can be used instead of uploading local files.
+        --tenants LIST               Tenant Access, comma separated list of account IDs
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -8537,15 +8668,17 @@ Usage: morpheus virtual-images add [name] -t TYPE
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Create a virtual image.
 ```
 
 #### morpheus virtual-images add-file
 
 ```
 Usage: morpheus virtual-images add-file [name] [filepath]
+        --filename FILENAME          Filename for uploaded file. Derived from [filepath] by default.
     -U, --url URL                    Image File URL. This can be used instead of [filepath]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -8554,14 +8687,25 @@ Usage: morpheus virtual-images add-file [name] [filepath]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Upload a virtual image file.
+[name] is required. This is the name or id of a virtual image.
+[filepath] or --url is required. This is location of the virtual image file.
 ```
 
 #### morpheus virtual-images get
 
 ```
 Usage: morpheus virtual-images get [name]
+        --details                    Show more details.
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -8569,6 +8713,9 @@ Usage: morpheus virtual-images get [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Get details about a virtual image.
+[name] is required. This is the name or id of a virtual image.
 ```
 
 #### morpheus virtual-images list
@@ -8584,8 +8731,15 @@ Usage: morpheus virtual-images list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -8593,6 +8747,8 @@ Usage: morpheus virtual-images list
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+List virtual images.
 ```
 
 #### morpheus virtual-images remove
@@ -8601,7 +8757,6 @@ Usage: morpheus virtual-images list
 Usage: morpheus virtual-images remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -8617,7 +8772,6 @@ Usage: morpheus virtual-images remove [name]
 Usage: morpheus virtual-images remove-file [name] [filename]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -8632,7 +8786,6 @@ Usage: morpheus virtual-images remove-file [name] [filename]
 ```
 Usage: morpheus virtual-images types
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -8646,10 +8799,13 @@ Usage: morpheus virtual-images types
 
 ```
 Usage: morpheus virtual-images update [name] [options]
+        --tenants LIST               Tenant Access, comma separated list of account IDs
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -8657,6 +8813,9 @@ Usage: morpheus virtual-images update [name] [options]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Update a virtual image.
+[name] is required. This is the name or id of a virtual image.
 ```
 
 
@@ -8744,6 +8903,7 @@ Usage: morpheus workflows list
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
         --yaml                       YAML Output
+        --yml                        alias for --yaml
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
         --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
