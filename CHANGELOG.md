@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.4.1.2
+
+### Fixes
+* Fix issue with `--fields` resulting in 'null' for values that should be 'false'.
+
 ## 3.4.1.1
 
 ### Fixes
