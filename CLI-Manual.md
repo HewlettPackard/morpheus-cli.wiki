@@ -2153,6 +2153,9 @@ Usage: morpheus hosts add [cloud] [name]
     -t, --type TYPE                  Server Type Code
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -7401,8 +7404,10 @@ Usage: morpheus roles add [options]
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -7418,11 +7423,23 @@ Usage: morpheus roles get [name]
         --instance-type-access       Display Instance Type Access
         --all-access                 Display All Access Lists
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Get details about a role.
+[name] is required. This is the name or id of a role.
 ```
 
 #### morpheus roles list
@@ -7434,12 +7451,24 @@ Usage: morpheus roles list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+List roles.
 ```
 
 #### morpheus roles remove
@@ -7448,8 +7477,10 @@ Usage: morpheus roles list
 Usage: morpheus roles remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -7471,8 +7502,10 @@ Usage: morpheus roles update [name] [options]
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -7481,14 +7514,24 @@ Usage: morpheus roles update [name] [options]
 #### morpheus roles update-cloud-access
 
 ```
-Usage: morpheus roles update-cloud-access [name] [cloud] [full|none]
+Usage: morpheus roles update-cloud-access [name]
+    -c, --cloud CLOUD                Cloud name or id
+        --all                        Update all clouds at once.
+        --access VALUE               Access value [full|read|none]
     -g, --group GROUP                Group to find cloud in
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Update role access for a cloud or all clouds.
+[name] is required. This is the name or id of a role.
+--cloud or --all is required. This is the name or id of a cloud.
+--access is required. This is the new access value.
 ```
 
 #### morpheus roles update-feature-access
@@ -7496,8 +7539,10 @@ Usage: morpheus roles update-cloud-access [name] [cloud] [full|none]
 ```
 Usage: morpheus roles update-feature-access [name] [code] [full|read|user|yes|no|none]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -7508,8 +7553,10 @@ Usage: morpheus roles update-feature-access [name] [code] [full|read|user|yes|no
 ```
 Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -7520,8 +7567,10 @@ Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
 ```
 Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom|none]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -7532,8 +7581,10 @@ Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom
 ```
 Usage: morpheus roles update-global-instance-type-access [name] [full|custom|none]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -7542,25 +7593,46 @@ Usage: morpheus roles update-global-instance-type-access [name] [full|custom|non
 #### morpheus roles update-group-access
 
 ```
-Usage: morpheus roles update-group-access [name] [group] [full|read|none]
+Usage: morpheus roles update-group-access [name]
+    -g, --group GROUP                Group name or id
+        --all                        Update all groups at once.
+        --access VALUE               Access value [full|read|none]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Update role access for a group or all groups.
+[name] is required. This is the name or id of a role.
+--group or --all is required. This is the name or id of a group.
+--access is required. This is the new access value.
 ```
 
 #### morpheus roles update-instance-type-access
 
 ```
-Usage: morpheus roles update-instance-type-access [name] [instance-type] [full|none]
+Usage: morpheus roles update-instance-type-access [name]
+        --instance-type INSTANCE_TYPE
+                                     Instance Type name
+        --all                        Update all instance types at once.
+        --access VALUE               Access value [full|read|none]
     -j, --json                       JSON Output
-        --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Update role access for an instance type or all instance types.
+[name] is required. This is the name or id of a role.
+--instance-type or --all is required. This is the name of an instance type.
+--access is required. This is the new access value.
 ```
 
 
@@ -8678,6 +8750,7 @@ Create a virtual image.
 Usage: morpheus virtual-images add-file [name] [filepath]
         --filename FILENAME          Filename for uploaded file. Derived from [filepath] by default.
     -U, --url URL                    Image File URL. This can be used instead of [filepath]
+        --gzip                       Compress uploaded file
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -8853,10 +8926,14 @@ Commands:
 #### morpheus workflows add
 
 ```
-Usage: morpheus workflows add [name] --tasks x,y,z
-        --tasks x,y,z                List of tasks to run in order
+Usage: morpheus workflows add [name] --tasks taskId:phase,taskId2:phase,taskId3:phase
+        --name NAME                  Name for workflow
+        --tasks x,y,z                List of tasks to run in order, in the format <Task ID>:<Task Phase> Task Phase is optional, the default is 'provision'.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -8939,9 +9016,14 @@ Usage: morpheus workflows remove [name]
 #### morpheus workflows update
 
 ```
-Usage: morpheus workflows update [name] --tasks x,y,z
-        --tasks x,y,z                New list of tasks to run in order
+Usage: morpheus workflows update [name] --tasks taskId:phase,taskId2:phase,taskId3:phase
+        --tasks x,y,z                New list of tasks to run in the format <Task ID>:<Phase>. Phase is optional, the default is 'provision'.
         --name NAME                  New name for workflow
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
