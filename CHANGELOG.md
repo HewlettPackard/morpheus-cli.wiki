@@ -11,10 +11,18 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * Improve performance of `virtual-images add`
+* Improve performance of `virtual-images add`
 
 ### Fixes
 * Allow task phase to specified for `workflows add --tasks`
 * Fix error seen with `whoami -j`
+
+## 3.4.1.4
+
+### Enhancements
+* New option `login -T` to login with an existing access token instead of a username and password
+
+## 3.4.1.3
 
 ### Fixes
 * Fix issue with `--fields` resulting in 'null' for values that should be 'false'.
