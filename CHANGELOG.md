@@ -4,7 +4,20 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
-## 3.4.1.5
+## 3.4.1.10
+
+### Fixes
+* `instances update` should allow any option with `-O`
+
+## 3.4.1.9
+
+### Fixes
+* Allow removing tasks still in use with `tasks remove --force`
+
+## 3.4.1.8
+
+### Fixes
+* Fixes for `virtual-images add`
 
 ### New Dependencies
 * Ruby version >= 2.3 is now required. This is for the http gem.
