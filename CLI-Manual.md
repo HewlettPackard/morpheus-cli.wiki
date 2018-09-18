@@ -66,6 +66,7 @@ Commands:
 	archives
 	clouds
 	containers
+	cypher
 	datastores
 	deploy
 	deployments
@@ -1701,6 +1702,141 @@ Usage: morpheus containers suspend [id list]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+
+### morpheus cypher
+
+```
+Usage: morpheus cypher [command] [options]
+Commands:
+	add
+	decrypt
+	get
+	list
+	remove
+```
+
+#### morpheus cypher add
+
+```
+Usage: morpheus cypher add
+        --key VALUE                  Key for this cypher
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new cypher.
+```
+
+#### morpheus cypher decrypt
+
+```
+Usage: morpheus cypher decrypt [id]
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Decrypt the value of a cypher.
+[id] is required. This is the id or key of a cypher.
+```
+
+#### morpheus cypher get
+
+```
+Usage: morpheus cypher get [id]
+        --decrypt                    Display the decrypted value
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about a cypher.
+[id] is required. This is the id or key of a cypher.
+```
+
+#### morpheus cypher list
+
+```
+Usage: morpheus cypher list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List cypher items.
+```
+
+#### morpheus cypher remove
+
+```
+Usage: morpheus cypher remove [id]
+    -a, --account ACCOUNT            Account Name
+    -A, --account-id ID              Account ID
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a cypher.
+[id] is required. This is the id or key of a cypher.
 ```
 
 
@@ -4094,11 +4230,15 @@ Usage: morpheus library-option-lists add [type] [options]
         --description VALUE          Description (optional)
         --sourceUrl VALUE            Source Url - A REST URL can be used to fetch list data and is cached in the appliance database.
         --ignoreSSLErrors on|off     Ignore SSL Errors (optional) Default: off
+        --realTime on|off            Real Time (optional) Default: off
         --sourceMethod VALUE         Source Method Default: GET
         --initialDataset VALUE       Initial Dataset (optional) - Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
         --translationScript VALUE    Translation Script (optional) - Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -4170,11 +4310,15 @@ Usage: morpheus library-option-lists update [name] [options]
         --description VALUE          Description (optional)
         --sourceUrl VALUE            Source Url (optional) - A REST URL can be used to fetch list data and is cached in the appliance database.
         --ignoreSSLErrors on|off     Ignore SSL Errors (optional)
+        --realTime on|off            Real Time (optional)
         --sourceMethod VALUE         Source Method (optional)
         --initialDataset VALUE       Initial Dataset (optional) - Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
         --translationScript VALUE    Translation Script (optional) - Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -6744,6 +6888,7 @@ Commands:
 Usage: morpheus policies add -t TYPE
     -g, --group GROUP                Group Name or ID, for scoping the policy to a group.
     -c, --cloud CLOUD                Cloud Name or ID, for scoping the policy to a cloud
+    -u, --user USER                  Username or ID, for scoping the policy to a user
     -t, --type ID                    Policy Type Name or ID
         --name VALUE                 Name for this policy
         --description VALUE          Description of policy
@@ -6754,6 +6899,9 @@ Usage: morpheus policies add -t TYPE
         --config-file FILE           Policy Config from a local JSON or YAML file
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -6772,6 +6920,8 @@ Create a new policy.
 
 ```
 Usage: morpheus policies get [policy]
+    -g, --group GROUP                Group Name or ID
+    -c, --cloud CLOUD                Cloud Name or ID
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -6815,12 +6965,14 @@ Get details about a policy type.
 Usage: morpheus policies list
     -g, --group GROUP                Group Name or ID
     -c, --cloud CLOUD                Cloud Name or ID
-    -G, --global                     Exclude policies scoped to a group or cloud
+    -u, --user USER                  Username or ID
+    -G, --global                     Global policies only
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
         --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
@@ -7807,10 +7959,17 @@ Usage: morpheus shell
 Usage: morpheus storage-providers [command] [options]
 Commands:
 	add
+	download
 	get
 	list
+	list-files
+	ls
+	read
 	remove
+	remove-file
+	rm
 	update
+	upload
 ```
 
 #### morpheus storage-providers add
@@ -7844,6 +8003,24 @@ Usage: morpheus storage-providers add
 
 Create a new storage provider.
 [name] is required and can be passed as --name instead.
+```
+
+#### morpheus storage-providers download
+
+```
+Usage: morpheus storage-providers download [provider:/path] [local-file]
+    -f, --force                      Overwrite existing [local-file] if it exists.
+    -p, --mkdir                      Create missing directories for [local-file] if they do not exist.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Download a file or directory.
+[provider:/path] is required. This is the name or id of the provider and /path the file or folder to be downloaded.
+[local-file] is required. This is the full local filepath for the downloaded file.
+Directories will be downloaded as a .zip file, so you'll want to specify a [local-file] with a .zip extension.
 ```
 
 #### morpheus storage-providers get
@@ -7898,12 +8075,76 @@ Usage: morpheus storage-providers list
 List storage providers.
 ```
 
+#### morpheus storage-providers list-files
+
+```
+Usage: morpheus storage-providers list-files [provider:/path]
+    -a, --all                        Show all files, including subdirectories under the /path.
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List files in a storage provider. 
+Include [/path] to show files under a directory.
+```
+
+#### morpheus storage-providers ls
+
+```
+Usage: morpheus storage-providers ls [provider/path]
+    -a, --all                        Show all files, including subdirectories under the /path.
+    -l, --long                       Lists files in the long format, which contains lots of useful information, e.g. the exact size of the file, the file type, and when it was last modified.
+    -H, --human                      Humanized file sizes. The default is just the number of bytes.
+    -1, --oneline                    One file per line. The default delimiter is a single space.
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Print filenames for a given location.
+Pass storage location in the format provider/path.
+```
+
+#### morpheus storage-providers read
+
+```
+Usage: morpheus storage-providers read [provider:/path]
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Print the contents of a storage file.
+[provider:/path] is required. This is the name or id of the provider and /path the file or folder to be downloaded.
+This confirmation can be skipped with the -y option.
+```
+
 #### morpheus storage-providers remove
 
 ```
 Usage: morpheus storage-providers remove [storage-provider]
-    -a, --account ACCOUNT            Account Name
-    -A, --account-id ID              Account ID
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -7916,6 +8157,36 @@ Usage: morpheus storage-providers remove [storage-provider]
 
 Delete a storage provider.
 [storage-provider] is required. This is the name or id of a storage provider.
+```
+
+#### morpheus storage-providers remove-file
+
+```
+Usage: morpheus storage-providers remove-file [provider:/path]
+    -R, --recursive                  Delete a directory and all of its files. This must be passed if specifying a directory.
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a storage file or directory.
+```
+
+#### morpheus storage-providers rm
+
+```
+Usage: morpheus storage-providers remove-file [provider:/path]
+    -R, --recursive                  Delete a directory and all of its files. This must be passed if specifying a directory.
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a storage file or directory.
 ```
 
 #### morpheus storage-providers update
@@ -7948,6 +8219,27 @@ Usage: morpheus storage-providers update [storage-provider] [options]
 
 Update a storage provider.
 [storage-provider] is required. This is the id of a storage provider.
+```
+
+#### morpheus storage-providers upload
+
+```
+Usage: morpheus storage-providers upload [local-file] [provider:/path]
+    -R, --recursive                  Upload a directory and all of its files. This must be passed if [local-file] is a directory.
+        --ignore-files PATTERN       Pattern of files to be ignored when uploading a directory.
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Upload a local file or folder to a storage provider. 
+The first argument [local-file] should be the path of a local file or directory.
+The second argument [provider:/path] should contain the name or id of the provider.
+The [:/path] component is optional and can be used to specify the destination of the uploaded file or folder.
+The default destination is the same name as the [local-file], under the root directory '/'. 
+This will overwrite any existing remote files that match the destination /path.
 ```
 
 
@@ -8053,6 +8345,7 @@ Usage: morpheus tasks remove [task]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+    -f, --force                      Force Delete
 ```
 
 #### morpheus tasks types

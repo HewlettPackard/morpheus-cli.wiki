@@ -4,6 +4,14 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.5.1
+
+### Enhancements
+* New command `cypher` for managing cypher keys
+* Updated `library-option-lists` to support the Source Headers settings
+* Updated `storage-providers` file browser commands
+* Updated `clouds` to display the Enabled setting
+
 ## 3.4.1.10
 
 ### Fixes
