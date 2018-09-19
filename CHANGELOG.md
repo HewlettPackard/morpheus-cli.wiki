@@ -16,6 +16,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated `library-option-lists` to support the Source Headers settings
 * Updated `storage-providers` file browser commands
 * Updated `clouds` to display the Enabled setting
+* Updated `set-prompt` to no longer reset to terminal default colors for input. Append `%reset` to your prompt string to keep that behavior.
 
 ## 3.4.1.10
 
