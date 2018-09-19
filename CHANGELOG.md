@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.5.1.1
+
+### Fixes
+* Fixed issue with `storage-providers add -t rackspace`
+
 ## 3.5.1
 
 ### Enhancements
