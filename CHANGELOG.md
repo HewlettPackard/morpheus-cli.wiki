@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.5.1.2
+
+### Enhancements
+* Renamed power-scheduling to `power-schedules` and mapped to new api endpoint
+* Added new command `execute-schedules`
+* Added new option `curl --pretty`
+* Updated `curl [url]` to allow an absolute URL to allow easier copy and pasting
+
+### Fixes
+* Fixed issue with `shell` log-level being saved for subsequent commands when using `--debug` while in a shell
+* Fixed some errors seen with power schedules
+
 ## 3.5.1.1
 
 ### Fixes

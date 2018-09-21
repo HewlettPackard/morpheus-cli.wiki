@@ -72,6 +72,7 @@ Commands:
 	deployments
 	edit-profile
 	edit-rc
+	execute-schedules
 	groups
 	hosts
 	image-builder
@@ -103,7 +104,7 @@ Commands:
 	network-services
 	networks
 	policies
-	power-scheduling
+	power-schedules
 	recent-activity
 	remote
 	roles
@@ -981,14 +982,15 @@ Usage: morpheus archives add [options]
         --name VALUE                 Name
         --description VALUE          Description
         --storageProvider VALUE      Storage Provider ID
-        --payload JSON               JSON Payload
-        --payload-file FILE          JSON Payload from a local file
         --visibility [private|public]
                                      Visibility determines if read access is restricted to the specified Tenants (Private) or all tenants (Public).
         --accounts LIST              Tenant Accounts (comma separated ids)
         --isPublic [on|off]          Enabling Public URL allows files to be downloaded without any authentication.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -1277,7 +1279,6 @@ Delete an archive file or directory.
 Usage: morpheus archives update [bucket] [options]
         --name VALUE                 Name
         --description VALUE          Description
-        --payload JSON               JSON Payload
         --payload-file FILE          JSON Payload from a local file
         --visibility [private|public]
                                      Visibility determines if read access is restricted to the specified Tenants (Private) or all tenants (Public).
@@ -1285,6 +1286,9 @@ Usage: morpheus archives update [bucket] [options]
         --isPublic [on|off]          Enabling Public URL allows files to be downloaded without any authentication.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -2078,6 +2082,231 @@ Edit your morpheus initialization script at /Users/jdickson/.morpheus/.morpheusr
 ```
 
 
+### morpheus execute-schedules
+
+```
+Usage: morpheus execute-schedules [command] [options]
+Commands:
+	add
+	add-hosts
+	add-instances
+	get
+	list
+	remove
+	remove-hosts
+	remove-instances
+	update
+```
+
+#### morpheus execute-schedules add
+
+```
+Usage: morpheus execute-schedules add [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --type [execute]             Type of Schedule. Default is 'execute'
+        --timezone CODE              The timezone. Default is UTC.
+        --cron EXPRESSION            Cron Expression. Default is daily at midnight '0 0 * * *'
+        --enabled [on|off]           Can be used to disable it
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new execute schedule.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus execute-schedules add-hosts
+
+```
+Usage: morpheus execute-schedules add-hosts [name] [host]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Assign hosts to a execute schedule.
+[name] is required. This is the name or id of a execute schedule.
+[host] is required. This is the name or id of a host. More than one can be passed.
+```
+
+#### morpheus execute-schedules add-instances
+
+```
+Usage: morpheus execute-schedules add-instances [name] [instance]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Assign instances to a execute schedule.
+[name] is required. This is the name or id of a execute schedule.
+[instance] is required. This is the name or id of an instance. More than one can be passed.
+```
+
+#### morpheus execute-schedules get
+
+```
+Usage: morpheus execute-schedules get [name]
+        --max-instances VALUE        Display a limited number of instances in schedule. Default is 25
+        --max-hosts VALUE            Display a limited number of hosts in schedule. Default is 25
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus execute-schedules list
+
+```
+Usage: morpheus execute-schedules list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus execute-schedules remove
+
+```
+Usage: morpheus execute-schedules remove [name]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -y, --yes                        Auto Confirm
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus execute-schedules remove-hosts
+
+```
+Usage: morpheus execute-schedules remove-hosts [name] [host]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Remove hosts from a execute schedule.
+[name] is required. This is the name or id of a execute schedule.
+[host] is required. This is the name or id of a host. More than one can be passed.
+```
+
+#### morpheus execute-schedules remove-instances
+
+```
+Usage: morpheus execute-schedules remove-instances [name] [instance]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Remove instances from a execute schedule.
+[name] is required. This is the name or id of a execute schedule.
+[instance] is required. This is the name or id of an instance. More than one can be passed.
+```
+
+#### morpheus execute-schedules update
+
+```
+Usage: morpheus execute-schedules update [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --type [execute]             Type of Schedule. Default is 'execute'
+        --timezone CODE              The timezone. Default is UTC.
+        --cron EXPRESSION            Cron Expression
+        --enabled [on|off]           Can be used to disable it
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a execute schedule.
+[name] is required. This is the name or id of a execute schedule.
+```
+
+
 ### morpheus groups
 
 ```
@@ -2620,6 +2849,9 @@ Usage: morpheus image-builder add [options]
         --keepResults VALUE          Keep only the most recent builds. Older executions will be deleted along with their associated Virtual Images. The value 0 disables this functionality.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2756,6 +2988,9 @@ Usage: morpheus image-builder update [image-build] [options]
         --keepResults VALUE          Keep only the most recent builds. Older executions will be deleted along with their associated Virtual Images. The value 0 disables this functionality.
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -6973,6 +7208,7 @@ Usage: morpheus policies list
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
     -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
@@ -6980,7 +7216,6 @@ Usage: morpheus policies list
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
-    -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -6997,6 +7232,13 @@ List policies.
 ```
 Usage: morpheus policies list-types
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -7055,10 +7297,10 @@ Update a policy.
 ```
 
 
-### morpheus power-scheduling
+### morpheus power-schedules
 
 ```
-Usage: morpheus power-scheduling [command] [options]
+Usage: morpheus power-schedules [command] [options]
 Commands:
 	add
 	add-hosts
@@ -7071,10 +7313,10 @@ Commands:
 	update
 ```
 
-#### morpheus power-scheduling add
+#### morpheus power-schedules add
 
 ```
-Usage: morpheus power-scheduling add [name]
+Usage: morpheus power-schedules add [name]
         --name VALUE                 Name
         --description VALUE          Description
         --type [power|power off]     Type of Schedule. Default is 'power'
@@ -7113,10 +7355,10 @@ Create a new power schedule.
 [name] is required and can be passed as --name instead.
 ```
 
-#### morpheus power-scheduling add-hosts
+#### morpheus power-schedules add-hosts
 
 ```
-Usage: morpheus power-scheduling add-hosts [name] [host]
+Usage: morpheus power-schedules add-hosts [name] [host]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
@@ -7135,10 +7377,10 @@ Assign hosts to a power schedule.
 [host] is required. This is the name or id of a host. More than one can be passed.
 ```
 
-#### morpheus power-scheduling add-instances
+#### morpheus power-schedules add-instances
 
 ```
-Usage: morpheus power-scheduling add-instances [name] [instance]
+Usage: morpheus power-schedules add-instances [name] [instance]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
@@ -7157,10 +7399,10 @@ Assign instances to a power schedule.
 [instance] is required. This is the name or id of an instance. More than one can be passed.
 ```
 
-#### morpheus power-scheduling get
+#### morpheus power-schedules get
 
 ```
-Usage: morpheus power-scheduling get [name]
+Usage: morpheus power-schedules get [name]
         --max-instances VALUE        Display a limited number of instances in schedule. Default is 25
         --max-hosts VALUE            Display a limited number of hosts in schedule. Default is 25
     -j, --json                       JSON Output
@@ -7180,10 +7422,10 @@ Usage: morpheus power-scheduling get [name]
     -h, --help                       Prints this help
 ```
 
-#### morpheus power-scheduling list
+#### morpheus power-schedules list
 
 ```
-Usage: morpheus power-scheduling list
+Usage: morpheus power-schedules list
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -7206,10 +7448,10 @@ Usage: morpheus power-scheduling list
     -h, --help                       Prints this help
 ```
 
-#### morpheus power-scheduling remove
+#### morpheus power-schedules remove
 
 ```
-Usage: morpheus power-scheduling remove [name]
+Usage: morpheus power-schedules remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -7219,10 +7461,10 @@ Usage: morpheus power-scheduling remove [name]
     -h, --help                       Prints this help
 ```
 
-#### morpheus power-scheduling remove-hosts
+#### morpheus power-schedules remove-hosts
 
 ```
-Usage: morpheus power-scheduling remove-hosts [name] [host]
+Usage: morpheus power-schedules remove-hosts [name] [host]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
@@ -7241,10 +7483,10 @@ Remove hosts from a power schedule.
 [host] is required. This is the name or id of a host. More than one can be passed.
 ```
 
-#### morpheus power-scheduling remove-instances
+#### morpheus power-schedules remove-instances
 
 ```
-Usage: morpheus power-scheduling remove-instances [name] [instance]
+Usage: morpheus power-schedules remove-instances [name] [instance]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
@@ -7263,10 +7505,10 @@ Remove instances from a power schedule.
 [instance] is required. This is the name or id of an instance. More than one can be passed.
 ```
 
-#### morpheus power-scheduling update
+#### morpheus power-schedules update
 
 ```
-Usage: morpheus power-scheduling update [name]
+Usage: morpheus power-schedules update [name]
         --name VALUE                 Name
         --description VALUE          Description
         --type [power|power off]     Type of Schedule. Default is 'power'
