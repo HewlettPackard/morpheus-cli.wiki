@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.5.2
+
+### Enhancements
+* Updates to `instances list` and `instances get` to consume new api format for stats and load balancer data (no longer need to stitch together)
+* New options for `instances update` to update metadata, power schedule, and group
+* `login` now prints 'Logged in to %remote as %username' on success
+
 ## 3.5.1.3
 
 ### Fixes

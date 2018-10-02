@@ -3108,6 +3108,7 @@ Commands:
 	stop-service
 	suspend
 	update
+	update-notes
 ```
 
 #### morpheus instances action
@@ -3377,7 +3378,6 @@ Usage: morpheus instances get [name]
         --nodes                      Alias for --containers
         --vms                        Alias for --containers
         --scaling                    Display Instance Scaling Settings
-        --lb                         Display Load Balancer Details
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -3760,8 +3760,41 @@ Usage: morpheus instances suspend [name]
 
 ```
 Usage: morpheus instances update [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --environment VALUE          Environment
+        --group GROUP                Group Name or ID
+        --metadata LIST              Metadata in the format 'name:value, name:value'
+        --tags LIST                  Tags
+        --power-schedule-type ID     Power Schedule Type ID
+        --created-by ID              Created By User ID
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus instances update-notes
+
+```
+Usage: morpheus instances update-notes [name]
+        --notes VALUE                Notes content (Markdown)
+        --file FILE                  File containing the notes content. This can be used instead of --notes
+        --clear                      Clear current notes
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
