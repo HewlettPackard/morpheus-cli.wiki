@@ -111,7 +111,7 @@ Commands:
 	security-group-rules
 	security-groups
 	shell
-	storage-providers
+	storage-buckets
 	tasks
 	user-groups
 	user-sources
@@ -8228,10 +8228,10 @@ Usage: morpheus shell
 ```
 
 
-### morpheus storage-providers
+### morpheus storage-buckets
 
 ```
-Usage: morpheus storage-providers [command] [options]
+Usage: morpheus storage-buckets [command] [options]
 Commands:
 	add
 	download
@@ -8247,12 +8247,12 @@ Commands:
 	upload
 ```
 
-#### morpheus storage-providers add
+#### morpheus storage-buckets add
 
 ```
-Usage: morpheus storage-providers add
-        --name VALUE                 Name for this storage provider
-        --type code                  Storage Provider Type Code
+Usage: morpheus storage-buckets add
+        --name VALUE                 Name for this storage bucket
+        --type code                  Storage Bucket Type Code
         --bucket-name VALUE          Bucket Name
         --default-backup-target [on|off]
                                      Default Backup Target
@@ -8276,14 +8276,14 @@ Usage: morpheus storage-providers add
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Create a new storage provider.
+Create a new storage bucket.
 [name] is required and can be passed as --name instead.
 ```
 
-#### morpheus storage-providers download
+#### morpheus storage-buckets download
 
 ```
-Usage: morpheus storage-providers download [provider:/path] [local-file]
+Usage: morpheus storage-buckets download [provider:/path] [local-file]
     -f, --force                      Overwrite existing [local-file] if it exists.
     -p, --mkdir                      Create missing directories for [local-file] if they do not exist.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -8298,10 +8298,10 @@ Download a file or directory.
 Directories will be downloaded as a .zip file, so you'll want to specify a [local-file] with a .zip extension.
 ```
 
-#### morpheus storage-providers get
+#### morpheus storage-buckets get
 
 ```
-Usage: morpheus storage-providers get [storage-provider]
+Usage: morpheus storage-buckets get [storage-bucket]
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -8318,14 +8318,14 @@ Usage: morpheus storage-providers get [storage-provider]
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Get details about a storage provider.
-[storage-provider] is required. This is the name or id of a storage provider.
+Get details about a storage bucket.
+[storage-bucket] is required. This is the name or id of a storage bucket.
 ```
 
-#### morpheus storage-providers list
+#### morpheus storage-buckets list
 
 ```
-Usage: morpheus storage-providers list
+Usage: morpheus storage-buckets list
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -8347,13 +8347,13 @@ Usage: morpheus storage-providers list
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-List storage providers.
+List storage buckets.
 ```
 
-#### morpheus storage-providers list-files
+#### morpheus storage-buckets list-files
 
 ```
-Usage: morpheus storage-providers list-files [provider:/path]
+Usage: morpheus storage-buckets list-files [provider:/path]
     -a, --all                        Show all files, including subdirectories under the /path.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
@@ -8374,14 +8374,14 @@ Usage: morpheus storage-providers list-files [provider:/path]
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-List files in a storage provider. 
+List files in a storage bucket. 
 Include [/path] to show files under a directory.
 ```
 
-#### morpheus storage-providers ls
+#### morpheus storage-buckets ls
 
 ```
-Usage: morpheus storage-providers ls [provider/path]
+Usage: morpheus storage-buckets ls [bucket/path]
     -a, --all                        Show all files, including subdirectories under the /path.
     -l, --long                       Lists files in the long format, which contains lots of useful information, e.g. the exact size of the file, the file type, and when it was last modified.
     -H, --human                      Humanized file sizes. The default is just the number of bytes.
@@ -8399,13 +8399,13 @@ Usage: morpheus storage-providers ls [provider/path]
     -h, --help                       Prints this help
 
 Print filenames for a given location.
-Pass storage location in the format provider/path.
+Pass storage location in the format bucket/path.
 ```
 
-#### morpheus storage-providers read
+#### morpheus storage-buckets read
 
 ```
-Usage: morpheus storage-providers read [provider:/path]
+Usage: morpheus storage-buckets read [provider:/path]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
@@ -8416,10 +8416,10 @@ Print the contents of a storage file.
 This confirmation can be skipped with the -y option.
 ```
 
-#### morpheus storage-providers remove
+#### morpheus storage-buckets remove
 
 ```
-Usage: morpheus storage-providers remove [storage-provider]
+Usage: morpheus storage-buckets remove [storage-bucket]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -8430,14 +8430,14 @@ Usage: morpheus storage-providers remove [storage-provider]
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Delete a storage provider.
-[storage-provider] is required. This is the name or id of a storage provider.
+Delete a storage bucket.
+[storage-bucket] is required. This is the name or id of a storage bucket.
 ```
 
-#### morpheus storage-providers remove-file
+#### morpheus storage-buckets remove-file
 
 ```
-Usage: morpheus storage-providers remove-file [provider:/path]
+Usage: morpheus storage-buckets remove-file [provider:/path]
     -R, --recursive                  Delete a directory and all of its files. This must be passed if specifying a directory.
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
@@ -8449,10 +8449,10 @@ Usage: morpheus storage-providers remove-file [provider:/path]
 Delete a storage file or directory.
 ```
 
-#### morpheus storage-providers rm
+#### morpheus storage-buckets rm
 
 ```
-Usage: morpheus storage-providers remove-file [provider:/path]
+Usage: morpheus storage-buckets remove-file [provider:/path]
     -R, --recursive                  Delete a directory and all of its files. This must be passed if specifying a directory.
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
@@ -8464,12 +8464,12 @@ Usage: morpheus storage-providers remove-file [provider:/path]
 Delete a storage file or directory.
 ```
 
-#### morpheus storage-providers update
+#### morpheus storage-buckets update
 
 ```
-Usage: morpheus storage-providers update [storage-provider] [options]
-        --name VALUE                 Name for this storage provider
-        --type code                  Storage Provider Type Code
+Usage: morpheus storage-buckets update [storage-bucket] [options]
+        --name VALUE                 Name for this storage bucket
+        --type code                  Storage Bucket Type Code
         --bucket-name VALUE          Bucket Name
         --default-backup-target [on|off]
                                      Default Backup Target
@@ -8492,14 +8492,14 @@ Usage: morpheus storage-providers update [storage-provider] [options]
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Update a storage provider.
-[storage-provider] is required. This is the id of a storage provider.
+Update a storage bucket.
+[storage-bucket] is required. This is the id of a storage bucket.
 ```
 
-#### morpheus storage-providers upload
+#### morpheus storage-buckets upload
 
 ```
-Usage: morpheus storage-providers upload [local-file] [provider:/path]
+Usage: morpheus storage-buckets upload [local-file] [provider:/path]
     -R, --recursive                  Upload a directory and all of its files. This must be passed if [local-file] is a directory.
         --ignore-files PATTERN       Pattern of files to be ignored when uploading a directory.
     -y, --yes                        Auto Confirm
@@ -8509,7 +8509,7 @@ Usage: morpheus storage-providers upload [local-file] [provider:/path]
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Upload a local file or folder to a storage provider. 
+Upload a local file or folder to a storage bucket. 
 The first argument [local-file] should be the path of a local file or directory.
 The second argument [provider:/path] should contain the name or id of the provider.
 The [:/path] component is optional and can be used to specify the destination of the uploaded file or folder.

@@ -9,6 +9,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * Updates to `instances list` and `instances get` to consume new api format for stats and load balancer data (no longer need to stitch together)
 * New options for `instances update` to update metadata, power schedule, and group
+* Renamed `storage-providers` to `storage-buckets` to correspond with API changes.
 * `login` now prints 'Logged in to %remote as %username' on success
 
 ## 3.5.1.3
