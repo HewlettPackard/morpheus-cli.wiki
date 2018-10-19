@@ -829,6 +829,8 @@ Usage: morpheus apps firewall-enable [app]
 
 ```
 Usage: morpheus apps get [app]
+        --refresh-until [status]     Refresh until status is reached. Default status is running.
+        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
@@ -1608,6 +1610,8 @@ Usage: morpheus containers eject [id list]
 ```
 Usage: morpheus containers get [name]
         --actions                    Display Available Actions
+        --refresh-until [status]     Refresh until status is reached. Default status is running.
+        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -2528,6 +2532,8 @@ Get the number of hosts.
 
 ```
 Usage: morpheus hosts get [name]
+        --refresh-until [status]     Refresh until status is reached. Default status is provisioned.
+        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
@@ -3334,6 +3340,8 @@ Usage: morpheus instances get [name]
         --nodes                      Alias for --containers
         --vms                        Alias for --containers
         --scaling                    Display Instance Scaling Settings
+        --refresh-until [status]     Refresh until status is reached. Default status is running.
+        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output

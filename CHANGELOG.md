@@ -12,6 +12,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Renamed `storage-providers` to `storage-buckets` to correspond with API changes.
 * The `--remove-volumes` option has been replaced with `--preserve-volumes` to correspond with API changes.
 * `login` now prints 'Logged in to %remote as %username' on success
+* New option `--refresh-until [status]` for `instances get`, `apps get` and `servers get`.
 
 ## 3.5.1.3
 
