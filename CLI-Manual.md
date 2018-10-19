@@ -883,12 +883,12 @@ List logs for an app.
 #### morpheus apps remove
 
 ```
-Usage: morpheus apps remove [app] [-fB]
-    -f, --force                      Force Delete
+Usage: morpheus apps remove [app]
+        --remove-instances [on|off]  Remove instances. Default is off.
+        --preserve-volumes [on|off]  Preserve Volumes. Default is off. Applies to certain types only.
     -B, --keep-backups               Preserve copy of backups
-        --remove-instances [on|off]  Remove instances. Default is on.
-        --remove-volumes [on|off]    Remove Volumes. Default is on. Applies to certain types only.
-        --releaseEIPs                Release EIPs. Default is false. Applies to Amazon only.
+        --releaseEIPs                Release EIPs. Default is on. Applies to Amazon only.
+    -f, --force                      Force Delete
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -2664,13 +2664,12 @@ Usage: morpheus hosts make-managed [name]
 #### morpheus hosts remove
 
 ```
-Usage: morpheus hosts remove [name] [-fS]
-    -f, --force                      Force Delete
-    -S, --skip-remove-infrastructure Skip removal of underlying cloud infrastructure. Same as --remove-resources off
+Usage: morpheus hosts remove [name]
         --remove-resources [on|off]  Remove Infrastructure. Default is on if server is managed.
-        --remove-volumes [on|off]    Remove Volumes. Default is on.
-        --remove-instances [on|off]  Remove Associated Instances.
-        --release-eips [on|off]      Release EIPs, default is true. Amazon only.
+        --preserve-volumes [on|off]  Preserve Volumes. Default is off.
+        --remove-instances [on|off]  Remove Associated Instances. Default is off.
+        --release-eips [on|off]      Release EIPs, default is on. Amazon only.
+    -f, --force                      Force Delete
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
         --json-raw                   JSON Output that is not so pretty.
@@ -3472,11 +3471,11 @@ Usage: morpheus instances logs [name]
 #### morpheus instances remove
 
 ```
-Usage: morpheus instances remove [name] [-fB]
-    -f, --force                      Force Delete
+Usage: morpheus instances remove [name]
     -B, --keep-backups               Preserve copy of backups
-        --remove-volumes [on|off]    Remove Volumes. Default is on. Applies to certain types only.
-        --releaseEIPs [on|off]       Release EIPs. Default is false. Applies to Amazon only.
+        --preserve-volumes [on|off]  Preserve Volumes. Default is off. Applies to certain types only.
+        --releaseEIPs [on|off]       Release EIPs. Default is on. Applies to Amazon only.
+    -f, --force                      Force Delete
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
