@@ -829,7 +829,7 @@ Usage: morpheus apps firewall-enable [app]
 
 ```
 Usage: morpheus apps get [app]
-        --refresh-until [status]     Refresh until status is reached. Default status is running.
+        --refresh [status]           Refresh until status is reached. Default status is running.
         --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1610,7 +1610,7 @@ Usage: morpheus containers eject [id list]
 ```
 Usage: morpheus containers get [name]
         --actions                    Display Available Actions
-        --refresh-until [status]     Refresh until status is reached. Default status is running.
+        --refresh [status]           Refresh until status is reached. Default status is running.
         --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
         --yaml                       YAML Output
@@ -2532,7 +2532,7 @@ Get the number of hosts.
 
 ```
 Usage: morpheus hosts get [name]
-        --refresh-until [status]     Refresh until status is reached. Default status is provisioned.
+        --refresh [status]           Refresh until status is reached. Default status is provisioned.
         --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
         --csv                        CSV Output
@@ -3050,6 +3050,9 @@ Commands:
 	firewall-disable
 	firewall-enable
 	get
+	history
+	history-details
+	history-event
 	import-snapshot
 	list
 	logs
@@ -3335,12 +3338,12 @@ Usage: morpheus instances firewall-enable [name]
 #### morpheus instances get
 
 ```
-Usage: morpheus instances get [name]
+Usage: morpheus instances get [instance]
         --containers                 Display Instance Containers
         --nodes                      Alias for --containers
         --vms                        Alias for --containers
         --scaling                    Display Instance Scaling Settings
-        --refresh-until [status]     Refresh until status is reached. Default status is running.
+        --refresh [status]           Refresh until status is reached. Default status is running.
         --refresh-interval seconds   Refresh interval. Default is 5 seconds.
     -j, --json                       JSON Output
         --yaml                       YAML Output
@@ -3357,6 +3360,95 @@ Usage: morpheus instances get [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Get details about an instance.
+[instance] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+```
+
+#### morpheus instances history
+
+```
+Usage: morpheus instances history [instance]
+        --events                     Display sub processes (events).
+        --output                     Display process output.
+        --process-id ID              Display details about a specfic process only.
+        --event-id ID                Display details about a specfic process event only.
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List historical processes for a specific instance.
+[instance] is required. This is the name or id of an instance.
+```
+
+#### morpheus instances history-details
+
+```
+Usage: morpheus instances history-details [instance] [process-id]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Display history details for a specific process.
+[instance] is required. This is the name or id of an instance.
+[process-id] is required. This is the id of the process.
+```
+
+#### morpheus instances history-event
+
+```
+Usage: morpheus instances history-event [instance] [event-id]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Display history details for a specific process event.
+[instance] is required. This is the name or id of an instance.
+[event-id] is required. This is the id of the process event.
 ```
 
 #### morpheus instances import-snapshot
@@ -8499,6 +8591,7 @@ Usage: morpheus tasks get [workflow]
 
 ```
 Usage: morpheus tasks list
+        --types x,y,z                Filter by task type code(s)
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase

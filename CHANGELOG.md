@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.5.3
+
+### Enhancements
+* New command `instances history`
+* `instances add --workflow` support for ID or Name
+* New option `tasks list --types`
+
+### Fixes
+* Fix cloud status display not showing DISABLED.
+* Fix issue with `--refresh-until [status]` never stopping.
+* Fix issue with `--nocolor` not resetting between shell commands
+
 ## 3.5.2
 
 ### Enhancements
