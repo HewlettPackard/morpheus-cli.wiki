@@ -2555,6 +2555,7 @@ Usage: morpheus hosts get [name]
 
 ```
 Usage: morpheus hosts list
+    -a, --account ACCOUNT            Account Name or ID
     -g, --group GROUP                Group Name or ID
     -c, --cloud CLOUD                Cloud Name or ID
     -M, --managed                    Show only Managed Servers

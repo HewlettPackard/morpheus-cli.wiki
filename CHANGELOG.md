@@ -10,6 +10,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New command `instances history`
 * `instances add --workflow` support for ID or Name
 * New option `tasks list --types`
+* New option `servers list --account`. Servers finds records for all tenants by default for master tenant users.
 
 ### Fixes
 * Fix cloud status display not showing DISABLED.
