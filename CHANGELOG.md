@@ -8,14 +8,17 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * New command `instances history`
-* `instances add --workflow` support for ID or Name
-* New option `tasks list --types`
-* New option `servers list --account`. Servers finds records for all tenants by default for master tenant users.
+* New command `user-settings`
+* New command `execution-request`
+* Change `instances add --workflow` to support Name or ID
+* New filter option `tasks list --types`
+* New filter option `servers list --account`. Servers finds records for all tenants by default for master tenant users.
 
 ### Fixes
 * Fix cloud status display not showing DISABLED.
 * Fix issue with `--refresh-until [status]` never stopping.
 * Fix issue with `--nocolor` not resetting between shell commands
+* Fix issue with `remote add` always asking for login credentials twice.
 
 ## 3.5.2
 
