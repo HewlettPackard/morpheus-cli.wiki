@@ -8,7 +8,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * New command `instances history`
+* New command `instances exec`
 * New command `user-settings`
+* New command `process`
 * New command `execution-request`
 * Change `instances add --workflow` to support Name or ID
 * New filter option `tasks list --types`

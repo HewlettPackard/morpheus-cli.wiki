@@ -106,6 +106,7 @@ Commands:
 	networks
 	policies
 	power-schedules
+	process
 	recent-activity
 	remote
 	roles
@@ -1549,6 +1550,7 @@ Commands:
 	action
 	actions
 	eject
+	exec
 	get
 	restart
 	start
@@ -1605,6 +1607,33 @@ Usage: morpheus containers eject [id list]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus containers exec
+
+```
+Usage: morpheus containers exec [id] [options]
+        --script SCRIPT              Script to be executed
+        --file FILE                  File containing the script. This can be used instead of --script
+        --no-refresh                 Do not refresh until finished
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Execute an arbitrary command or script on a container.
+[id] is required. This is the id a container.
+[script] is required. This is the script that is to be executed.
 ```
 
 #### morpheus containers get
@@ -2295,7 +2324,6 @@ Update a execute schedule.
 Usage: morpheus execution-request [command] [options]
 Commands:
 	execute
-	execute-against-lease
 	get
 ```
 
@@ -2327,33 +2355,6 @@ Usage: morpheus execution-request execute [options]
 
 Execute an arbitrary script.
 [server] or [instance] or [container] is required. This is the id of a server, instance or container.
-[script] is required. This is the script that is to be executed.
-```
-
-#### morpheus execution-request execute-against-lease
-
-```
-Usage: morpheus execution-request execute-against-lease [uid] [options]
-        --script SCRIPT              Script to be executed
-        --file FILE                  File containing the script. This can be used instead of --script
-        --no-refresh                 Do not refresh until finished
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
-        --payload-json JSON          Payload JSON, skip all prompting
-        --payload-yaml YAML          Payload YAML, skip all prompting
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Execute request against lease.
-[uid] is required. This is the unique id of the execution request.
 [script] is required. This is the script that is to be executed.
 ```
 
@@ -2573,6 +2574,7 @@ Usage: morpheus hosts [command] [options]
 Commands:
 	add
 	count
+	exec
 	get
 	list
 	logs
@@ -2624,6 +2626,33 @@ Usage: morpheus hosts count [options]
     -h, --help                       Prints this help
 
 Get the number of hosts.
+```
+
+#### morpheus hosts exec
+
+```
+Usage: morpheus hosts exec [id] [options]
+        --script SCRIPT              Script to be executed
+        --file FILE                  File containing the script. This can be used instead of --script
+        --no-refresh                 Do not refresh until finished
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Execute an arbitrary command or script on a host.
+[id] is required. This is the id a host.
+[script] is required. This is the script that is to be executed.
 ```
 
 #### morpheus hosts get
@@ -3146,6 +3175,7 @@ Commands:
 	delenv
 	eject
 	envs
+	exec
 	firewall-disable
 	firewall-enable
 	get
@@ -3402,6 +3432,33 @@ Usage: morpheus instances envs [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+```
+
+#### morpheus instances exec
+
+```
+Usage: morpheus instances exec [id] [options]
+        --script SCRIPT              Script to be executed
+        --file FILE                  File containing the script. This can be used instead of --script
+        --no-refresh                 Do not refresh until finished
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Execute an arbitrary script or command on an instance.
+[id] is required. This is the id or name of an instance.
+[script] is required. This is the script that is to be executed.
 ```
 
 #### morpheus instances firewall-disable
@@ -7700,6 +7757,101 @@ Usage: morpheus power-schedules update [name]
 
 Update a power schedule.
 [name] is required. This is the name or id of a power schedule.
+```
+
+
+### morpheus process
+
+```
+Usage: morpheus process [command] [options]
+Commands:
+	get
+	get-event
+	list
+```
+
+#### morpheus process get
+
+```
+Usage: morpheus process get [id]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Display details for a specific process.
+```
+
+#### morpheus process get-event
+
+```
+Usage: morpheus process get-event [event-id]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Display details for a specific process event.
+[event-id] is required. This is the id of the process event.
+```
+
+#### morpheus process list
+
+```
+Usage: morpheus process list
+        --events                     Display sub processes (events).
+        --output                     Display process output.
+        --instance ID                Limit results to specific instance(s).
+        --container ID               Limit results to specific container(s).
+        --host ID                    Limit results to specific host(s).
+        --cloud ID                   Limit results to specific cloud(s).
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List historical processes.
 ```
 
 
