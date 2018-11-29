@@ -61,9 +61,10 @@ Usage: morpheus [command] [options]
 Commands:
 	accounts
 	alias
-	app-templates
 	apps
 	archives
+	blueprints
+	cloud-datastores
 	clouds
 	containers
 	cypher
@@ -80,6 +81,9 @@ Commands:
 	instance-types
 	instances
 	key-pairs
+	library-container-scripts
+	library-container-templates
+	library-container-types
 	library-file-templates
 	library-instance-types
 	library-layouts
@@ -97,6 +101,11 @@ Commands:
 	monitor-contacts
 	monitor-groups
 	monitor-incidents
+	monitoring-apps
+	monitoring-checks
+	monitoring-contacts
+	monitoring-groups
+	monitoring-incidents
 	network-domains
 	network-groups
 	network-pool-servers
@@ -114,6 +123,7 @@ Commands:
 	security-groups
 	shell
 	storage-buckets
+	storage-providers
 	tasks
 	user-groups
 	user-settings
@@ -363,374 +373,6 @@ This is how you remove alias definitions from your .morpheus_profile
 ```
 
 
-### morpheus app-templates
-
-```
-Usage: morpheus app-templates [command] [options]
-Commands:
-	add
-	add-instance
-	add-instance-config
-	add-tier
-	available-tiers
-	connect-tiers
-	disconnect-tiers
-	duplicate
-	get
-	list
-	remove
-	remove-instance
-	remove-instance-config
-	remove-tier
-	update
-	update-tier
-	upload-image
-```
-
-#### morpheus app-templates add
-
-```
-Usage: morpheus app-templates add [name] [options]
-        --config JSON                App Template Config JSON
-        --config-yaml YAML           App Template Config YAML
-        --config-file FILE           App Template Config from a local JSON or YAML file
-        --name VALUE                 Name
-        --description VALUE          Description (optional)
-        --category VALUE             Category (optional)
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Create a new app template.
-[name] is optional and can be passed as --name or inside the config instead.
-```
-
-#### morpheus app-templates add-instance
-
-```
-Usage: morpheus app-templates add-instance [template] [tier] [instance-type]
-        --name VALUE                 Instance Name
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Update an app template, adding an instance.
-[template] is required. This is the name or id of an app template.
-[tier] is required and will be prompted for. This is the name of the tier.
-[instance-type] is required and will be prompted for. This is the type of instance.
-```
-
-#### morpheus app-templates add-instance-config
-
-```
-Usage: morpheus app-templates add-instance-config [template] [tier] [instance]
-    -g, --group GROUP                Group
-    -c, --cloud CLOUD                Cloud
-    -e, --env ENVIRONMENT            Environment
-        --name VALUE                 Instance Name
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Update an app template, adding an instance config.
-[template] is required. This is the name or id of an app template.
-[tier] is required. This is the name of the tier.
-[instance] is required. This is the type of instance.
-```
-
-#### morpheus app-templates add-tier
-
-```
-Usage: morpheus app-templates add-tier [template] [tier]
-        --name VALUE                 Tier Name
-        --bootOrder NUMBER           Boot Order
-        --linkedTiers x,y,z          Connected Tiers.
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus app-templates available-tiers
-
-```
-Usage: morpheus app-templates available-tiers
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus app-templates connect-tiers
-
-```
-Usage: morpheus app-templates connect-tiers [template] [Tier1] [Tier2]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus app-templates disconnect-tiers
-
-```
-Usage: morpheus app-templates disconnect-tiers [template] [Tier1] [Tier2]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus app-templates duplicate
-
-```
-Usage: morpheus app-templates duplicate [template] [new name]
-    -y, --yes                        Auto Confirm
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Duplicate an app template.
-[template] is required. This is the name or id of an app template.
-[new name] is required. This is the name for the clone.
-```
-
-#### morpheus app-templates get
-
-```
-Usage: morpheus app-templates get [template]
-    -c, --config                     Display raw config only. Default is YAML. Combine with -j for JSON instead.
-    -j, --json                       JSON Output
-        --yaml                       YAML Output
-        --csv                        CSV Output
-        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
-        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
-        --csv-quotes                 Wrap CSV values with ". Default: false
-        --csv-no-header              Exclude header for CSV Output.
-    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Get details about an app template.
-[template] is required. This is the name or id of an app template.
-```
-
-#### morpheus app-templates list
-
-```
-Usage: morpheus app-templates list
-    -m, --max MAX                    Max Results
-    -o, --offset OFFSET              Offset Results
-    -s, --search PHRASE              Search Phrase
-    -S, --sort ORDER                 Sort Order
-    -D, --desc                       Reverse Sort Order
-    -j, --json                       JSON Output
-        --yaml                       YAML Output
-        --csv                        CSV Output
-        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
-        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
-        --csv-quotes                 Wrap CSV values with ". Default: false
-        --csv-no-header              Exclude header for CSV Output.
-    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-List app templates.
-```
-
-#### morpheus app-templates remove
-
-```
-Usage: morpheus app-templates remove [template]
-    -y, --yes                        Auto Confirm
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Delete an app template.
-[template] is required. This is the name or id of an app template.
-```
-
-#### morpheus app-templates remove-instance
-
-```
-Usage: morpheus app-templates remove-instance [template] [tier] [instance]
-    -y, --yes                        Auto Confirm
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus app-templates remove-instance-config
-
-```
-Usage: morpheus app-templates remove-instance-config [template] [tier] [instance] -g GROUP -c CLOUD
-    -g, --group GROUP                Group
-    -c, --cloud CLOUD                Cloud
-    -e, --env ENV                    Environment
-    -y, --yes                        Auto Confirm
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Update an app template, removing a specified instance config.
-[template] is required. This is the name or id of an app template.
-[tier] is required. This is the name of the tier.
-[instance] is required. This is the type of instance.
-The config scope is specified with the -g GROUP, -c CLOUD and -e ENV. The -g and -c options are required.
-```
-
-#### morpheus app-templates remove-tier
-
-```
-Usage: morpheus app-templates remove-tier [template] [tier]
-    -y, --yes                        Auto Confirm
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus app-templates update
-
-```
-Usage: morpheus app-templates update [template] [options]
-        --config JSON                App Template Config JSON
-        --config-yaml YAML           App Template Config YAML
-        --config-file FILE           App Template Config from a local JSON or YAML file
-        --name VALUE                 Name (optional)
-        --description VALUE          Description (optional)
-        --category VALUE             Category (optional)
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Update an app template.
-[template] is required. This is the name or id of an app template.
-[options] Available options include --name and --description. This will update only the specified values.
-[--config] or [--config-file] can be used to replace the entire app template.
-```
-
-#### morpheus app-templates update-tier
-
-```
-Usage: morpheus app-templates update-tier [template] [tier]
-        --name VALUE                 Tier Name
-        --bootOrder NUMBER           Boot Order
-        --linkedTiers x,y,z          Connected Tiers
-    -O, --option OPTION              Option in the format -O field="value"
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus app-templates upload-image
-
-```
-Usage: morpheus app-templates upload-image [template] [file]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Upload an image file to be used as the icon for an app template.
-[template] is required. This is the name or id of an app template.
-[file] is required. This is the local path of a file to upload [png|jpg|svg].
-```
-
-
 ### morpheus apps
 
 ```
@@ -754,7 +396,7 @@ Commands:
 
 ```
 Usage: morpheus apps add [name] [options]
-        --template VALUE             Template Default: existing - The app template to use. The default value is 'existing' which means no template, for creating a blank app and adding existing instances.
+        --blueprint VALUE            Blueprint Default: existing - The blueprint to use. The default value is 'existing' which means no template, for creating a blank app and adding existing instances.
         --name VALUE                 Name - Enter a name for this app
         --description VALUE          Description (optional)
         --group VALUE                Group
@@ -1319,6 +961,470 @@ The second argument [bucket:/path] should contain the bucket name.
 The [:/path] component is optional and can be used to specify the destination of the uploaded file or folder.
 The default destination is the same name as the [local-file], under the root bucket directory '/'. 
 This will overwrite any existing remote files that match the destination /path.
+```
+
+
+### morpheus blueprints
+
+```
+Usage: morpheus blueprints [command] [options]
+Commands:
+	add
+	add-instance
+	add-instance-config
+	add-tier
+	available-tiers
+	connect-tiers
+	disconnect-tiers
+	duplicate
+	get
+	list
+	remove
+	remove-instance
+	remove-instance-config
+	remove-tier
+	update
+	update-tier
+	upload-image
+```
+
+#### morpheus blueprints add
+
+```
+Usage: morpheus blueprints add [name] [options]
+        --config JSON                Blueprint Config JSON
+        --config-yaml YAML           Blueprint Config YAML
+        --config-file FILE           Blueprint Config from a local JSON or YAML file
+        --name VALUE                 Name
+        --description VALUE          Description (optional)
+        --category VALUE             Category (optional)
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new blueprint.
+[name] is optional and can be passed as --name or inside the config instead.
+```
+
+#### morpheus blueprints add-instance
+
+```
+Usage: morpheus blueprints add-instance [id] [tier] [instance-type]
+        --name VALUE                 Instance Name
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a blueprint, adding an instance.
+[id] is required. This is the name or id of a blueprint.
+[tier] is required and will be prompted for. This is the name of the tier.
+[instance-type] is required and will be prompted for. This is the type of instance.
+```
+
+#### morpheus blueprints add-instance-config
+
+```
+Usage: morpheus blueprints add-instance-config [id] [tier] [instance]
+    -g, --group GROUP                Group
+    -c, --cloud CLOUD                Cloud
+    -e, --env ENVIRONMENT            Environment
+        --name VALUE                 Instance Name
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a blueprint, adding an instance config.
+[id] is required. This is the name or id of a blueprint.
+[tier] is required. This is the name of the tier.
+[instance] is required. This is the type of instance.
+```
+
+#### morpheus blueprints add-tier
+
+```
+Usage: morpheus blueprints add-tier [id] [tier]
+        --name VALUE                 Tier Name
+        --bootOrder NUMBER           Boot Order
+        --linkedTiers x,y,z          Connected Tiers.
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus blueprints available-tiers
+
+```
+Usage: morpheus blueprints available-tiers
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus blueprints connect-tiers
+
+```
+Usage: morpheus blueprints connect-tiers [id] [Tier1] [Tier2]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus blueprints disconnect-tiers
+
+```
+Usage: morpheus blueprints disconnect-tiers [id] [Tier1] [Tier2]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus blueprints duplicate
+
+```
+Usage: morpheus blueprints duplicate [id] [new name]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Duplicate a blueprint.
+[id] is required. This is the name or id of a blueprint.
+[new name] is required. This is the name for the clone.
+```
+
+#### morpheus blueprints get
+
+```
+Usage: morpheus blueprints get [id]
+    -c, --config                     Display raw config only. Default is YAML. Combine with -j for JSON instead.
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about a blueprint.
+[id] is required. This is the name or id of a blueprint.
+```
+
+#### morpheus blueprints list
+
+```
+Usage: morpheus blueprints list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List blueprints.
+```
+
+#### morpheus blueprints remove
+
+```
+Usage: morpheus blueprints remove [id]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a blueprint.
+[id] is required. This is the name or id of a blueprint.
+```
+
+#### morpheus blueprints remove-instance
+
+```
+Usage: morpheus blueprints remove-instance [id] [tier] [instance]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus blueprints remove-instance-config
+
+```
+Usage: morpheus blueprints remove-instance-config [id] [tier] [instance] -g GROUP -c CLOUD
+    -g, --group GROUP                Group
+    -c, --cloud CLOUD                Cloud
+    -e, --env ENV                    Environment
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a blueprint, removing a specified instance config.
+[id] is required. This is the name or id of a blueprint.
+[tier] is required. This is the name of the tier.
+[instance] is required. This is the type of instance.
+The config scope is specified with the -g GROUP, -c CLOUD and -e ENV. The -g and -c options are required.
+```
+
+#### morpheus blueprints remove-tier
+
+```
+Usage: morpheus blueprints remove-tier [id] [tier]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus blueprints update
+
+```
+Usage: morpheus blueprints update [id] [options]
+        --config JSON                Blueprint Config JSON
+        --config-yaml YAML           Blueprint Config YAML
+        --config-file FILE           Blueprint Config from a local JSON or YAML file
+        --name VALUE                 Name (optional)
+        --description VALUE          Description (optional)
+        --category VALUE             Category (optional)
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a blueprint.
+[id] is required. This is the name or id of a blueprint.
+[options] Available options include --name and --description. This will update only the specified values.
+[--config] or [--config-file] can be used to replace the entire blueprint.
+```
+
+#### morpheus blueprints update-tier
+
+```
+Usage: morpheus blueprints update-tier [id] [tier]
+        --name VALUE                 Tier Name
+        --bootOrder NUMBER           Boot Order
+        --linkedTiers x,y,z          Connected Tiers
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus blueprints upload-image
+
+```
+Usage: morpheus blueprints upload-image [id] [file]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Upload an image file to be used as the icon for a blueprint.
+[id] is required. This is the name or id of a blueprint.
+[file] is required. This is the local path of a file to upload [png|jpg|svg].
+```
+
+
+### morpheus cloud-datastores
+
+```
+Usage: morpheus datastores [command] [options]
+Commands:
+	get
+	list
+	update
+```
+
+#### morpheus cloud-datastores get
+
+```
+Usage: morpheus datastores get [datastore]
+    -c, --cloud CLOUD                Cloud Name or ID
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about a datastore.
+[datastore] is required. This is the name or id of a datastore.
+-c [cloud] is required. This is the name or id of the cloud.
+```
+
+#### morpheus cloud-datastores list
+
+```
+Usage: morpheus datastores list -c [cloud]
+    -c, --cloud CLOUD                Cloud Name or ID
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List datastores for a cloud.
+-c [cloud] is required. This is the name or id of the cloud.
+```
+
+#### morpheus cloud-datastores update
+
+```
+Usage: morpheus datastores update [datastore] -c [cloud] [options]
+    -c, --cloud CLOUD                Cloud Name or ID
+        --group-access-all [on|off]  Toggle Access for all groups.
+        --group-access LIST          Group Access, comma separated list of group IDs.
+        --tenants LIST               Tenant Access, comma separated list of account IDs
+        --visibility [private|public]
+                                     Visibility
+        --active [on|off]            Can be used to disable a datastore
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a datastore.
+[datastore] is required. This is the id of a datstore.
 ```
 
 
@@ -4113,6 +4219,411 @@ Usage: morpheus key-pairs update [name] [options]
 ```
 
 
+### morpheus library-container-scripts
+
+```
+Usage: morpheus library-scripts [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-container-scripts add
+
+```
+Usage: morpheus library-scripts add [name]
+        --name VALUE                 Name
+        --type [bash|powershell]     Script Type. Default is 'bash'
+        --phase [provision|start|stop]
+                                     Script Phase. Default is 'provision'
+        --category VALUE             Category
+        --script TEXT                Contents of the script.
+        --file FILE                  File containing the script. This can be used instead of --script
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new container script.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus library-container-scripts get
+
+```
+Usage: morpheus library-scripts get [name]
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-container-scripts list
+
+```
+Usage: morpheus library-scripts list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List container scripts.
+```
+
+#### morpheus library-container-scripts remove
+
+```
+Usage: morpheus library-scripts remove [name]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -y, --yes                        Auto Confirm
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-container-scripts update
+
+```
+Usage: morpheus library-scripts update [name]
+        --name VALUE                 Name
+        --type [bash|powershell]     Script Type
+        --phase [start|stop]         Script Phase
+        --category VALUE             Category
+        --script TEXT                Contents of the script.
+        --file FILE                  File containing the script. This can be used instead of --script
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a container script.
+[name] is required. This is the name or id of a container script.
+```
+
+
+### morpheus library-container-templates
+
+```
+Usage: morpheus library-file-templates [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-container-templates add
+
+```
+Usage: morpheus library-file-templates add [name]
+        --name VALUE                 Name
+        --fileName VALUE             File Name
+        --filePath VALUE             File Path
+        --phase [start|stop|postProvision]
+                                     Template Phase. Default is 'provision'
+        --category VALUE             Category
+        --template TEXT              Contents of the template.
+        --file FILE                  File containing the template. This can be used instead of --template
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new file template.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus library-container-templates get
+
+```
+Usage: morpheus library-file-templates get [name]
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-container-templates list
+
+```
+Usage: morpheus library-file-templates list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-container-templates remove
+
+```
+Usage: morpheus library-file-templates remove [name]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -y, --yes                        Auto Confirm
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus library-container-templates update
+
+```
+Usage: morpheus library-file-templates update [name]
+        --name VALUE                 Name
+        --fileName VALUE             File Name
+        --filePath VALUE             File Path
+        --phase [start|stop]         Template Phase
+        --template TEXT              Contents of the template.
+        --file FILE                  File containing the template. This can be used instead of --template
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a file template.
+[name] is required. This is the name or id of a file template.
+```
+
+
+### morpheus library-container-types
+
+```
+Usage: morpheus library-node-types [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus library-container-types add
+
+```
+Usage: morpheus library-node-types add
+        --name VALUE                 Name for this node type
+        --shortName VALUE            Short Name
+        --version VALUE              Version
+        --technology CODE            Technology. This is the provision type code.
+        --scripts x,y,z              List of Script IDs
+        --file-templates x,y,z       List of File Template IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a node type.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus library-container-types get
+
+```
+Usage: morpheus library-node-types get [name]
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Display node type details.
+[name] is required. This is the name or id of a node type.
+```
+
+#### morpheus library-container-types list
+
+```
+Usage: morpheus library-node-types list
+        --layout ID                  Filter by Layout
+        --technology VALUE           Filter by technology
+        --category VALUE             Filter by category
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List node types.
+```
+
+#### morpheus library-container-types remove
+
+```
+Usage: morpheus library-node-types remove [name]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a node type.
+```
+
+#### morpheus library-container-types update
+
+```
+Usage: morpheus library-node-types update [name] [options]
+        --name VALUE                 Name for this layout
+        --shortName VALUE            Short Name
+        --version VALUE              Version
+        --scripts x,y,z              List of Script IDs
+        --file-templates x,y,z       List of File Template IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a node type.
+```
+
+
 ### morpheus library-file-templates
 
 ```
@@ -6395,6 +6906,993 @@ Usage: morpheus monitor-incidents update [id]
 ```
 
 
+### morpheus monitoring-apps
+
+```
+Usage: morpheus monitor-apps [command] [options]
+Commands:
+	add
+	get
+	list
+	mute
+	remove
+	unmute
+	update
+```
+
+#### morpheus monitoring-apps add
+
+```
+Usage: morpheus monitor-apps add [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the app that must be happy to keep the app from becoming unhealthy.
+        --severity VALUE             Max Severity. Determines the maximum severity level this app can incur on an incident when failing. Default is critical
+        --inUptime [on|off]          Affects Availability. Default is on.
+        --checks LIST                Checks to include in this app, comma separated list of IDs
+        --checkGroups LIST           Check Groups to include in this app, comma separated list of IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new app of monitoring checks.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus monitoring-apps get
+
+```
+Usage: morpheus monitor-apps get [id list]
+        --history                    Display Monitoring App History
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-apps list
+
+```
+Usage: morpheus monitor-apps list
+        --status LIST                Filter by status. error,healthy,warning,muted
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-apps mute
+
+```
+Usage: morpheus monitor-apps mute [name]
+        --disable                    Unmute instead, the same as the unmute command
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute a monitoring app. This prevents it from creating new incidents.
+[name] is required. This is the name or id of a monitoring app.
+```
+
+#### morpheus monitoring-apps remove
+
+```
+Usage: morpheus monitor-apps remove [name]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-apps unmute
+
+```
+Usage: morpheus monitor-apps unmute [name]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute a monitoring app.
+[name] is required. This is the name or id of a monitoring app.
+```
+
+#### morpheus monitoring-apps update
+
+```
+Usage: morpheus monitor-apps update [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the app that must be happy to keep the app from becoming unhealthy.
+        --severity VALUE             Max Severity. Determines the maximum severity level this app can incur on an incident when failing. Default is critical
+        --inUptime [on|off]          Affects Availability. Default is on.
+        --checks LIST                Checks to include in this app, comma separated list of IDs
+        --checkGroups LIST           Check Groups to include in this app, comma separated list of IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a monitoring app.
+[name] is required. This is the name or id of a monitoring app.
+```
+
+
+### morpheus monitoring-checks
+
+```
+Usage: morpheus monitor-checks [command] [options]
+Commands:
+	add
+	get
+	history
+	list
+	list-types
+	mute
+	remove
+	unmute
+	update
+```
+
+#### morpheus monitoring-checks add
+
+```
+Usage: morpheus monitor-checks add [name] -t CODE
+    -t, --type CODE                  Check Type Code or ID
+        --name VALUE                 Name
+        --description VALUE          Description
+        --checkInterval MILLIS       Check Interval. Value is in milliseconds. Default varies by type.
+        --severity VALUE             Max Severity. Determines the maximum severity level this check can incur on an incident when failing. Default is critical
+        --inUptime [on|off]          Affects Availability. Default is on.
+    -c, --config JSON                Config settings as JSON
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List monitoring checks.
+```
+
+#### morpheus monitoring-checks get
+
+```
+Usage: morpheus monitor-checks get [id list]
+        --history                    Display Check History
+    -j, --json                       JSON Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-checks history
+
+```
+Usage: morpheus monitor-checks history [name] [options]
+        --severity LIST              Filter by severity. critical, warning, info
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-checks list
+
+```
+Usage: morpheus monitor-checks list
+        --status VALUE               Filter by status. error,healthy,warning,muted
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-checks list-types
+
+```
+Usage: morpheus monitor-checks list-types
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List monitoring check types.
+```
+
+#### morpheus monitoring-checks mute
+
+```
+Usage: morpheus monitor-checks mute [name]
+        --disable                    Disable mute state instead, the same as unmute
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute a check. This prevents it from creating new incidents.
+[name] is required. This is the name or id of a check.
+```
+
+#### morpheus monitoring-checks remove
+
+```
+Usage: morpheus monitor-checks remove [name]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-checks unmute
+
+```
+Usage: morpheus monitor-checks unmute [name]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute a check.
+[name] is required. This is the name or id of a check.
+```
+
+#### morpheus monitoring-checks update
+
+```
+Usage: morpheus monitor-checks update [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --checkInterval VALUE        Check Interval. Value is in milliseconds.
+        --severity VALUE             Max Severity. Determines the maximum severity level this check can incur on an incident when failing. Default is critical
+        --inUptime [on|off]          Affects Availability. Default is on.
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a monitoring check.
+[name] is required. This is the name or id of a check.
+The available options vary by type.
+```
+
+
+### morpheus monitoring-contacts
+
+```
+Usage: morpheus monitor-contacts [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus monitoring-contacts add
+
+```
+Usage: morpheus monitor-contacts add [id]
+        --name STRING                Contact name
+        --email STRING               Contact email address
+        --mobile STRING              Contact sms addresss
+        --slackHook STRING           Contact slack hook
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-contacts get
+
+```
+Usage: morpheus monitor-contacts get [id list]
+        --history                    Display History
+        --notifications              Display Notifications
+    -j, --json                       JSON Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-contacts list
+
+```
+Usage: morpheus monitor-contacts list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-contacts remove
+
+```
+Usage: morpheus monitor-contacts remove [id list]
+    -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-contacts update
+
+```
+Usage: morpheus monitor-contacts update [id]
+        --name STRING                Contact name
+        --email STRING               Contact email address
+        --mobile STRING              Contact sms addresss
+        --slackHook STRING           Contact slack hook
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+
+### morpheus monitoring-groups
+
+```
+Usage: morpheus monitor-groups [command] [options]
+Commands:
+	add
+	get
+	history
+	list
+	mute
+	remove
+	unmute
+	update
+```
+
+#### morpheus monitoring-groups add
+
+```
+Usage: morpheus monitor-groups add [name]
+        --name VALUE                 Name
+        --description VALUE          Description
+        --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the group that must be happy to keep the group from becoming unhealthy.
+        --severity VALUE             Max Severity. Determines the maximum severity level this group can incur on an incident when failing. Default is critical
+        --inUptime [on|off]          Affects Availability. Default is on.
+        --checks LIST                Checks to include in this group, comma separated list of IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new group of monitoring checks.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus monitoring-groups get
+
+```
+Usage: morpheus monitor-groups get [id list]
+        --history                    Display Check Group History
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-groups history
+
+```
+Usage: morpheus monitor-groups history [name] [options]
+        --severity LIST              Filter by severity. critical, warning, info
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-groups list
+
+```
+Usage: morpheus monitor-groups list
+        --status VALUE               Filter by status. error,healthy,warning,muted
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-groups mute
+
+```
+Usage: morpheus monitor-groups mute [name]
+        --disable                    Disable mute, the same as unmute
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute a check group. This prevents it from creating new incidents.
+[name] is required. This is the name or id of a check group.
+```
+
+#### morpheus monitoring-groups remove
+
+```
+Usage: morpheus monitor-groups remove [name]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-groups unmute
+
+```
+Usage: morpheus monitor-groups unmute [name]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute a check group.
+[name] is required. This is the name or id of a check.
+```
+
+#### morpheus monitoring-groups update
+
+```
+Usage: morpheus monitor-groups update [name]
+        --name VALUE                 Name for this check group
+        --description VALUE          Description
+        --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the group that must be happy to keep the group from becoming unhealthy.
+        --severity VALUE             Max Severity. Determines the maximum severity level this group can incur on an incident when failing. Default is critical
+        --inUptime [on|off]          Affects Availability. Default is on.
+        --checks LIST                Checks to include in this group, comma separated list of IDs
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a check group.
+[name] is required. This is the name or id of a check group.
+```
+
+
+### morpheus monitoring-incidents
+
+```
+Usage: morpheus monitor-incidents [command] [options]
+Commands:
+	close
+	get
+	history
+	list
+	mute
+	notifications
+	reopen
+	stats
+	unmute
+	update
+```
+
+#### morpheus monitoring-incidents close
+
+```
+Usage: morpheus monitor-incidents close [id list]
+    -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-incidents get
+
+```
+Usage: morpheus monitor-incidents get [id list]
+        --history                    Display Incident History
+        --notifications              Display Incident Notifications
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-incidents history
+
+```
+Usage: morpheus monitor-incidents history [id] [options]
+        --severity LIST              Filter by severity. critical, warning, info
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-incidents list
+
+```
+Usage: morpheus monitor-incidents list
+        --status LIST                Filter by status. open, closed
+        --severity LIST              Filter by severity. critical, warning, info
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-incidents mute
+
+```
+Usage: morpheus monitor-incidents mute [id]
+        --disable                    Disable mute state instead, the same as unmute
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute an incident.
+[id] is required. This is the id of an incident.
+```
+
+#### morpheus monitoring-incidents notifications
+
+```
+Usage: morpheus monitor-incidents notifications [id] [options]
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-incidents reopen
+
+```
+Usage: morpheus monitor-incidents reopen [id list]
+    -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-incidents stats
+
+```
+Usage: morpheus monitor-incidents stats
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus monitoring-incidents unmute
+
+```
+Usage: morpheus monitor-incidents unmute [id]
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute an incident.
+[id] is required. This is the id of an incident.
+```
+
+#### morpheus monitoring-incidents update
+
+```
+Usage: morpheus monitor-incidents update [id]
+    -c, --comment STRING             Comment on this incident
+        --resolution STRING          Description of the resolution to this incident
+        --status STATUS              Set status (open or closed)
+        --severity STATUS            Set severity (critical, warning or info)
+        --name STRING                Set display name (subject)
+        --startDate TIME             Set start time
+        --endDate TIME               Set end time
+        --inUptime BOOL              Set 'In Availability'
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+
 ### morpheus network-domains
 
 ```
@@ -8075,8 +9573,10 @@ Commands:
 	list
 	remove
 	update
+	update-blueprint-access
 	update-cloud-access
 	update-feature-access
+	update-global-blueprint-access
 	update-global-cloud-access
 	update-global-group-access
 	update-global-instance-type-access
@@ -8115,11 +9615,12 @@ Usage: morpheus roles add [options]
 
 ```
 Usage: morpheus roles get [name]
-        --feature-access             Display Feature Access
-        --group-access               Display Group Access
-        --cloud-access               Display Cloud Access
-        --instance-type-access       Display Instance Type Access
-        --all-access                 Display All Access Lists
+    -f, --feature-access             Display Feature Access
+    -g, --group-access               Display Group Access
+    -c, --cloud-access               Display Cloud Access
+    -i, --instance-type-access       Display Instance Type Access
+    -b, --blueprint-access           Display Blueprint Access
+    -a, --all-access                 Display All Access Lists
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -8209,6 +9710,28 @@ Usage: morpheus roles update [name] [options]
     -h, --help                       Prints this help
 ```
 
+#### morpheus roles update-blueprint-access
+
+```
+Usage: morpheus roles update-blueprint-access [name]
+        --blueprint ID               Blueprint ID or Name
+        --all                        Update all blueprints at once.
+        --access VALUE               Access value [full|read|none]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update role access for an blueprint or all blueprints.
+[name] is required. This is the name or id of a role.
+--blueprint or --all is required. This is the name or id of a blueprint.
+--access is required. This is the new access value.
+```
+
 #### morpheus roles update-cloud-access
 
 ```
@@ -8236,6 +9759,20 @@ Update role access for a cloud or all clouds.
 
 ```
 Usage: morpheus roles update-feature-access [name] [code] [full|read|user|yes|no|none]
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus roles update-global-blueprint-access
+
+```
+Usage: morpheus roles update-global-blueprint-access [name] [full|custom|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -8760,6 +10297,296 @@ Update a storage bucket.
 ```
 
 #### morpheus storage-buckets upload
+
+```
+Usage: morpheus storage-buckets upload [local-file] [provider:/path]
+    -R, --recursive                  Upload a directory and all of its files. This must be passed if [local-file] is a directory.
+        --ignore-files PATTERN       Pattern of files to be ignored when uploading a directory.
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Upload a local file or folder to a storage bucket. 
+The first argument [local-file] should be the path of a local file or directory.
+The second argument [provider:/path] should contain the name or id of the provider.
+The [:/path] component is optional and can be used to specify the destination of the uploaded file or folder.
+The default destination is the same name as the [local-file], under the root directory '/'. 
+This will overwrite any existing remote files that match the destination /path.
+```
+
+
+### morpheus storage-providers
+
+```
+Usage: morpheus storage-buckets [command] [options]
+Commands:
+	add
+	download
+	get
+	list
+	list-files
+	ls
+	read
+	remove
+	remove-file
+	rm
+	update
+	upload
+```
+
+#### morpheus storage-providers add
+
+```
+Usage: morpheus storage-buckets add
+        --name VALUE                 Name for this storage bucket
+        --type code                  Storage Bucket Type Code
+        --bucket-name VALUE          Bucket Name
+        --default-backup-target [on|off]
+                                     Default Backup Target
+        --default-deployment-target [on|off]
+                                     Default Deployment Target
+        --default-virtual-image-target [on|off]
+                                     Default Virtual Image Store
+        --copy-to-store [on|off]     Archive Snapshots
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create a new storage bucket.
+[name] is required and can be passed as --name instead.
+```
+
+#### morpheus storage-providers download
+
+```
+Usage: morpheus storage-buckets download [provider:/path] [local-file]
+    -f, --force                      Overwrite existing [local-file] if it exists.
+    -p, --mkdir                      Create missing directories for [local-file] if they do not exist.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Download a file or directory.
+[provider:/path] is required. This is the name or id of the provider and /path the file or folder to be downloaded.
+[local-file] is required. This is the full local filepath for the downloaded file.
+Directories will be downloaded as a .zip file, so you'll want to specify a [local-file] with a .zip extension.
+```
+
+#### morpheus storage-providers get
+
+```
+Usage: morpheus storage-buckets get [storage-bucket]
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Get details about a storage bucket.
+[storage-bucket] is required. This is the name or id of a storage bucket.
+```
+
+#### morpheus storage-providers list
+
+```
+Usage: morpheus storage-buckets list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List storage buckets.
+```
+
+#### morpheus storage-providers list-files
+
+```
+Usage: morpheus storage-buckets list-files [provider:/path]
+    -a, --all                        Show all files, including subdirectories under the /path.
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List files in a storage bucket. 
+Include [/path] to show files under a directory.
+```
+
+#### morpheus storage-providers ls
+
+```
+Usage: morpheus storage-buckets ls [bucket/path]
+    -a, --all                        Show all files, including subdirectories under the /path.
+    -l, --long                       Lists files in the long format, which contains lots of useful information, e.g. the exact size of the file, the file type, and when it was last modified.
+    -H, --human                      Humanized file sizes. The default is just the number of bytes.
+    -1, --oneline                    One file per line. The default delimiter is a single space.
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -j, --json                       JSON Output
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Print filenames for a given location.
+Pass storage location in the format bucket/path.
+```
+
+#### morpheus storage-providers read
+
+```
+Usage: morpheus storage-buckets read [provider:/path]
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Print the contents of a storage file.
+[provider:/path] is required. This is the name or id of the provider and /path the file or folder to be downloaded.
+This confirmation can be skipped with the -y option.
+```
+
+#### morpheus storage-providers remove
+
+```
+Usage: morpheus storage-buckets remove [storage-bucket]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a storage bucket.
+[storage-bucket] is required. This is the name or id of a storage bucket.
+```
+
+#### morpheus storage-providers remove-file
+
+```
+Usage: morpheus storage-buckets remove-file [provider:/path]
+    -R, --recursive                  Delete a directory and all of its files. This must be passed if specifying a directory.
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a storage file or directory.
+```
+
+#### morpheus storage-providers rm
+
+```
+Usage: morpheus storage-buckets remove-file [provider:/path]
+    -R, --recursive                  Delete a directory and all of its files. This must be passed if specifying a directory.
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Delete a storage file or directory.
+```
+
+#### morpheus storage-providers update
+
+```
+Usage: morpheus storage-buckets update [storage-bucket] [options]
+        --name VALUE                 Name for this storage bucket
+        --type code                  Storage Bucket Type Code
+        --bucket-name VALUE          Bucket Name
+        --default-backup-target [on|off]
+                                     Default Backup Target
+        --default-deployment-target [on|off]
+                                     Default Deployment Target
+        --default-virtual-image-target [on|off]
+                                     Default Virtual Image Store
+        --copy-to-store [on|off]     Archive Snapshots
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a storage bucket.
+[storage-bucket] is required. This is the id of a storage bucket.
+```
+
+#### morpheus storage-providers upload
 
 ```
 Usage: morpheus storage-buckets upload [local-file] [provider:/path]

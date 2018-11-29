@@ -7,6 +7,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 3.5.3
 
 ### Enhancements
+* New command `blueprints` to replace `app-templates`. The old command still exists, though it will be deprecated in the future.
 * New command `instances history`
 * New command `instances exec`
 * New command `user-settings`
@@ -15,12 +16,15 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Change `instances add --workflow` to support Name or ID
 * New filter option `tasks list --types`
 * New filter option `servers list --account`. Servers finds records for all tenants by default for master tenant users.
+* New command `roles update-global-blueprint-access` and `roles update-blueprint-access`
 
 ### Fixes
 * Fix cloud status display not showing DISABLED.
 * Fix issue with `--refresh-until [status]` never stopping.
 * Fix issue with `--nocolor` not resetting between shell commands
 * Fix issue with `remote add` always asking for login credentials twice.
+
+### Deprecations
 
 ## 3.5.2
 
