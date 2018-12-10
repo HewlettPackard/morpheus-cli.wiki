@@ -17,6 +17,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New filter option `tasks list --types`
 * New filter option `servers list --account`. Servers finds records for all tenants by default for master tenant users.
 * New command `roles update-global-blueprint-access` and `roles update-blueprint-access`
+* New command `hosts update`
 
 ### Fixes
 * Fix cloud status display not showing DISABLED.

@@ -1017,6 +1017,7 @@ Commands:
 	remove-instance-config
 	remove-tier
 	update
+	update-permissions
 	update-tier
 	upload-image
 ```
@@ -1324,6 +1325,36 @@ Update a blueprint.
 [id] is required. This is the name or id of a blueprint.
 [options] Available options include --name and --description. This will update only the specified values.
 [--config] or [--config-file] can be used to replace the entire blueprint.
+```
+
+#### morpheus blueprints update-permissions
+
+```
+Usage: morpheus blueprints update-permissions [id] [options]
+        --group-access-all [on|off]  Toggle Access for all groups.
+        --group-access LIST          Group Access, comma separated list of group IDs.
+        --visibility [private|public]
+                                     Visibility
+        --name VALUE                 Name (optional)
+        --description VALUE          Description (optional)
+        --category VALUE             Category (optional)
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Update a blueprint permissions.
+[id] is required. This is the name or id of a blueprint.
 ```
 
 #### morpheus blueprints update-tier
@@ -2725,6 +2756,7 @@ Commands:
 	start
 	stats
 	stop
+	update
 	upgrade-agent
 ```
 
@@ -3019,6 +3051,28 @@ Usage: morpheus hosts stop [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+```
+
+#### morpheus hosts update
+
+```
+Usage: morpheus hosts update [name]
+        --ssh-username VALUE         SSH Username
+        --ssh-password VALUE         SSH Password
+        --power-schedule-type ID     Power Schedule Type ID
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
