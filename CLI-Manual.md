@@ -2957,6 +2957,8 @@ Usage: morpheus hosts stop [name]
 
 ```
 Usage: morpheus hosts update [name]
+        --name VALUE                 Name
+        --description VALUE          Description
         --ssh-username VALUE         SSH Username
         --ssh-password VALUE         SSH Password
         --power-schedule-type ID     Power Schedule Type ID
