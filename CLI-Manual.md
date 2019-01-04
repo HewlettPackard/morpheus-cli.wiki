@@ -74,6 +74,7 @@ Commands:
 	edit-rc
 	execute-schedules
 	execution-request
+	file-copy-request
 	groups
 	hosts
 	image-builder
@@ -2447,6 +2448,97 @@ Usage: morpheus execution-request get [uid]
 
 Get details about an execution request.
 [uid] is required. This is the unique id of an execution request.
+```
+
+
+### morpheus file-copy-request
+
+```
+Usage: morpheus file-copy-request [command] [options]
+Commands:
+	download
+	execute
+	get
+```
+
+#### morpheus file-copy-request download
+
+```
+Usage: morpheus file-copy-request download [uid] [file]
+        --file FILE                  Local file destination for the downloaded file.
+    -f, --force                      Overwrite existing [file] if it exists.
+    -p, --mkdir                      Create missing directories for [file] if they do not exist.
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Download a file associated with a file copy request.
+[uid] is required. This is the unique id of a file copy request.
+[file] is required. This is the full local filepath for the downloaded file.
+```
+
+#### morpheus file-copy-request execute
+
+```
+Usage: morpheus file-copy-request execute [options]
+        --server ID                  Server ID
+        --instance ID                Instance ID
+        --container ID               Container ID
+        --request ID                 File Copy Request ID
+        --file FILE                  Local file to be copied.
+        --target-path PATH           Target path for file on destination host.
+        --no-refresh                 Do not refresh until finished
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Copy a file to a remote host(s).
+[server] or [instance] or [container] is required. This is the id of a server, instance or container.
+[file] is required. This is the local filename that is to be copied.
+[target-path] is required. This is the target path for the file on the destination host.
+```
+
+#### morpheus file-copy-request get
+
+```
+Usage: morpheus file-copy-request get [uid]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+        --refresh                    Refresh until file copy is finished.
+        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
+
+Get details about a file copy request.
+[uid] is required. This is the unique id of a file copy request.
 ```
 
 
@@ -5506,8 +5598,10 @@ Commands:
 	get
 	list
 	mute
+	mute-all
 	remove
 	unmute
+	unmute-all
 	update
 ```
 
@@ -5615,6 +5709,29 @@ Mute a monitoring app. This prevents it from creating new incidents.
 [name] is required. This is the name or id of a monitoring app.
 ```
 
+#### morpheus monitor-apps mute-all
+
+```
+Usage: morpheus monitor-apps mute-all
+        --disable                    Unmute instead, the same as the unmute-all command
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute all monitoring apps. This prevents the creation of new incidents.
+```
+
 #### morpheus monitor-apps remove
 
 ```
@@ -5646,6 +5763,26 @@ Usage: morpheus monitor-apps unmute [name]
 
 Unmute a monitoring app.
 [name] is required. This is the name or id of a monitoring app.
+```
+
+#### morpheus monitor-apps unmute-all
+
+```
+Usage: morpheus monitor-apps unmute-all
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute all monitoring apps.
 ```
 
 #### morpheus monitor-apps update
@@ -5690,8 +5827,10 @@ Commands:
 	list
 	list-types
 	mute
+	mute-all
 	remove
 	unmute
+	unmute-all
 	update
 ```
 
@@ -5853,6 +5992,29 @@ Mute a check. This prevents it from creating new incidents.
 [name] is required. This is the name or id of a check.
 ```
 
+#### morpheus monitor-checks mute-all
+
+```
+Usage: morpheus monitor-checks mute-all
+        --disable                    Disable mute state instead, the same as unmute-all
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute all checks. This prevents the creation new incidents.
+```
+
 #### morpheus monitor-checks remove
 
 ```
@@ -5887,6 +6049,26 @@ Usage: morpheus monitor-checks unmute [name]
 
 Unmute a check.
 [name] is required. This is the name or id of a check.
+```
+
+#### morpheus monitor-checks unmute-all
+
+```
+Usage: morpheus monitor-checks unmute-all
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute all checks.
 ```
 
 #### morpheus monitor-checks update
@@ -6035,8 +6217,10 @@ Commands:
 	history
 	list
 	mute
+	mute-all
 	remove
 	unmute
+	unmute-all
 	update
 ```
 
@@ -6171,6 +6355,29 @@ Mute a check group. This prevents it from creating new incidents.
 [name] is required. This is the name or id of a check group.
 ```
 
+#### morpheus monitor-groups mute-all
+
+```
+Usage: morpheus monitor-groups mute-all
+        --disable                    Disable mute, the same as unmute-all
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute all check groups. This prevents the creation of new incidents.
+```
+
 #### morpheus monitor-groups remove
 
 ```
@@ -6202,6 +6409,26 @@ Usage: morpheus monitor-groups unmute [name]
 
 Unmute a check group.
 [name] is required. This is the name or id of a check.
+```
+
+#### morpheus monitor-groups unmute-all
+
+```
+Usage: morpheus monitor-groups unmute-all
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -q, --quiet                      No Output, do not print to stdout
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute all check groups.
 ```
 
 #### morpheus monitor-groups update
@@ -6244,10 +6471,12 @@ Commands:
 	history
 	list
 	mute
+	mute-all
 	notifications
 	reopen
 	stats
 	unmute
+	unmute-all
 	update
 ```
 
@@ -6371,6 +6600,29 @@ Mute an incident.
 [id] is required. This is the id of an incident.
 ```
 
+#### morpheus monitor-incidents mute-all
+
+```
+Usage: morpheus monitor-incidents mute-all
+        --disable                    Disable mute state instead, the same as unmute-all
+    -O, --option OPTION              Option in the format -O field="value"
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Mute all open incidents.
+```
+
 #### morpheus monitor-incidents notifications
 
 ```
@@ -6458,6 +6710,26 @@ Usage: morpheus monitor-incidents unmute [id]
 
 Unmute an incident.
 [id] is required. This is the id of an incident.
+```
+
+#### morpheus monitor-incidents unmute-all
+
+```
+Usage: morpheus monitor-incidents unmute-all
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Unmute all open incidents.
 ```
 
 #### morpheus monitor-incidents update
