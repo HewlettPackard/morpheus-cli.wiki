@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.2
+
+### Fixes
+* Fix issue with `run-workflow` requiring parameters
+
 ## 3.6.1
 
 ### Fixes
