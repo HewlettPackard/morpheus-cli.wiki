@@ -396,6 +396,7 @@ Usage: morpheus apps add [name] [options]
         --config JSON                App Config JSON
         --config-yaml YAML           App Config YAML
         --config-file FILE           App Config from a local JSON or YAML file
+        --config-dir DIRECTORY       Blueprint Config from a local directory, merging all JSON or YAML files
     -O, --option OPTION              Option in the format -O field="value"
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
@@ -1007,6 +1008,7 @@ Commands:
 	remove-instance
 	remove-instance-config
 	remove-tier
+	types
 	update
 	update-permissions
 	update-tier
@@ -1020,6 +1022,7 @@ Usage: morpheus blueprints add [name] [options]
         --config JSON                Blueprint Config JSON
         --config-yaml YAML           Blueprint Config YAML
         --config-file FILE           Blueprint Config from a local JSON or YAML file
+        --config-dir DIRECTORY       Blueprint Config from a local directory, merging all JSON or YAML files
         --name VALUE                 Name
         --description VALUE          Description (optional)
         --category VALUE             Category (optional)
@@ -1027,6 +1030,7 @@ Usage: morpheus blueprints add [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
@@ -1290,6 +1294,29 @@ Usage: morpheus blueprints remove-tier [id] [tier]
     -h, --help                       Prints this help
 ```
 
+#### morpheus blueprints types
+
+```
+Usage: morpheus blueprints types
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+List blueprint types.
+```
+
 #### morpheus blueprints update
 
 ```
@@ -1297,6 +1324,7 @@ Usage: morpheus blueprints update [id] [options]
         --config JSON                Blueprint Config JSON
         --config-yaml YAML           Blueprint Config YAML
         --config-file FILE           Blueprint Config from a local JSON or YAML file
+        --config-dir DIRECTORY       Blueprint Config from a local directory, merging all JSON or YAML files
         --name VALUE                 Name (optional)
         --description VALUE          Description (optional)
         --category VALUE             Category (optional)
