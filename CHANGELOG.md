@@ -4,6 +4,21 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.4
+
+### Enhancements
+* Updated `apps add` to use merge blueprints into payload and prompt for instance configuration.
+* New option `apps add --validate` to only validate without creating.
+* Replaced `apps add --config` options with standard `--payload` options.
+* Replaced `blueprints add --config` options with standard `--payload` options.
+* Updated `blueprints add` to prompt for type.
+* New commands `apps stop|start|restart`
+* New option `--payload-dir` for all commands supporting `--payload`.
+* New option `--prompt` for all commands supporting `--options`.
+
+### Fixes
+* Fix issue with `apps add` not showing useful error messages.
+
 ## 3.6.3
 
 ### Fixes

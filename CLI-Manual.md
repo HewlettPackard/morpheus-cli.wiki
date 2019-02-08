@@ -164,6 +164,7 @@ Usage: morpheus accounts add [options]
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -271,6 +272,7 @@ Usage: morpheus accounts update [name] [options]
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -380,7 +382,10 @@ Commands:
 	logs
 	remove
 	remove-instance
+	restart
 	security-groups
+	start
+	stop
 	update
 ```
 
@@ -388,18 +393,23 @@ Commands:
 
 ```
 Usage: morpheus apps add [name] [options]
-        --blueprint VALUE            Blueprint Default: existing - The blueprint to use. The default value is 'existing' which means no template, for creating a blank app and adding existing instances.
-        --name VALUE                 Name - Enter a name for this app
-        --description VALUE          Description (optional)
-        --group VALUE                Group
-        --environment VALUE          Environment (optional)
-        --config JSON                App Config JSON
-        --config-yaml YAML           App Config YAML
-        --config-file FILE           App Config from a local JSON or YAML file
-        --config-dir DIRECTORY       Blueprint Config from a local directory, merging all JSON or YAML files
+    -b, --blueprint BLUEPRINT        Blueprint Name or ID. The default value is 'existing' which means no blueprint, for creating a blank app and adding existing instances.
+    -g, --group GROUP                Group Name or ID
+    -c, --cloud CLOUD                Default Cloud Name or ID.
+        --name VALUE                 Name
+        --description VALUE          Description
+    -e, --environment VALUE          Environment Name
+        --validate                   Validate Only. Validates the configuration and skips creating it.
+        --refresh [SECONDS]          Refresh until status is running,failed. Default interval is 5 seconds.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
+        --yaml                       YAML Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
@@ -415,6 +425,7 @@ Create a new app.
 ```
 Usage: morpheus apps add-instance [app] [instance] [tier]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -467,16 +478,26 @@ Usage: morpheus apps firewall-enable [app]
 
 ```
 Usage: morpheus apps get [app]
-        --refresh [status]           Refresh until status is reached. Default status is running.
-        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
+        --refresh [SECONDS]          Refresh until status is running,failed. Default interval is 5 seconds.
+        --refresh-until STATUS       Refresh until a specified status is reached.
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Get details about an app.
-[app] is required. This is the name or id of an app.
+[app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
 ```
 
 #### morpheus apps history
@@ -520,8 +541,19 @@ Usage: morpheus apps list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
@@ -555,7 +587,7 @@ Usage: morpheus apps remove [app]
         --remove-instances [on|off]  Remove instances. Default is off.
         --preserve-volumes [on|off]  Preserve Volumes. Default is off. Applies to certain types only.
     -B, --keep-backups               Preserve copy of backups
-        --releaseEIPs                Release EIPs. Default is on. Applies to Amazon only.
+        --releaseEIPs [on|off]       Release EIPs. Default is on. Applies to Amazon only.
     -f, --force                      Force Delete
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -574,6 +606,7 @@ Delete an app.
 ```
 Usage: morpheus apps remove-instance [app] [instance]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -584,6 +617,25 @@ Usage: morpheus apps remove-instance [app] [instance]
 Remove an instance from an app.
 [app] is required. This is the name or id of an app.
 [instance] is required. This is the name or id of an instance.
+```
+
+#### morpheus apps restart
+
+```
+Usage: morpheus apps restart [app]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Restart an app.
+[app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
 ```
 
 #### morpheus apps security-groups
@@ -597,15 +649,59 @@ Usage: morpheus apps security-groups [app]
     -h, --help                       Prints this help
 ```
 
+#### morpheus apps start
+
+```
+Usage: morpheus apps start [app]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Start an app.
+[app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
+```
+
+#### morpheus apps stop
+
+```
+Usage: morpheus apps stop [app]
+    -y, --yes                        Auto Confirm
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Stop an app.
+[app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
+```
+
 #### morpheus apps update
 
 ```
 Usage: morpheus apps update [app] [options]
-        --name VALUE                 Name (optional) - Enter a name for this app
-        --description VALUE          Description (optional)
-        --environment VALUE          Environment (optional)
+    -g, --group GROUP                Group Name or ID
+        --name VALUE                 Name
+        --description VALUE          Description
+        --environment VALUE          Environment
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
@@ -655,8 +751,10 @@ Usage: morpheus archives add [options]
         --accounts LIST              Tenant Accounts (comma separated ids)
         --isPublic [on|off]          Enabling Public URL allows files to be downloaded without any authentication.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -953,8 +1051,10 @@ Usage: morpheus archives update [bucket] [options]
         --accounts LIST              Tenant Accounts (comma separated ids)
         --isPublic [on|off]          Enabling Public URL allows files to be downloaded without any authentication.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -1019,15 +1119,17 @@ Commands:
 
 ```
 Usage: morpheus blueprints add [name] [options]
-        --config JSON                Blueprint Config JSON
-        --config-yaml YAML           Blueprint Config YAML
-        --config-file FILE           Blueprint Config from a local JSON or YAML file
-        --config-dir DIRECTORY       Blueprint Config from a local directory, merging all JSON or YAML files
-        --name VALUE                 Name
+        --name VALUE                 Name - Enter a name for this app
         --description VALUE          Description (optional)
         --category VALUE             Category (optional)
+    -t, --type TYPE                  Blueprint Type. Default is morpheus.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -1039,7 +1141,7 @@ Usage: morpheus blueprints add [name] [options]
     -h, --help                       Prints this help
 
 Create a new blueprint.
-[name] is optional and can be passed as --name or inside the config instead.
+[name] is required. This is the name of the new blueprint.
 ```
 
 #### morpheus blueprints add-instance
@@ -1048,6 +1150,7 @@ Create a new blueprint.
 Usage: morpheus blueprints add-instance [id] [tier] [instance-type]
         --name VALUE                 Instance Name
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1073,6 +1176,7 @@ Usage: morpheus blueprints add-instance-config [id] [tier] [instance]
     -e, --env ENVIRONMENT            Environment
         --name VALUE                 Instance Name
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1096,7 +1200,9 @@ Usage: morpheus blueprints add-tier [id] [tier]
         --name VALUE                 Tier Name
         --bootOrder NUMBER           Boot Order
         --linkedTiers x,y,z          Connected Tiers.
+        --tierIndex NUMBER           Tier Index. Used for Display Order
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1203,6 +1309,7 @@ Usage: morpheus blueprints list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -1321,15 +1428,15 @@ List blueprint types.
 
 ```
 Usage: morpheus blueprints update [id] [options]
-        --config JSON                Blueprint Config JSON
-        --config-yaml YAML           Blueprint Config YAML
-        --config-file FILE           Blueprint Config from a local JSON or YAML file
-        --config-dir DIRECTORY       Blueprint Config from a local directory, merging all JSON or YAML files
-        --name VALUE                 Name (optional)
-        --description VALUE          Description (optional)
+        --name VALUE                 Name (optional) - Enter a name for this app
         --category VALUE             Category (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
@@ -1354,12 +1461,13 @@ Usage: morpheus blueprints update-permissions [id] [options]
         --group-access LIST          Group Access, comma separated list of group IDs.
         --visibility [private|public]
                                      Visibility
-        --name VALUE                 Name (optional)
-        --description VALUE          Description (optional)
+        --name VALUE                 Name (optional) - Enter a name for this app
         --category VALUE             Category (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -1383,7 +1491,9 @@ Usage: morpheus blueprints update-tier [id] [tier]
         --name VALUE                 Tier Name
         --bootOrder NUMBER           Boot Order
         --linkedTiers x,y,z          Connected Tiers
+        --tierIndex NUMBER           Tier Index. Used for Display Order
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -1442,8 +1552,10 @@ Usage: morpheus clouds add [name] --group GROUP --type TYPE
         --description DESCRIPTION    Description (optional)
         --certificate-provider CODE  Certificate Provider. Default is 'internal'
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -1620,8 +1732,10 @@ Usage: morpheus clouds types
 ```
 Usage: morpheus clouds update [name] [options]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -1710,8 +1824,10 @@ Usage: morpheus containers exec [id] [options]
         --file FILE                  File containing the script. This can be used instead of --script
         --no-refresh                 Do not refresh until finished
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -1734,8 +1850,8 @@ Execute an arbitrary command or script on a container.
 ```
 Usage: morpheus containers get [name]
         --actions                    Display Available Actions
-        --refresh [status]           Refresh until status is reached. Default status is running.
-        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
+        --refresh [SECONDS]          Refresh until status is running,failed. Default interval is 5 seconds.
+        --refresh-until STATUS       Refresh until a specified status is reached.
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -1836,8 +1952,10 @@ Commands:
 Usage: morpheus cypher add
         --key VALUE                  Key for this cypher
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2031,8 +2149,10 @@ Usage: morpheus datastores update [datastore] -c [cloud] [options]
                                      Visibility
         --active [on|off]            Can be used to disable a datastore
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2079,6 +2199,7 @@ Commands:
 Usage: morpheus deployments add [name]
         --description DESCRIPTION    Description
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2129,6 +2250,7 @@ Usage: morpheus deployments remove [name]
 ```
 Usage: morpheus deployments update [name] [options]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2213,8 +2335,10 @@ Usage: morpheus execute-schedules add [name]
         --cron EXPRESSION            Cron Expression. Default is daily at midnight '0 0 * * *'
         --enabled [on|off]           Can be used to disable it
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2236,6 +2360,7 @@ Create a new execute schedule.
 ```
 Usage: morpheus execute-schedules add-hosts [name] [host]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2258,6 +2383,7 @@ Assign hosts to a execute schedule.
 ```
 Usage: morpheus execute-schedules add-instances [name] [instance]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2342,6 +2468,7 @@ Usage: morpheus execute-schedules remove [name]
 ```
 Usage: morpheus execute-schedules remove-hosts [name] [host]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2364,6 +2491,7 @@ Remove hosts from a execute schedule.
 ```
 Usage: morpheus execute-schedules remove-instances [name] [instance]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2392,8 +2520,10 @@ Usage: morpheus execute-schedules update [name]
         --cron EXPRESSION            Cron Expression
         --enabled [on|off]           Can be used to disable it
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2432,8 +2562,10 @@ Usage: morpheus execution-request execute [options]
         --file FILE                  File containing the script. This can be used instead of --script
         --no-refresh                 Do not refresh until finished
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2471,8 +2603,7 @@ Usage: morpheus execution-request get [uid]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
-        --refresh                    Refresh until execution is finished.
-        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
+        --refresh [SECONDS]          Refresh until execution is finished. Default interval is 5 seconds.
 
 Get details about an execution request.
 [uid] is required. This is the unique id of an execution request.
@@ -2497,6 +2628,7 @@ Usage: morpheus file-copy-request download [uid] [file]
     -f, --force                      Overwrite existing [file] if it exists.
     -p, --mkdir                      Create missing directories for [file] if they do not exist.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2525,6 +2657,7 @@ Usage: morpheus file-copy-request execute [options]
         --target-path PATH           Target path for file on destination host.
         --no-refresh                 Do not refresh until finished
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2562,8 +2695,7 @@ Usage: morpheus file-copy-request get [uid]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
-        --refresh                    Refresh until file copy is finished.
-        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
+        --refresh [SECONDS]          Refresh until execution is finished. Default interval is 5 seconds.
 
 Get details about a file copy request.
 [uid] is required. This is the unique id of a file copy request.
@@ -2596,6 +2728,7 @@ Usage: morpheus groups add [name]
         --location VALUE             Location (optional)
         --use                        Make this the current active group
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2724,6 +2857,7 @@ Usage: morpheus groups update [name] [options]
         --code VALUE                 Code (optional)
         --location VALUE             Location (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2782,8 +2916,10 @@ Usage: morpheus hosts add [cloud] [name]
     -c, --cloud CLOUD                Cloud Name or ID
     -t, --type TYPE                  Server Type Code
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2821,8 +2957,10 @@ Usage: morpheus hosts exec [id] [options]
         --file FILE                  File containing the script. This can be used instead of --script
         --no-refresh                 Do not refresh until finished
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -2844,8 +2982,8 @@ Execute an arbitrary command or script on a host.
 
 ```
 Usage: morpheus hosts get [name]
-        --refresh [status]           Refresh until status is reached. Default status is provisioned.
-        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
+        --refresh [SECONDS]          Refresh until status is running,failed. Default interval is 5 seconds.
+        --refresh-until STATUS       Refresh until a specified status is reached.
     -j, --json                       JSON Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
@@ -2977,6 +3115,7 @@ Usage: morpheus hosts remove [name]
 ```
 Usage: morpheus hosts resize [name]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2994,8 +3133,10 @@ Usage: morpheus hosts resize [name]
 ```
 Usage: morpheus hosts run-workflow [name] [workflow] [options]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -3083,8 +3224,10 @@ Usage: morpheus hosts update [name]
         --ssh-password VALUE         SSH Password
         --power-schedule-type ID     Power Schedule Type ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -3153,8 +3296,10 @@ Usage: morpheus image-builder add [options]
         --conversionFormats VALUE    Conversion Formats ie. ovf, qcow2, vhd
         --keepResults VALUE          Keep only the most recent builds. Older executions will be deleted along with their associated Virtual Images. The value 0 disables this functionality.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -3287,8 +3432,10 @@ Usage: morpheus image-builder update [image-build] [options]
         --conversionFormats VALUE    Conversion Formats ie. ovf, qcow2, vhd
         --keepResults VALUE          Keep only the most recent builds. Older executions will be deleted along with their associated Virtual Images. The value 0 disables this functionality.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -3457,6 +3604,7 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
     -c, --cloud CLOUD                Cloud Name or ID
     -t, --type CODE                  Instance Type
         --name NAME                  Instance Name
+        --description [TEXT]         Description
         --copies NUMBER              Number of copies to provision
         --layout-size NUMBER         Apply a multiply factor of containers/vms within the instance
         --workflow ID                Automation: Workflow ID
@@ -3464,10 +3612,12 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
         --user-group USERGROUP       User Config: User Group
         --shutdown-days NUMBER       Automation: Shutdown Days
         --expire-days NUMBER         Automation: Expiration Days
-        --create-backup on|off       Automation: Create Backups.  Default is off.
+        --create-backup [on|off]     Automation: Create Backups.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -3521,7 +3671,6 @@ Usage: morpheus instances backup [name]
 
 ```
 Usage: morpheus instances backups [name]
-    -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
@@ -3538,6 +3687,7 @@ Usage: morpheus instances backups [name]
 Usage: morpheus instances clone [name] -g GROUP
         --name VALUE                 Name - Enter a name for the new instance
     -g, --group GROUP                Group Name or ID for the new instance
+    -c, --cloud CLOUD                Cloud Name or ID for the new instance
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -3651,8 +3801,10 @@ Usage: morpheus instances exec [id] [options]
         --file FILE                  File containing the script. This can be used instead of --script
         --no-refresh                 Do not refresh until finished
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -3708,8 +3860,8 @@ Usage: morpheus instances get [instance]
         --nodes                      Alias for --containers
         --vms                        Alias for --containers
         --scaling                    Display Instance Scaling Settings
-        --refresh [status]           Refresh until status is reached. Default status is running.
-        --refresh-interval seconds   Refresh interval. Default is 5 seconds.
+        --refresh [SECONDS]          Refresh until status is running,failed. Default interval is 5 seconds.
+        --refresh-until STATUS       Refresh until a specified status is reached.
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -3915,6 +4067,7 @@ Usage: morpheus instances remove [name]
 ```
 Usage: morpheus instances resize [name]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -3965,6 +4118,7 @@ Usage: morpheus instances restart-service [name]
 ```
 Usage: morpheus instances run-workflow [name] [workflow] [options]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4018,6 +4172,7 @@ Usage: morpheus instances scaling-update [name]
         --minCpu PERCENT             Min CPU (optional) - Minimum CPU percent (0-100)
         --maxCpu PERCENT             Max CPU (optional) - Maximum CPU percent (0-100)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4190,8 +4345,10 @@ Usage: morpheus instances update [name]
         --power-schedule-type ID     Power Schedule Type ID
         --created-by ID              Created By User ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4212,8 +4369,10 @@ Usage: morpheus instances update-notes [name]
         --file FILE                  File containing the notes content. This can be used instead of --notes
         --clear                      Clear current notes
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4254,6 +4413,7 @@ Usage: morpheus key-pairs add [name] [options]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4313,6 +4473,7 @@ Usage: morpheus key-pairs update [name] [options]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4347,8 +4508,10 @@ Usage: morpheus library-file-templates add [name]
         --template TEXT              Contents of the template.
         --file FILE                  File containing the template. This can be used instead of --template
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4436,8 +4599,10 @@ Usage: morpheus library-file-templates update [name]
         --template TEXT              Contents of the template.
         --file FILE                  File containing the template. This can be used instead of --template
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4483,8 +4648,10 @@ Usage: morpheus library-instance-types add
         --hasAutoScale on|off        Enable Scaling (Horizontal) (optional)
         --hasDeployment on|off       Supports Deployments (optional) - Requires a data volume be configured on each version. Files will be copied into this location.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4583,6 +4750,7 @@ Usage: morpheus library-instance-types update [name] [options]
         --hasAutoScale on|off        Enable Scaling (Horizontal) (optional)
         --hasDeployment on|off       Supports Deployments (optional) - Requires a data volume be configured on each version. Files will be copied into this location.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4642,8 +4810,10 @@ Usage: morpheus library-layouts add [instance-type]
         --option-types x,y,z         List of Option Type IDs
         --node-types x,y,z           List of Node Type IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4742,6 +4912,7 @@ Usage: morpheus library-layouts update [name] [options]
         --option-types x,y,z         List of Option Type IDs
         --node-types x,y,z           List of Node Type IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4779,8 +4950,10 @@ Usage: morpheus library-node-types add
         --scripts x,y,z              List of Script IDs
         --file-templates x,y,z       List of File Template IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4879,6 +5052,7 @@ Usage: morpheus library-node-types update [name] [options]
         --scripts x,y,z              List of Script IDs
         --file-templates x,y,z       List of File Template IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4919,8 +5093,10 @@ Usage: morpheus library-option-lists add [type] [options]
         --initialDataset VALUE       Initial Dataset (optional) - Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
         --translationScript VALUE    Translation Script (optional) - Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -4999,8 +5175,10 @@ Usage: morpheus library-option-lists update [name] [options]
         --initialDataset VALUE       Initial Dataset (optional) - Create an initial json dataset to be used as the collection for this option list. It should be a list containing objects with properties 'name', and 'value'. However, if there is a translation script, that will also be passed through.
         --translationScript VALUE    Translation Script (optional) - Create a js script to translate the result data object into an Array containing objects with properties name, and value. The input data is provided as data and the result should be put on the global variable results.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5039,6 +5217,7 @@ Usage: morpheus library-option-types add [options]
         --defaultValue VALUE         Default Value (optional)
         --required on|off            Required (optional) Default: off
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -5121,6 +5300,7 @@ Usage: morpheus library-option-types update [name] [options]
         --defaultValue VALUE         Default Value (optional)
         --required on|off            Required (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -5157,8 +5337,10 @@ Usage: morpheus library-scripts add [name]
         --script TEXT                Contents of the script.
         --file FILE                  File containing the script. This can be used instead of --script
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5249,8 +5431,10 @@ Usage: morpheus library-scripts update [name]
         --script TEXT                Contents of the script.
         --file FILE                  File containing the script. This can be used instead of --script
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5292,8 +5476,10 @@ Usage: morpheus library-upgrades add [instance-type] [name]
         --target-layout ID           Target Layout ID to upgrade to
         --upgradeCommand TEXT        Upgrade Command
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5394,6 +5580,7 @@ Usage: morpheus library-upgrades update [name] [options]
         --option-types x,y,z         List of Option Type IDs
         --node-types x,y,z           List of Node Type IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -5482,6 +5669,7 @@ Commands:
 Usage: morpheus load-balancers add [name] -t LB_TYPE
     -t, --type LB_TYPE               Load Balancer Type
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -5574,6 +5762,7 @@ Usage: morpheus load-balancers types
 ```
 Usage: morpheus load-balancers update [name] [options]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -5645,8 +5834,10 @@ Usage: morpheus monitor-apps add [name]
         --checks LIST                Checks to include in this app, comma separated list of IDs
         --checkGroups LIST           Check Groups to include in this app, comma separated list of IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5719,8 +5910,10 @@ Usage: morpheus monitor-apps list
 Usage: morpheus monitor-apps mute [name]
         --disable                    Unmute instead, the same as the unmute command
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5743,8 +5936,10 @@ Mute a monitoring app. This prevents it from creating new incidents.
 Usage: morpheus monitor-apps mute-all
         --disable                    Unmute instead, the same as the unmute-all command
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5777,6 +5972,7 @@ Usage: morpheus monitor-apps remove [name]
 ```
 Usage: morpheus monitor-apps unmute [name]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5798,6 +5994,7 @@ Unmute a monitoring app.
 ```
 Usage: morpheus monitor-apps unmute-all
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5825,8 +6022,10 @@ Usage: morpheus monitor-apps update [name]
         --checks LIST                Checks to include in this app, comma separated list of IDs
         --checkGroups LIST           Check Groups to include in this app, comma separated list of IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -5874,8 +6073,10 @@ Usage: morpheus monitor-checks add [name] -t CODE
         --inUptime [on|off]          Affects Availability. Default is on.
     -c, --config JSON                Config settings as JSON
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6002,8 +6203,10 @@ List monitoring check types.
 Usage: morpheus monitor-checks mute [name]
         --disable                    Disable mute state instead, the same as unmute
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6026,8 +6229,10 @@ Mute a check. This prevents it from creating new incidents.
 Usage: morpheus monitor-checks mute-all
         --disable                    Disable mute state instead, the same as unmute-all
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6063,6 +6268,7 @@ Usage: morpheus monitor-checks remove [name]
 ```
 Usage: morpheus monitor-checks unmute [name]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6084,6 +6290,7 @@ Unmute a check.
 ```
 Usage: morpheus monitor-checks unmute-all
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6109,8 +6316,10 @@ Usage: morpheus monitor-checks update [name]
         --severity VALUE             Max Severity. Determines the maximum severity level this check can incur on an incident when failing. Default is critical
         --inUptime [on|off]          Affects Availability. Default is on.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6263,8 +6472,10 @@ Usage: morpheus monitor-groups add [name]
         --inUptime [on|off]          Affects Availability. Default is on.
         --checks LIST                Checks to include in this group, comma separated list of IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6365,8 +6576,10 @@ Usage: morpheus monitor-groups list
 Usage: morpheus monitor-groups mute [name]
         --disable                    Disable mute, the same as unmute
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6389,8 +6602,10 @@ Mute a check group. This prevents it from creating new incidents.
 Usage: morpheus monitor-groups mute-all
         --disable                    Disable mute, the same as unmute-all
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6423,6 +6638,7 @@ Usage: morpheus monitor-groups remove [name]
 ```
 Usage: morpheus monitor-groups unmute [name]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6444,6 +6660,7 @@ Unmute a check group.
 ```
 Usage: morpheus monitor-groups unmute-all
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6470,8 +6687,10 @@ Usage: morpheus monitor-groups update [name]
         --inUptime [on|off]          Affects Availability. Default is on.
         --checks LIST                Checks to include in this group, comma separated list of IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6610,8 +6829,10 @@ Usage: morpheus monitor-incidents list
 Usage: morpheus monitor-incidents mute [id]
         --disable                    Disable mute state instead, the same as unmute
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6634,8 +6855,10 @@ Mute an incident.
 Usage: morpheus monitor-incidents mute-all
         --disable                    Disable mute state instead, the same as unmute-all
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6724,6 +6947,7 @@ Usage: morpheus monitor-incidents stats
 ```
 Usage: morpheus monitor-incidents unmute [id]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6745,6 +6969,7 @@ Unmute an incident.
 ```
 Usage: morpheus monitor-incidents unmute-all
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6812,8 +7037,10 @@ Usage: morpheus network-domains add
                                      Visibility
         --tenant ID                  Tenant Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6910,8 +7137,10 @@ Usage: morpheus network-domains update [network-domain] [options]
         --type VALUE                 Type of network domain
         --ip-ranges LIST             IP Ranges, comma separated list IP ranges in the format start-end.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -6955,8 +7184,10 @@ Usage: morpheus network-groups add --networks [id,id,id]
         --visibility [private|public]
                                      Visibility
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7060,8 +7291,10 @@ Usage: morpheus network-groups update [network-group] [options]
         --visibility [private|public]
                                      Visibility
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7097,8 +7330,10 @@ Usage: morpheus network-pool-servers add
         --name VALUE                 Name for this network pool server
         --type VALUE                 Type of network pool server
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7194,8 +7429,10 @@ Usage: morpheus network-pool-servers update [network-pool-server] [options]
         --name VALUE                 Name for this network pool server
         --type VALUE                 Type of network pool server
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7232,8 +7469,10 @@ Usage: morpheus network-pools add
         --type VALUE                 Type of network pool
         --ip-ranges LIST             IP Ranges, comma separated list IP ranges in the format start-end.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7330,8 +7569,10 @@ Usage: morpheus network-pools update [network-pool] [options]
         --type VALUE                 Type of network pool
         --ip-ranges LIST             IP Ranges, comma separated list IP ranges in the format start-end.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7375,8 +7616,10 @@ Usage: morpheus network-proxies add
                                      Visibility
         --tenant ID                  Tenant Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7480,8 +7723,10 @@ Usage: morpheus network-proxies update [network-proxy] [options]
                                      Visibility
         --tenant ID                  Tenant Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7572,8 +7817,10 @@ Usage: morpheus networks add -t TYPE
                                      Visibility
         --active [on|off]            Can be used to disable a network
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7686,8 +7933,10 @@ Usage: morpheus networks update [network] [options]
                                      Visibility
         --active [on|off]            Can be used to disable a network
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7734,8 +7983,10 @@ Usage: morpheus policies add -t TYPE
         --config-yaml YAML           Policy Config YAML
         --config-file FILE           Policy Config from a local JSON or YAML file
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7883,6 +8134,7 @@ Usage: morpheus policies update [policy] [options]
         --config-yaml YAML           Policy Config YAML
         --config-file FILE           Policy Config from a local JSON or YAML file
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -7938,8 +8190,10 @@ Usage: morpheus power-schedules add [name]
         --saturdayOff [0-24]         Saturday end hour. Default is 24.
         --enabled [on|off]           Can be used to disable it
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7961,6 +8215,7 @@ Create a new power schedule.
 ```
 Usage: morpheus power-schedules add-hosts [name] [host]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -7983,6 +8238,7 @@ Assign hosts to a power schedule.
 ```
 Usage: morpheus power-schedules add-instances [name] [instance]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -8067,6 +8323,7 @@ Usage: morpheus power-schedules remove [name]
 ```
 Usage: morpheus power-schedules remove-hosts [name] [host]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -8089,6 +8346,7 @@ Remove hosts from a power schedule.
 ```
 Usage: morpheus power-schedules remove-instances [name] [instance]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -8130,8 +8388,10 @@ Usage: morpheus power-schedules update [name]
         --saturdayOff [0-24]         Saturday off hour. Default is 24.
         --enabled [on|off]           Can be used to disable it
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -8398,6 +8658,7 @@ This will delete an appliance from your list.
 ```
 Usage: morpheus remote setup
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -8491,6 +8752,7 @@ Usage: morpheus roles add [options]
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -8590,6 +8852,7 @@ Usage: morpheus roles update [name] [options]
         --instanceLimits.maxCpu VALUE
                                      CPU Count (optional)
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -8953,8 +9216,10 @@ Usage: morpheus storage-buckets add
                                      Default Virtual Image Store
         --copy-to-store [on|off]     Archive Snapshots
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -9170,8 +9435,10 @@ Usage: morpheus storage-buckets update [storage-bucket] [options]
                                      Default Virtual Image Store
         --copy-to-store [on|off]     Archive Snapshots
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -9230,8 +9497,10 @@ Usage: morpheus tasks add [name] -t TASK_TYPE
         --name NAME                  Task Name
         --file FILE                  File containing the script. This can be used instead of --O taskOptions.script
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -9330,6 +9599,7 @@ Usage: morpheus tasks types
 ```
 Usage: morpheus tasks update [task] [options]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9366,8 +9636,10 @@ Usage: morpheus user-groups add [name]
         --serverGroup VALUE          Server Group
         --users LIST                 Users to include in this group, comma separated list of IDs or usernames
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -9491,8 +9763,10 @@ Usage: morpheus user-groups update [name]
         --sudoUser [on|off]          Sudo Access. Default is off.
         --users LIST                 Users to include in this group, comma separated list of IDs or usernames
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -9529,9 +9803,11 @@ Commands:
 ```
 Usage: morpheus user-settings clear-access-token [client-id]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9600,9 +9876,11 @@ List available api clients.
 ```
 Usage: morpheus user-settings regenerate-access-token [client-id]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9623,9 +9901,11 @@ Regenerate API access token for a specific client.
 ```
 Usage: morpheus user-settings update [options]
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9696,6 +9976,7 @@ Commands:
 ```
 Usage: morpheus user-sources activate [name]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9723,8 +10004,10 @@ Usage: morpheus user-sources add [account] [name]
                                      Role Mapping Names in the format id1:Name1,id2:Name2
         --default-role ID            Default Role ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -9745,6 +10028,7 @@ Create a new user source.
 ```
 Usage: morpheus user-sources deactivate [name]
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9892,6 +10176,7 @@ Usage: morpheus user-sources update [name] [options]
         --role-mapping-names MAPPINGS
                                      Role Mapping Names in the format id1:Name1,id2:Name2
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9912,6 +10197,7 @@ Update a user source.
 Usage: morpheus user-sources update-subdomain [name]
         --subdomain VALUE            New subdomain for this user source
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -9961,8 +10247,10 @@ Usage: morpheus users add [options]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -10057,6 +10345,7 @@ Usage: morpheus users passwd [username] [options]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -10102,8 +10391,10 @@ Usage: morpheus users update [username] [options]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -10149,6 +10440,7 @@ Usage: morpheus virtual-images add [name] -t TYPE
     -U, --url URL                    Image File URL. This can be used instead of uploading local files.
         --tenants LIST               Tenant Access, comma separated list of account IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -10292,8 +10584,10 @@ Usage: morpheus virtual-images types
 Usage: morpheus virtual-images update [name] [options]
         --tenants LIST               Tenant Access, comma separated list of account IDs
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -10347,8 +10641,10 @@ Usage: morpheus workflows add [name] --tasks taskId:phase,taskId2:phase,taskId3:
         --name NAME                  Name for workflow
         --tasks x,y,z                List of tasks to run in order, in the format <Task ID>:<Task Phase> Task Phase is optional, the default is 'provision'.
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
@@ -10433,8 +10729,10 @@ Usage: morpheus workflows update [name] --tasks taskId:phase,taskId2:phase,taskI
         --tasks x,y,z                New list of tasks to run in the format <Task ID>:<Phase>. Phase is optional, the default is 'provision'.
         --name NAME                  New name for workflow
     -O, --option OPTION              Option in the format -O field="value"
+    -P, --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
         --payload-json JSON          Payload JSON, skip all prompting
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
