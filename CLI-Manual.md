@@ -488,6 +488,7 @@ Usage: morpheus apps get [app]
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+        --out FILE                   Write standard output to a file instead of the terminal.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -1288,6 +1289,7 @@ Usage: morpheus blueprints get [id]
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+        --out FILE                   Write standard output to a file instead of the terminal.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
