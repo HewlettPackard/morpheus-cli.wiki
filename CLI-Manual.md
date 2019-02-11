@@ -3579,7 +3579,7 @@ Usage: morpheus instances action [id list] -a CODE
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Execute an action for a instance or instances
+Execute an action for one or many instances.
 ```
 
 #### morpheus instances actions
@@ -4085,7 +4085,7 @@ Usage: morpheus instances resize [name]
 
 ```
 Usage: morpheus instances restart [name]
-        --muteMonitoring [on|off]    Mute monitoring. Default is on.
+        --mute-monitoring [on|off]   Mute monitoring. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -4096,13 +4096,16 @@ Usage: morpheus instances restart [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Start an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
 ```
 
 #### morpheus instances restart-service
 
 ```
 Usage: morpheus instances restart-service [name]
-        --muteMonitoring [on|off]    Mute monitoring. Default is on.
+        --mute-monitoring [on|off]   Mute monitoring. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -4113,6 +4116,9 @@ Usage: morpheus instances restart-service [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Restart service on an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
 ```
 
 #### morpheus instances run-workflow
@@ -4223,20 +4229,7 @@ Usage: morpheus instances setenv [name] VAR VALUE [-e]
 
 ```
 Usage: morpheus instances start [name]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
-    -C, --nocolor                    Disable ANSI coloring
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-```
-
-#### morpheus instances start-service
-
-```
-Usage: morpheus instances start-service [name]
+    -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -4246,6 +4239,28 @@ Usage: morpheus instances start-service [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Start an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+```
+
+#### morpheus instances start-service
+
+```
+Usage: morpheus instances start-service [name]
+    -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
+    -C, --nocolor                    Disable ANSI coloring
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Start service on an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
 ```
 
 #### morpheus instances stats
@@ -4287,7 +4302,7 @@ Usage: morpheus instances status-check [name]
 
 ```
 Usage: morpheus instances stop [name]
-        --muteMonitoring [on|off]    Mute monitoring. Default is off.
+        --mute-monitoring [on|off]   Mute monitoring. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -4298,13 +4313,16 @@ Usage: morpheus instances stop [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Stop an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
 ```
 
 #### morpheus instances stop-service
 
 ```
 Usage: morpheus instances stop-service [name]
-        --muteMonitoring [on|off]    Mute monitoring. Default is off.
+        --mute-monitoring [on|off]   Mute monitoring. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -4315,6 +4333,9 @@ Usage: morpheus instances stop-service [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Stop service on an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
 ```
 
 #### morpheus instances suspend
@@ -8580,15 +8601,16 @@ Prompting can be skipped with use of the --quiet option.
 
 ```
 Usage: morpheus remote check [name]
+    [name] is required. This is the name of the remote. Use 'current' to check the active appliance."
     -a, --all                        Refresh all appliances
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-This can be used to refresh a remote appliance status.
-It makes an api request to the configured appliance url, and stores the status 
-of the server and other info, e.g. version, in the local morpheus cli configuration.
+This can be used to refresh a remote appliance.
+It makes an api request to the configured appliance url to check the status and version.
+[name] is required. This is the name of the remote. Use 'current' to check the active appliance."
 ```
 
 #### morpheus remote current

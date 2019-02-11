@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.5
+
+### Enhancements
+* Updated `instances stop|start|restart|etc` to accept multiple instance arguments.
+* Updated `hosts stop|start` to accept multiple host arguments.
+
 ## 3.6.4
 
 ### Enhancements
