@@ -8,7 +8,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * Updated `instances stop|start|restart|etc` to accept multiple instance arguments.
-* Updated `hosts stop|start` to accept multiple host arguments.
+* Updated `instances start` to confirm, supports Auto Confirm `-y`.
 
 ## 3.6.4
 
