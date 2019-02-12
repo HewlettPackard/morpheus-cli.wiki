@@ -13,7 +13,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * Updated `instances stop|start|restart|etc` to accept multiple instance arguments.
-* Updated `instances start` to confirm, supports Auto Confirm `-y`.
+* Updated `hosts stop|start` to accept multiple host arguments.
+* Added confirmation to `instances start`, and support of Auto Confirm `-y` option.
+* Added confirmation to `hosts start`, and support of Auto Confirm `-y` option.
 
 ## 3.6.4
 
