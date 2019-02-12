@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.7
+
+### Fixes
+* Fix issue with `apps` status displaying empty instead of PROVISIONING.
+
 ## 3.6.6
 
 ### Fixes
