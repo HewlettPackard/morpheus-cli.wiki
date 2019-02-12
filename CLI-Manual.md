@@ -3169,15 +3169,19 @@ Usage: morpheus hosts server-types [cloud]
 
 ```
 Usage: morpheus hosts start [name]
+    -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Start a host.
+[name] is required. This is the name or id of a host. Supports 1-N [name] arguments.
 ```
 
 #### morpheus hosts stats
@@ -3205,15 +3209,19 @@ Usage: morpheus hosts stats [name]
 
 ```
 Usage: morpheus hosts stop [name]
+    -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote Appliance Name to use for this command. The active appliance is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -T, --token ACCESS_TOKEN         Access Token for api requests. While authenticated to a remote, the current saved credentials are used.
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Stop a host.
+[name] is required. This is the name or id of a host. Supports 1-N [name] arguments.
 ```
 
 #### morpheus hosts update
@@ -3779,6 +3787,9 @@ Usage: morpheus instances eject [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Eject an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
 ```
 
 #### morpheus instances envs
@@ -4085,7 +4096,7 @@ Usage: morpheus instances resize [name]
 
 ```
 Usage: morpheus instances restart [name]
-        --mute-monitoring [on|off]   Mute monitoring. Default is off.
+        --mute-monitoring [on|off]   Mute monitoring. Default is on.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -4097,15 +4108,15 @@ Usage: morpheus instances restart [name]
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Start an instance.
-[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+Restart an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
 ```
 
 #### morpheus instances restart-service
 
 ```
 Usage: morpheus instances restart-service [name]
-        --mute-monitoring [on|off]   Mute monitoring. Default is off.
+        --mute-monitoring [on|off]   Mute monitoring. Default is on.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -4118,7 +4129,7 @@ Usage: morpheus instances restart-service [name]
     -h, --help                       Prints this help
 
 Restart service on an instance.
-[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+[name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
 ```
 
 #### morpheus instances run-workflow
@@ -4241,7 +4252,7 @@ Usage: morpheus instances start [name]
     -h, --help                       Prints this help
 
 Start an instance.
-[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+[name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
 ```
 
 #### morpheus instances start-service
@@ -4260,7 +4271,7 @@ Usage: morpheus instances start-service [name]
     -h, --help                       Prints this help
 
 Start service on an instance.
-[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+[name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
 ```
 
 #### morpheus instances stats
@@ -4315,7 +4326,7 @@ Usage: morpheus instances stop [name]
     -h, --help                       Prints this help
 
 Stop an instance.
-[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+[instance] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
 ```
 
 #### morpheus instances stop-service
@@ -4335,7 +4346,7 @@ Usage: morpheus instances stop-service [name]
     -h, --help                       Prints this help
 
 Stop service on an instance.
-[name] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
+[name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
 ```
 
 #### morpheus instances suspend
@@ -4353,6 +4364,9 @@ Usage: morpheus instances suspend [name]
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
+
+Suspend an instance.
+[name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
 ```
 
 #### morpheus instances update
