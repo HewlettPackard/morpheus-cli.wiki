@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.8
+
+### Fixes
+* Fix issue with custom shell prompts not showing username after logging in.
+
 ## 3.6.7
 
 ### Fixes
