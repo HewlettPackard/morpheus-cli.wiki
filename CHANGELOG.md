@@ -4,6 +4,37 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.9
+
+### Enhancements
+
+**This release has so much!**
+
+
+* New command `vault` for simplified cypher key management. (requires appliance 3.6.1)
+* Improved `login`. Refresh tokens are now stored with credentials to support refreshing.
+* New command `access-token` that behaves like `whoami -t`
+* New command `access-token refresh`.
+* Updated `whoami` to 
+* New command `login --test` for testing credentials without updating the your session.
+* New command `login --test` for testing credentials without updating the your session.
+* New command `passwd` for changing passwords.
+* New command `benchmark` to run adhoc benchmark tests for a command or series of commands. Also provides [on|off] commands to control the global benchmarking flag while in a shell.
+* New option `-B` or `--benchmark` to print output about how long it took to run a command and the exit status.
+* New option `--remote-url` for transient login with any command.
+* New option `-U` or `--username` for transient login with any command.
+* New option `-P` or `--password` for transient login with any command.
+* Removed the short option `-B` from the `--keep-backups` option.
+* New option `--curl` for doing a dry run that outputs a curl command that can be copy and pasted.
+* New option `--header` to add extra headers to api requests.
+* New option `--timeout` to use a custom timeout to api requests.
+* Renamed `accounts` to `tenants`. The old command still exists, though it will be deprecated in the future.  Please update your scripts to use `tenants`.
+* Updated `alias` command to improve help output and usability.
+* Updated `--dry-run` output format to improve readability and usability. It  prints DRY RUN right away, before prompting, etc.
+* Updated command `roles get` output to remove deprecated 'Role Instance Limits' settings. Also, moved global settings to details section to improve readability.
+* Updated command `users get` output to remove deprecated 'Instance Limits' settings.
+* New option `--thin` for less bulky headers and tables. At the moment,  support for this is...thin. A few popular commands fully support it eg. `instances`.
+
 ## 3.6.8
 
 ### Fixes
@@ -30,7 +61,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 3.6.4
 
 ### Enhancements
-* Updated `apps add` to use merge blueprints into payload and prompt for instance configuration.
+* Updated `apps add` to merge blueprints into payload and prompt for instance configuration.
 * New option `apps add --validate` to only validate without creating.
 * Replaced `apps add --config` options with standard `--payload` options.
 * Replaced `blueprints add --config` options with standard `--payload` options.
