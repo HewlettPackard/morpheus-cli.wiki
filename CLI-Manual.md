@@ -123,7 +123,6 @@ Commands:
 	user-settings
 	user-sources
 	users
-	vault
 	version
 	virtual-images
 	whoami
@@ -2216,26 +2215,26 @@ Usage: morpheus containers suspend [id list]
 ```
 Usage: morpheus cypher [command] [options]
 Commands:
-	add
-	decrypt
 	get
 	list
+	put
 	remove
 ```
 
-#### morpheus cypher add
+#### morpheus cypher get
 
 ```
-Usage: morpheus cypher add
-        --key VALUE                  Key for this cypher
-    -O, --option OPTION              Option in the format -O field="value"
-        --prompt                     Always prompts. Use passed options as the default value.
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
-        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
-        --payload-json JSON          Payload JSON, skip all prompting
-        --payload-yaml YAML          Payload YAML, skip all prompting
+Usage: morpheus cypher get [key]
+    -v, --value                      Print only the decrypted value.
+    -t, --ttl SECONDS                Time to live, the lease duration before this key expires. Use if creating new key.
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
@@ -2244,75 +2243,23 @@ Usage: morpheus cypher add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-Create a new cypher.
-```
-
-#### morpheus cypher decrypt
-
-```
-Usage: morpheus cypher decrypt [id]
-    -j, --json                       JSON Output
-        --yaml                       YAML Output
-        --csv                        CSV Output
-        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
-        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
-        --csv-quotes                 Wrap CSV values with ". Default: false
-        --csv-no-header              Exclude header for CSV Output.
-    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Decrypt the value of a cypher.
-[id] is required. This is the id or key of a cypher.
-```
-
-#### morpheus cypher get
-
-```
-Usage: morpheus cypher get [id]
-        --decrypt                    Display the decrypted value
-    -j, --json                       JSON Output
-        --yaml                       YAML Output
-        --csv                        CSV Output
-        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
-        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
-        --csv-quotes                 Wrap CSV values with ". Default: false
-        --csv-no-header              Exclude header for CSV Output.
-    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Get details about a cypher.
-[id] is required. This is the id or key of a cypher.
+Read a cypher item and display the decrypted value.
+[key] is required. This is the cypher key to read.
+Use --ttl to specify a ttl if expecting cypher engine to automatically create the key.
 ```
 
 #### morpheus cypher list
 
 ```
-Usage: morpheus cypher list
+Usage: morpheus cypher list [key]
+        --details                    Show more details.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -2334,20 +2281,57 @@ Usage: morpheus cypher list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
-List cypher items.
+List cypher keys.
+[key] is optional. This is the cypher key or path to search for.
+```
+
+#### morpheus cypher put
+
+```
+Usage: morpheus cypher put [key] [value]
+    -v, --value VALUE                Secret value
+    -t, --ttl SECONDS                Time to live, the lease duration before this key expires.
+    -y, --yes                        Auto Confirm
+    -O, --option OPTION              Option in the format -O field="value"
+        --prompt                     Always prompts. Use passed options as the default value.
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Prints this help
+
+Create or update a cypher key.
+[key] is required. This is the key of the cypher being created or updated.
+[value] is required. This is the new value or value pairs being stored. Supports format foo=bar, 1-N arguments.
+The --payload option can be used instead of passing [value] argument.
 ```
 
 #### morpheus cypher remove
 
 ```
-Usage: morpheus cypher remove [id]
-    -a, --account ACCOUNT            Account Name
-    -A, --account-id ID              Account ID
+Usage: morpheus cypher remove [key]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -2358,13 +2342,15 @@ Usage: morpheus cypher remove [id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
 
 Delete a cypher.
-[id] is required. This is the id or key of a cypher.
+[key] is required. This is the key of a cypher.
 ```
 
 
@@ -12140,148 +12126,6 @@ Usage: morpheus users update [username] [options]
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Prints this help
-```
-
-
-### morpheus vault
-
-```
-Usage: morpheus vault [command] [options]
-Commands:
-	get
-	list
-	put
-	remove
-```
-
-#### morpheus vault get
-
-```
-Usage: morpheus vault get [key]
-    -v, --value                      Print only the decrypted value.
-    -j, --json                       JSON Output
-        --yaml                       YAML Output
-        --csv                        CSV Output
-        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
-        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
-        --csv-quotes                 Wrap CSV values with ". Default: false
-        --csv-no-header              Exclude header for CSV Output.
-    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Read a cypher item and display the decrypted value.
-[key] is required. This is the cypher key to read.
-```
-
-#### morpheus vault list
-
-```
-Usage: morpheus vault list [key]
-        --details                    Show more details.
-    -m, --max MAX                    Max Results
-    -o, --offset OFFSET              Offset Results
-    -s, --search PHRASE              Search Phrase
-    -S, --sort ORDER                 Sort Order
-    -D, --desc                       Reverse Sort Order
-    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
-        --yaml                       YAML Output
-        --csv                        CSV Output
-        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
-        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
-        --csv-quotes                 Wrap CSV values with ". Default: false
-        --csv-no-header              Exclude header for CSV Output.
-    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-List cypher keys.
-[key] is optional. This is the cypher key or path to search for.
-```
-
-#### morpheus vault put
-
-```
-Usage: morpheus vault put [key] [value]
-    -v, --value VALUE                Secret value
-    -t, --ttl SECONDS                Time to live, the lease duration before this key expires.
-    -y, --yes                        Auto Confirm
-    -O, --option OPTION              Option in the format -O field="value"
-        --prompt                     Always prompts. Use passed options as the default value.
-    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
-        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
-        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
-        --payload-json JSON          Payload JSON, skip all prompting
-        --payload-yaml YAML          Payload YAML, skip all prompting
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Create or update a cypher key.
-[key] is required. This is the key of the cypher being created or updated.
-[value] is required. This is the new value or value pairs being stored. Supports format foo=bar, 1-N arguments.
-The --payload option can be used instead of passing [value] argument.
-```
-
-#### morpheus vault remove
-
-```
-Usage: morpheus vault remove [key]
-    -y, --yes                        Auto Confirm
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
-
-Delete a cypher.
-[key] is required. This is the key of a cypher.
 ```
 
 

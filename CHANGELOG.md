@@ -10,8 +10,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 **This release has so much!**
 
-
-* New command `vault` for simplified cypher key management. (requires appliance 3.6.1)
+* Updated `cypher` command for simplified cypher key management. (requires appliance 3.6.0-2) The previous command that consumes the old cypher API is still available as the hidden command `old-cypher`. Please update your usage accordingly.
 * Improved `login`. Refresh tokens are now stored with credentials to support refreshing.
 * New command `access-token` that behaves like `whoami -t`
 * New command `access-token refresh`.
