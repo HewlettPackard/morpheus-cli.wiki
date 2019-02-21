@@ -27,12 +27,16 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New option `--curl` for doing a dry run that outputs a curl command that can be copy and pasted.
 * New option `--header` to add extra headers to api requests.
 * New option `--timeout` to use a custom timeout to api requests.
+* note: `--header`, `--curl` and `--timeout` support is limited at the moment. It supported by a few several common commands eg. instances and apps. All will support it soon.
 * Renamed `accounts` to `tenants`. The old command still exists, though it will be deprecated in the future.  Please update your scripts to use `tenants`.
 * Updated `alias` command to improve help output and usability.
 * Updated `--dry-run` output format to improve readability and usability. It  prints DRY RUN right away, before prompting, etc.
 * Updated command `roles get` output to remove deprecated 'Role Instance Limits' settings. Also, moved global settings to details section to improve readability.
 * Updated command `users get` output to remove deprecated 'Instance Limits' settings.
 * New option `--thin` for less bulky headers and tables. At the moment,  support for this is...thin. A few popular commands fully support it eg. `instances`.
+
+### Fixes
+* Fix `groups list` missing support for `--dry-run`
 
 ## 3.6.8
 
