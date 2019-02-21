@@ -159,13 +159,15 @@ Usage: morpheus access-token details
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
-Print your current authentication info.
+Print your current authentication credentials.
 This contains tokens that should be kept secret, be careful.
 ```
 
@@ -179,11 +181,13 @@ Usage: morpheus access-token get
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print your current access token.
 This token should be kept secret. Be careful.
@@ -200,11 +204,15 @@ Usage: morpheus access-token refresh
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+    -j, --json                       JSON Output
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Use your refresh token.
 This will replace your current access and refresh tokens with a new values.
@@ -229,7 +237,7 @@ Commands:
 ```
 Usage: morpheus alias add [name]='[command]'
     -e, --export                     Export this alias to your .morpheus_profile for future use
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Define a new alias.
 [name] is required. This is the alias name. It should be one word.
@@ -254,7 +262,7 @@ Usage: morpheus alias export [alias] [alias2] [alias3]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Export an alias, saving it to your .morpheus_profile for future use
 ```
@@ -274,7 +282,7 @@ Usage: morpheus alias list
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print list of defined aliases.    
 Use the --format option to vary output.
@@ -289,7 +297,7 @@ Usage: morpheus alias remove [alias1] [alias2]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This is how you remove alias definitions from your .morpheus_profile
 ```
@@ -344,7 +352,7 @@ Usage: morpheus apps add [name] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new app.
 [name] is required. This is the name of the new app. It may also be passed as --name or inside your config.
@@ -362,7 +370,7 @@ Usage: morpheus apps add-instance [app] [instance] [tier]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Add an existing instance to an app.
 [app] is required. This is the name or id of an app.
@@ -381,7 +389,7 @@ Usage: morpheus apps apply-security-groups [app] [--clear] [-s]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus apps firewall-disable
@@ -393,7 +401,7 @@ Usage: morpheus apps firewall-disable [app]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus apps firewall-enable
@@ -405,7 +413,7 @@ Usage: morpheus apps firewall-enable [app]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus apps get
@@ -430,10 +438,12 @@ Usage: morpheus apps get [app]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about an app.
 [app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
@@ -466,10 +476,12 @@ Usage: morpheus apps history [app]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List historical processes for a specific app.
 [app] is required. This is the name or id of an app.
@@ -501,10 +513,12 @@ Usage: morpheus apps list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List apps.
 ```
@@ -523,7 +537,7 @@ Usage: morpheus apps logs [app]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List logs for an app.
 [app] is required. This is the name or id of an app.
@@ -545,7 +559,7 @@ Usage: morpheus apps remove [app]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete an app.
 [app] is required. This is the name or id of an app.
@@ -563,7 +577,7 @@ Usage: morpheus apps remove-instance [app] [instance]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Remove an instance from an app.
 [app] is required. This is the name or id of an app.
@@ -584,10 +598,12 @@ Usage: morpheus apps restart [app]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Restart an app.
 [app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
@@ -602,7 +618,7 @@ Usage: morpheus apps security-groups [app]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus apps start
@@ -619,10 +635,12 @@ Usage: morpheus apps start [app]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Start an app.
 [app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
@@ -642,10 +660,12 @@ Usage: morpheus apps stop [app]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Stop an app.
 [app] is required. This is the name or id of an app. Supports 1-N [app] arguments.
@@ -671,7 +691,7 @@ Usage: morpheus apps update [app] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update an app.
 [app] is required. This is the name or id of an app.
@@ -728,7 +748,7 @@ Usage: morpheus archives add [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new archive bucket.
 ```
@@ -744,7 +764,7 @@ Usage: morpheus archives add-file-link [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a public link to a file.
 [bucket:/path] is required. This is the name of the bucket and /path the file or folder to be fetched.
@@ -762,7 +782,7 @@ Usage: morpheus archives download [bucket:/path] [local-file]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Download an archive file or directory.
 [bucket:/path] is required. This is the name of the bucket and /path the file or folder to be downloaded.
@@ -781,7 +801,7 @@ Usage: morpheus archives download-bucket [bucket] [local-file]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Download an entire archive bucket as a .zip file.
 [bucket] is required. This is the name of the bucket.
@@ -800,7 +820,7 @@ Usage: morpheus archives download-link [link-key] [local-file]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Download an archive file link.
 [link-key] is required. This is the secret access key for the archive file link.
@@ -818,7 +838,7 @@ Usage: morpheus archives file [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about an archive file.
 [bucket:/path] is required. This is the name of the bucket and /path the file or folder to be fetched.
@@ -839,7 +859,7 @@ Usage: morpheus archives file-history [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List history log events for an archive file.
 ```
@@ -858,7 +878,7 @@ Usage: morpheus archives file-links [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List links for an archive file.
 ```
@@ -872,7 +892,7 @@ Usage: morpheus archives get [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Display archive bucket details and files. 
 The [bucket] component of the argument is the name or id of an archive bucket.
@@ -893,7 +913,7 @@ Usage: morpheus archives list
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List archive buckets.
 ```
@@ -913,7 +933,7 @@ Usage: morpheus archives list-files [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List files in an archive bucket. 
 Include [/path] to show files under a directory.
@@ -937,7 +957,7 @@ Usage: morpheus archives ls [bucket/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print filenames for a given archive location.
 Pass archive location in the format bucket/path.
@@ -952,7 +972,7 @@ Usage: morpheus archives read [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print the contents of an archive file.
 [bucket:/path] is required. This is the name of the bucket and /path the file or folder to be downloaded.
@@ -970,7 +990,7 @@ Usage: morpheus archives remove [bucket]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus archives remove-file
@@ -984,7 +1004,7 @@ Usage: morpheus archives remove-file [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete an archive file or directory.
 ```
@@ -999,7 +1019,7 @@ Usage: morpheus archives remove-file-link [bucket:/path] [token]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a public link to a file.
 [bucket:/path] is required. This is the name of the bucket and /path the file or folder to be fetched.[token] is required. This is the secret access key that identifies the link.
@@ -1016,7 +1036,7 @@ Usage: morpheus archives remove-file [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete an archive file or directory.
 ```
@@ -1045,7 +1065,7 @@ Usage: morpheus archives update [bucket] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update an existing archive bucket.
 ```
@@ -1062,7 +1082,7 @@ Usage: morpheus archives upload [local-file] [bucket:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Upload a local file or folder to an archive bucket. 
 The first argument [local-file] should be the path of a local file or directory.
@@ -1097,7 +1117,7 @@ Usage: morpheus benchmark exec [command...]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Benchmark a specified command.
 [command] is required. This is the command to execute
@@ -1111,7 +1131,7 @@ Usage: morpheus benchmark off
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Disable global benchmarking. 
 The default state for this setting is off.
@@ -1125,7 +1145,7 @@ Usage: morpheus benchmark off?
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print the value of the global benchmark setting. 
 Exit 0 if off.
@@ -1139,7 +1159,7 @@ Usage: morpheus benchmark on
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Enable global benchmarking. 
 This behaves the same as if you were to add the -B switch to every command.
@@ -1153,7 +1173,7 @@ Usage: morpheus benchmark on?
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print the value of the global benchmark setting. 
 Exit 0 if on.
@@ -1167,7 +1187,7 @@ Usage: morpheus benchmark start [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Start recording a benchmark.
 [name] is required. This is just a name for the routine.
@@ -1183,7 +1203,7 @@ Usage: morpheus benchmark status [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print status of benchmark.
 [name] is optional. This is the name of the benchmark to inspect.
@@ -1200,7 +1220,7 @@ Usage: morpheus benchmark stop [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Stop recording a benchmark.
 [name] is optional. This is the name of the benchmark to stop. 
@@ -1258,10 +1278,12 @@ Usage: morpheus blueprints add [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new blueprint.
 [name] is required. This is the name of the new blueprint.
@@ -1283,10 +1305,12 @@ Usage: morpheus blueprints add-instance [id] [tier] [instance-type]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a blueprint, adding an instance.
 [id] is required. This is the name or id of a blueprint.
@@ -1313,10 +1337,12 @@ Usage: morpheus blueprints add-instance-config [id] [tier] [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a blueprint, adding an instance config.
 [id] is required. This is the name or id of a blueprint.
@@ -1343,10 +1369,12 @@ Usage: morpheus blueprints add-tier [id] [tier]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus blueprints available-tiers
@@ -1361,10 +1389,12 @@ Usage: morpheus blueprints available-tiers
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus blueprints connect-tiers
@@ -1379,10 +1409,12 @@ Usage: morpheus blueprints connect-tiers [id] [Tier1] [Tier2]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus blueprints disconnect-tiers
@@ -1397,10 +1429,12 @@ Usage: morpheus blueprints disconnect-tiers [id] [Tier1] [Tier2]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus blueprints duplicate
@@ -1416,10 +1450,12 @@ Usage: morpheus blueprints duplicate [id] [new name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Duplicate a blueprint.
 [id] is required. This is the name or id of a blueprint.
@@ -1447,10 +1483,12 @@ Usage: morpheus blueprints get [id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a blueprint.
 [id] is required. This is the name or id of a blueprint.
@@ -1481,10 +1519,12 @@ Usage: morpheus blueprints list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List blueprints.
 ```
@@ -1502,10 +1542,12 @@ Usage: morpheus blueprints remove [id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a blueprint.
 [id] is required. This is the name or id of a blueprint.
@@ -1524,10 +1566,12 @@ Usage: morpheus blueprints remove-instance [id] [tier] [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus blueprints remove-instance-config
@@ -1546,10 +1590,12 @@ Usage: morpheus blueprints remove-instance-config [id] [tier] [instance] -g GROU
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a blueprint, removing a specified instance config.
 [id] is required. This is the name or id of a blueprint.
@@ -1571,10 +1617,12 @@ Usage: morpheus blueprints remove-tier [id] [tier]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus blueprints types
@@ -1596,10 +1644,12 @@ Usage: morpheus blueprints types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List blueprint types.
 ```
@@ -1626,10 +1676,12 @@ Usage: morpheus blueprints update [id] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a blueprint.
 [id] is required. This is the name or id of a blueprint.
@@ -1663,10 +1715,12 @@ Usage: morpheus blueprints update-permissions [id] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a blueprint permissions.
 [id] is required. This is the name or id of a blueprint.
@@ -1691,10 +1745,12 @@ Usage: morpheus blueprints update-tier [id] [tier]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus blueprints upload-image
@@ -1710,10 +1766,12 @@ Usage: morpheus blueprints upload-image [id] [file]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Upload an image file to be used as the icon for a blueprint.
 [id] is required. This is the name or id of a blueprint.
@@ -1762,10 +1820,12 @@ Usage: morpheus clouds add [name] --group GROUP --type TYPE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus clouds apply-security-groups
@@ -1782,10 +1842,12 @@ Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus clouds count
@@ -1799,11 +1861,13 @@ Usage: morpheus clouds count [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get the number of clouds.
 ```
@@ -1820,10 +1884,12 @@ Usage: morpheus clouds firewall-disable [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus clouds firewall-enable
@@ -1838,10 +1904,12 @@ Usage: morpheus clouds firewall-enable [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus clouds get
@@ -1863,10 +1931,12 @@ Usage: morpheus clouds get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a cloud.
 [name] is required. This is the name or id of a cloud.
@@ -1899,10 +1969,12 @@ Usage: morpheus clouds list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List clouds.
 ```
@@ -1921,10 +1993,12 @@ Usage: morpheus clouds remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus clouds security-groups
@@ -1939,10 +2013,12 @@ Usage: morpheus clouds security-groups [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus clouds types
@@ -1957,10 +2033,12 @@ Usage: morpheus clouds types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus clouds update
@@ -1982,10 +2060,12 @@ Usage: morpheus clouds update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -2020,10 +2100,12 @@ Usage: morpheus containers action [id list] -a CODE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Execute an action for a container or containers
 ```
@@ -2040,10 +2122,12 @@ Usage: morpheus containers actions [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This outputs the list of the actions available to specified container(s).
 ```
@@ -2062,10 +2146,12 @@ Usage: morpheus containers eject [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus containers exec
@@ -2091,10 +2177,12 @@ Usage: morpheus containers exec [id] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Execute an arbitrary command or script on a container.
 [id] is required. This is the id a container.
@@ -2123,10 +2211,12 @@ Usage: morpheus containers get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus containers restart
@@ -2143,10 +2233,12 @@ Usage: morpheus containers restart [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus containers start
@@ -2163,10 +2255,12 @@ Usage: morpheus containers start [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus containers stop
@@ -2183,10 +2277,12 @@ Usage: morpheus containers stop [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus containers suspend
@@ -2203,10 +2299,12 @@ Usage: morpheus containers suspend [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -2244,11 +2342,11 @@ Usage: morpheus cypher get [key]
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Read a cypher item and display the decrypted value.
 [key] is required. This is the cypher key to read.
@@ -2259,7 +2357,6 @@ Use --ttl to specify a ttl if expecting cypher engine to automatically create th
 
 ```
 Usage: morpheus cypher list [key]
-        --details                    Show more details.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -2282,11 +2379,11 @@ Usage: morpheus cypher list [key]
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List cypher keys.
 [key] is optional. This is the cypher key or path to search for.
@@ -2316,11 +2413,11 @@ Usage: morpheus cypher put [key] [value]
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create or update a cypher key.
 [key] is required. This is the key of the cypher being created or updated.
@@ -2343,11 +2440,11 @@ Usage: morpheus cypher remove [key]
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            A timeout for api requests. Default is usually 30 seconds.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a cypher.
 [key] is required. This is the key of a cypher.
@@ -2384,10 +2481,12 @@ Usage: morpheus datastores get [datastore]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a datastore.
 [datastore] is required. This is the name or id of a datastore.
@@ -2419,10 +2518,12 @@ Usage: morpheus datastores list -c [cloud]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List datastores for a cloud.
 -c [cloud] is required. This is the name or id of the cloud.
@@ -2454,10 +2555,12 @@ Usage: morpheus datastores update [datastore] -c [cloud] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a datastore.
 [datastore] is required. This is the id of a datstore.
@@ -2471,7 +2574,7 @@ Usage: morpheus deploy [environment]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Deploy to an environment using the morpheus.yml file, located in the working directory.
 ```
@@ -2505,10 +2608,12 @@ Usage: morpheus deployments add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus deployments list
@@ -2528,10 +2633,12 @@ Usage: morpheus deployments list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus deployments remove
@@ -2547,10 +2654,12 @@ Usage: morpheus deployments remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus deployments update
@@ -2568,10 +2677,12 @@ Usage: morpheus deployments update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus deployments versions
@@ -2591,10 +2702,12 @@ Usage: morpheus deployments versions [name] versions
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -2606,7 +2719,7 @@ Usage: morpheus edit-profile
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Edit your interactive shell script at /Users/jdickson/.morpheus/.morpheus_profile
 ```
@@ -2620,7 +2733,7 @@ Usage: morpheus edit-rc
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Edit your morpheus initialization script at /Users/jdickson/.morpheus/.morpheusrc
 ```
@@ -2667,11 +2780,13 @@ Usage: morpheus execute-schedules add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new execute schedule.
 [name] is required and can be passed as --name instead.
@@ -2693,11 +2808,13 @@ Usage: morpheus execute-schedules add-hosts [name] [host]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Assign hosts to a execute schedule.
 [name] is required. This is the name or id of a execute schedule.
@@ -2720,11 +2837,13 @@ Usage: morpheus execute-schedules add-instances [name] [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Assign instances to a execute schedule.
 [name] is required. This is the name or id of a execute schedule.
@@ -2752,10 +2871,12 @@ Usage: morpheus execute-schedules get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus execute-schedules list
@@ -2782,10 +2903,12 @@ Usage: morpheus execute-schedules list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus execute-schedules remove
@@ -2799,7 +2922,7 @@ Usage: morpheus execute-schedules remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus execute-schedules remove-hosts
@@ -2818,11 +2941,13 @@ Usage: morpheus execute-schedules remove-hosts [name] [host]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Remove hosts from a execute schedule.
 [name] is required. This is the name or id of a execute schedule.
@@ -2845,11 +2970,13 @@ Usage: morpheus execute-schedules remove-instances [name] [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Remove instances from a execute schedule.
 [name] is required. This is the name or id of a execute schedule.
@@ -2881,11 +3008,13 @@ Usage: morpheus execute-schedules update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a execute schedule.
 [name] is required. This is the name or id of a execute schedule.
@@ -2928,10 +3057,12 @@ Usage: morpheus execution-request execute [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Execute an arbitrary script.
 [server] or [instance] or [container] is required. This is the id of a server, instance or container.
@@ -2958,10 +3089,12 @@ Usage: morpheus execution-request get [uid]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
         --refresh [SECONDS]          Refresh until execution is finished. Default interval is 5 seconds.
 
 Get details about an execution request.
@@ -2998,10 +3131,12 @@ Usage: morpheus file-copy-request download [uid] [file]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Download a file associated with a file copy request.
 [uid] is required. This is the unique id of a file copy request.
@@ -3031,10 +3166,12 @@ Usage: morpheus file-copy-request execute [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Copy a file to a remote host(s).
 [server] or [instance] or [container] is required. This is the id of a server, instance or container.
@@ -3062,10 +3199,12 @@ Usage: morpheus file-copy-request get [uid]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
         --refresh [SECONDS]          Refresh until execution is finished. Default interval is 5 seconds.
 
 Get details about a file copy request.
@@ -3109,10 +3248,12 @@ Usage: morpheus groups add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new group.
 ```
@@ -3129,10 +3270,12 @@ Usage: morpheus groups add-cloud [name] CLOUD
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Add a cloud to a group.
 ```
@@ -3144,28 +3287,40 @@ Usage: morpheus groups current
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
-Prints the name of the current active group
+Print the name of the current active group
 ```
 
 #### morpheus groups get
 
 ```
 Usage: morpheus groups get [name]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
-This outputs details about a specific group.
+Get details about a group.
+[name] is required. This is the name or id of a group. Supports 1-N arguments.
 ```
 
 #### morpheus groups list
@@ -3177,19 +3332,30 @@ Usage: morpheus groups list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
-This outputs a paginated list of groups.
+List groups (sites).
 ```
 
 #### morpheus groups remove
@@ -3205,10 +3371,12 @@ Usage: morpheus groups remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a group.
 ```
@@ -3225,10 +3393,12 @@ Usage: morpheus groups remove-cloud [name] CLOUD
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Remove a cloud from a group.
 ```
@@ -3240,7 +3410,7 @@ Usage: morpheus groups unuse
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This will clear the current active group.
 You will be prompted for a Group during provisioning.
@@ -3264,10 +3434,12 @@ Usage: morpheus groups update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update an existing group.
 ```
@@ -3279,7 +3451,7 @@ Usage: morpheus groups use [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This sets the active group.
 The active group will be auto-selected for use during provisioning.
@@ -3333,10 +3505,12 @@ Usage: morpheus hosts add [cloud] [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts count
@@ -3350,11 +3524,13 @@ Usage: morpheus hosts count [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get the number of hosts.
 ```
@@ -3382,10 +3558,12 @@ Usage: morpheus hosts exec [id] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Execute an arbitrary command or script on a host.
 [id] is required. This is the id a host.
@@ -3413,10 +3591,12 @@ Usage: morpheus hosts get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts list
@@ -3467,10 +3647,12 @@ Usage: morpheus hosts list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List hosts.
 ```
@@ -3492,10 +3674,12 @@ Usage: morpheus hosts logs [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts make-managed
@@ -3514,10 +3698,12 @@ Usage: morpheus hosts make-managed [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts remove
@@ -3539,10 +3725,12 @@ Usage: morpheus hosts remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts resize
@@ -3561,10 +3749,12 @@ Usage: morpheus hosts resize [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts run-workflow
@@ -3587,10 +3777,12 @@ Usage: morpheus hosts run-workflow [name] [workflow] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts server-types
@@ -3604,10 +3796,12 @@ Usage: morpheus hosts server-types [cloud]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts start
@@ -3624,10 +3818,12 @@ Usage: morpheus hosts start [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Start a host.
 [name] is required. This is the name or id of a host. Supports 1-N [name] arguments.
@@ -3652,10 +3848,12 @@ Usage: morpheus hosts stats [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts stop
@@ -3672,10 +3870,12 @@ Usage: morpheus hosts stop [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Stop a host.
 [name] is required. This is the name or id of a host. Supports 1-N [name] arguments.
@@ -3705,10 +3905,12 @@ Usage: morpheus hosts update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus hosts upgrade-agent
@@ -3724,10 +3926,12 @@ Usage: morpheus hosts upgrade-agent [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -3783,7 +3987,7 @@ Usage: morpheus image-builder add [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus image-builder boot-scripts
@@ -3807,7 +4011,7 @@ Usage: morpheus image-builder get [image-build]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus image-builder list
@@ -3824,7 +4028,7 @@ Usage: morpheus image-builder list
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus image-builder list-runs
@@ -3841,7 +4045,7 @@ Usage: morpheus image-builder list-runs [image-build]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Display a list of executions for an image build.
 ```
@@ -3871,7 +4075,7 @@ Usage: morpheus image-builder remove [image-build]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus image-builder run
@@ -3886,7 +4090,7 @@ Usage: morpheus image-builder run [image-build]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus image-builder update
@@ -3925,7 +4129,7 @@ Usage: morpheus image-builder update [image-build] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -3957,10 +4161,12 @@ Usage: morpheus instance-types get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get instance type details.
 [name] is required. This is the name or id of an instance type.
@@ -3991,10 +4197,12 @@ Usage: morpheus instance-types list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
         --category VALUE             Filter by category
         --code VALUE                 Filter by code
         --technology VALUE           Filter by technology
@@ -4066,10 +4274,12 @@ Usage: morpheus instances action [id list] -a CODE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Execute an action for one or many instances.
 ```
@@ -4086,10 +4296,12 @@ Usage: morpheus instances actions [id or name list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This outputs the list of the actions available to specified instance(s).
 ```
@@ -4126,11 +4338,13 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new instance.
 [name] is required. This is the new instance name.
@@ -4152,10 +4366,12 @@ Usage: morpheus instances apply-security-groups [name] [-S] [-c]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances backup
@@ -4171,10 +4387,12 @@ Usage: morpheus instances backup [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances backups
@@ -4189,10 +4407,12 @@ Usage: morpheus instances backups [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances clone
@@ -4211,10 +4431,12 @@ Usage: morpheus instances clone [name] -g GROUP
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances console
@@ -4228,10 +4450,12 @@ Usage: morpheus instances console [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances containers
@@ -4253,10 +4477,12 @@ Usage: morpheus instances containers [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances count
@@ -4270,11 +4496,13 @@ Usage: morpheus instances count [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get the number of instances.
 ```
@@ -4291,10 +4519,12 @@ Usage: morpheus instances delenv [name] VAR
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances eject
@@ -4311,10 +4541,12 @@ Usage: morpheus instances eject [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Eject an instance.
 [name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
@@ -4332,10 +4564,12 @@ Usage: morpheus instances envs [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances exec
@@ -4361,10 +4595,12 @@ Usage: morpheus instances exec [id] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Execute an arbitrary script or command on an instance.
 [id] is required. This is the id or name of an instance.
@@ -4384,10 +4620,12 @@ Usage: morpheus instances firewall-disable [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances firewall-enable
@@ -4403,10 +4641,12 @@ Usage: morpheus instances firewall-enable [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances get
@@ -4419,6 +4659,7 @@ Usage: morpheus instances get [instance]
         --scaling                    Display Instance Scaling Settings
         --refresh [SECONDS]          Refresh until status is running,failed. Default interval is 5 seconds.
         --refresh-until STATUS       Refresh until a specified status is reached.
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -4434,10 +4675,12 @@ Usage: morpheus instances get [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about an instance.
 [instance] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
@@ -4472,10 +4715,12 @@ Usage: morpheus instances history [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List historical processes for a specific instance.
 [instance] is required. This is the name or id of an instance.
@@ -4501,10 +4746,12 @@ Usage: morpheus instances history-details [instance] [process-id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Display history details for a specific process.
 [instance] is required. This is the name or id of an instance.
@@ -4531,10 +4778,12 @@ Usage: morpheus instances history-event [instance] [event-id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Display history details for a specific process event.
 [instance] is required. This is the name or id of an instance.
@@ -4555,10 +4804,12 @@ Usage: morpheus instances import-snapshot [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances list
@@ -4567,7 +4818,7 @@ Usage: morpheus instances import-snapshot [name]
 Usage: morpheus instances list
     -g, --group GROUP                Group Name or ID
     -c, --cloud CLOUD                Cloud Name or ID
-    -H, --host HOST                  Host Name or ID
+        --host HOST                  Host Name or ID
         --created-by USER            Created By User Username or ID
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
@@ -4590,10 +4841,12 @@ Usage: morpheus instances list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List instances.
 ```
@@ -4622,10 +4875,12 @@ Usage: morpheus instances logs [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances remove
@@ -4646,10 +4901,12 @@ Usage: morpheus instances remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances resize
@@ -4667,10 +4924,12 @@ Usage: morpheus instances resize [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances restart
@@ -4688,10 +4947,12 @@ Usage: morpheus instances restart [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Restart an instance.
 [name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
@@ -4712,10 +4973,12 @@ Usage: morpheus instances restart-service [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Restart service on an instance.
 [name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
@@ -4736,10 +4999,12 @@ Usage: morpheus instances run-workflow [name] [workflow] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances scaling
@@ -4761,10 +5026,12 @@ Usage: morpheus instances scaling [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Show scaling threshold information for an instance.
 ```
@@ -4798,10 +5065,12 @@ Usage: morpheus instances scaling-update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update scaling threshold information for an instance.
 ```
@@ -4818,10 +5087,12 @@ Usage: morpheus instances security-groups [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances setenv
@@ -4838,11 +5109,13 @@ Usage: morpheus instances setenv [name] VAR VALUE [-e]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances start
@@ -4859,10 +5132,12 @@ Usage: morpheus instances start [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Start an instance.
 [name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
@@ -4882,10 +5157,12 @@ Usage: morpheus instances start-service [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Start service on an instance.
 [name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
@@ -4910,10 +5187,12 @@ Usage: morpheus instances stats [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances status-check
@@ -4928,10 +5207,12 @@ Usage: morpheus instances status-check [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances stop
@@ -4949,10 +5230,12 @@ Usage: morpheus instances stop [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Stop an instance.
 [instance] is required. This is the name or id of an instance. Supports 1-N [instance] arguments.
@@ -4973,10 +5256,12 @@ Usage: morpheus instances stop-service [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Stop service on an instance.
 [name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
@@ -4997,10 +5282,12 @@ Usage: morpheus instances suspend [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Suspend an instance.
 [name] is required. This is the name or id of an instance. Supports 1-N [name] arguments.
@@ -5033,10 +5320,12 @@ Usage: morpheus instances update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus instances update-notes
@@ -5061,10 +5350,12 @@ Usage: morpheus instances update-notes [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -5102,7 +5393,7 @@ Usage: morpheus key-pairs add [name] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus key-pairs get
@@ -5115,7 +5406,7 @@ Usage: morpheus key-pairs get [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus key-pairs list
@@ -5133,7 +5424,7 @@ Usage: morpheus key-pairs list
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus key-pairs remove
@@ -5148,7 +5439,7 @@ Usage: morpheus key-pairs remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus key-pairs update
@@ -5166,7 +5457,7 @@ Usage: morpheus key-pairs update [name] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -5209,11 +5500,13 @@ Usage: morpheus library-file-templates add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new file template.
 [name] is required and can be passed as --name instead.
@@ -5238,10 +5531,12 @@ Usage: morpheus library-file-templates get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-file-templates list
@@ -5268,10 +5563,12 @@ Usage: morpheus library-file-templates list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-file-templates remove
@@ -5285,7 +5582,7 @@ Usage: morpheus library-file-templates remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-file-templates update
@@ -5313,11 +5610,13 @@ Usage: morpheus library-file-templates update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a file template.
 [name] is required. This is the name or id of a file template.
@@ -5366,10 +5665,12 @@ Usage: morpheus library-instance-types add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new instance type.
 ```
@@ -5393,10 +5694,12 @@ Usage: morpheus library-instance-types get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-instance-types list
@@ -5427,10 +5730,12 @@ Usage: morpheus library-instance-types list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List instance types.
 ```
@@ -5448,10 +5753,12 @@ Usage: morpheus library-instance-types remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete an instance type.
 ```
@@ -5480,10 +5787,12 @@ Usage: morpheus library-instance-types update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update an instance type.
 [name] is required. This is the name or id of a instance type.
@@ -5501,10 +5810,12 @@ Usage: morpheus library-instance-types update-logo [name] [file]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update the logo for an instance type.
 [name] is required. This is the name or id of a instance type.
@@ -5552,10 +5863,12 @@ Usage: morpheus library-layouts add [instance-type]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new layout.
 [instance-type] is required and can be passed as --instance-type instead.
@@ -5580,10 +5893,12 @@ Usage: morpheus library-layouts get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-layouts list
@@ -5615,10 +5930,12 @@ Usage: morpheus library-layouts list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List layouts.
 ```
@@ -5636,10 +5953,12 @@ Usage: morpheus library-layouts remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a layout.
 ```
@@ -5666,10 +5985,12 @@ Usage: morpheus library-layouts update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a layout.
 ```
@@ -5712,10 +6033,12 @@ Usage: morpheus library-node-types add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a node type.
 [name] is required and can be passed as --name instead.
@@ -5740,10 +6063,12 @@ Usage: morpheus library-node-types get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Display node type details.
 [name] is required. This is the name or id of a node type.
@@ -5777,10 +6102,12 @@ Usage: morpheus library-node-types list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List node types.
 ```
@@ -5798,10 +6125,12 @@ Usage: morpheus library-node-types remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a node type.
 ```
@@ -5826,10 +6155,12 @@ Usage: morpheus library-node-types update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a node type.
 ```
@@ -5875,10 +6206,12 @@ Usage: morpheus library-option-lists add [type] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-option-lists get
@@ -5893,10 +6226,12 @@ Usage: morpheus library-option-lists get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This outputs details about a particular Option List.
 ```
@@ -5919,10 +6254,12 @@ Usage: morpheus library-option-lists list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This outputs a list of custom Option List records.
 ```
@@ -5940,10 +6277,12 @@ Usage: morpheus library-option-lists remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-option-lists update
@@ -5973,10 +6312,12 @@ Usage: morpheus library-option-lists update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -6015,10 +6356,12 @@ Usage: morpheus library-option-types add [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-option-types get
@@ -6040,10 +6383,12 @@ Usage: morpheus library-option-types get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-option-types list
@@ -6064,10 +6409,12 @@ Usage: morpheus library-option-types list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List option types.
 ```
@@ -6085,10 +6432,12 @@ Usage: morpheus library-option-types remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-option-types update
@@ -6114,10 +6463,12 @@ Usage: morpheus library-option-types update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -6159,11 +6510,13 @@ Usage: morpheus library-scripts add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new container script.
 [name] is required and can be passed as --name instead.
@@ -6188,10 +6541,12 @@ Usage: morpheus library-scripts get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-scripts list
@@ -6219,10 +6574,12 @@ Usage: morpheus library-scripts list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List container scripts.
 ```
@@ -6238,7 +6595,7 @@ Usage: morpheus library-scripts remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus library-scripts update
@@ -6266,11 +6623,13 @@ Usage: morpheus library-scripts update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a container script.
 [name] is required. This is the name or id of a container script.
@@ -6315,10 +6674,12 @@ Usage: morpheus library-upgrades add [instance-type] [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new upgrade.
 [instance-type] is required.
@@ -6343,10 +6704,12 @@ Usage: morpheus library-upgrades get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about an upgrade.
 [instance-type] is required.
@@ -6379,10 +6742,12 @@ Usage: morpheus library-upgrades list [instance-type]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List upgrades.
 [instance-type] is required.
@@ -6401,10 +6766,12 @@ Usage: morpheus library-upgrades remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a upgrade.
 ```
@@ -6431,10 +6798,12 @@ Usage: morpheus library-upgrades update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a upgrade.
 ```
@@ -6462,10 +6831,12 @@ Usage: morpheus license apply [key]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus license decode
@@ -6480,10 +6851,12 @@ Usage: morpheus license decode [key]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Decode a license key.
 ```
@@ -6500,10 +6873,12 @@ Usage: morpheus license get
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -6536,10 +6911,12 @@ Usage: morpheus load-balancers add [name] -t LB_TYPE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus load-balancers get
@@ -6561,10 +6938,12 @@ Usage: morpheus load-balancers get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus load-balancers list
@@ -6591,10 +6970,12 @@ Usage: morpheus load-balancers list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus load-balancers remove
@@ -6610,10 +6991,12 @@ Usage: morpheus load-balancers remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus load-balancers types
@@ -6628,10 +7011,12 @@ Usage: morpheus load-balancers types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus load-balancers update
@@ -6649,10 +7034,12 @@ Usage: morpheus load-balancers update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -6663,26 +7050,29 @@ Usage: morpheus login [username] [password]
     -u, --username USERNAME          Username
     -p, --password PASSWORD          Password
     -t, --test                       Test credentials only, does not update stored credentials for the appliance.
-    -T, --token ACCESS_TOKEN         Use an existing access token instead of authenticating with a username and password.
+    -T, --token ACCESS_TOKEN         Use an existing access token to login instead of authenticating with a username and password.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
-Login to a remote appliance with username and password or an access token.
-[username] is required and will be prompted for if not given.
-[password] is required and will be prompted for if not given.
-The --token option can be used to login with an existing token instead of [username] and [password].
+Login to a remote appliance with a username and password or an access token.
+[username] is required .
+[password] is required.
 Logging in with username and password will make an authentication api request to obtain an access token.
-If using --token, the whoami api is used to validate the token.
-If successful, the access token will be saved with the active session for the remote appliance, for use with future commands.
-This command will first logout any active session before attempting to login.The --test option allows for authenticating credentials without updating your active session.
+The --token option can be used to login with an existing token instead of username and password.
+Using --token makes a whoami api request to validate the token.
+If successful, the access token will be saved with the active session for the remote appliance.
+This command will first logout any active session before attempting to login.
+The --test option can be used for testing credentials without updating your active session.
 ```
 
 
@@ -6696,11 +7086,13 @@ Usage: morpheus logout
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -6746,11 +7138,13 @@ Usage: morpheus monitor-apps add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new app of monitoring checks.
 [name] is required and can be passed as --name instead.
@@ -6776,10 +7170,12 @@ Usage: morpheus monitor-apps get [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-apps list
@@ -6808,10 +7204,12 @@ Usage: morpheus monitor-apps list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-apps mute
@@ -6834,11 +7232,13 @@ Usage: morpheus monitor-apps mute [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute a monitoring app. This prevents it from creating new incidents.
 [name] is required. This is the name or id of a monitoring app.
@@ -6864,11 +7264,13 @@ Usage: morpheus monitor-apps mute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute all monitoring apps. This prevents the creation of new incidents.
 ```
@@ -6883,7 +7285,7 @@ Usage: morpheus monitor-apps remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-apps unmute
@@ -6902,11 +7304,13 @@ Usage: morpheus monitor-apps unmute [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute a monitoring app.
 [name] is required. This is the name or id of a monitoring app.
@@ -6928,11 +7332,13 @@ Usage: morpheus monitor-apps unmute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute all monitoring apps.
 ```
@@ -6963,11 +7369,13 @@ Usage: morpheus monitor-apps update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a monitoring app.
 [name] is required. This is the name or id of a monitoring app.
@@ -7019,10 +7427,12 @@ Usage: morpheus monitor-checks add [name] -t CODE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List monitoring checks.
 ```
@@ -7046,10 +7456,12 @@ Usage: morpheus monitor-checks get [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-checks history
@@ -7078,10 +7490,12 @@ Usage: morpheus monitor-checks history [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-checks list
@@ -7110,10 +7524,12 @@ Usage: morpheus monitor-checks list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-checks list-types
@@ -7140,10 +7556,12 @@ Usage: morpheus monitor-checks list-types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List monitoring check types.
 ```
@@ -7169,10 +7587,12 @@ Usage: morpheus monitor-checks mute [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute a check. This prevents it from creating new incidents.
 [name] is required. This is the name or id of a check.
@@ -7199,10 +7619,12 @@ Usage: morpheus monitor-checks mute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute all checks. This prevents the creation new incidents.
 ```
@@ -7220,10 +7642,12 @@ Usage: morpheus monitor-checks remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-checks unmute
@@ -7243,10 +7667,12 @@ Usage: morpheus monitor-checks unmute [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute a check.
 [name] is required. This is the name or id of a check.
@@ -7269,10 +7695,12 @@ Usage: morpheus monitor-checks unmute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute all checks.
 ```
@@ -7302,10 +7730,12 @@ Usage: morpheus monitor-checks update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a monitoring check.
 [name] is required. This is the name or id of a check.
@@ -7339,7 +7769,7 @@ Usage: morpheus monitor-contacts add [id]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-contacts get
@@ -7362,10 +7792,12 @@ Usage: morpheus monitor-contacts get [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-contacts list
@@ -7389,7 +7821,7 @@ Usage: morpheus monitor-contacts list
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-contacts remove
@@ -7406,10 +7838,12 @@ Usage: morpheus monitor-contacts remove [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-contacts update
@@ -7426,7 +7860,7 @@ Usage: morpheus monitor-contacts update [id]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -7472,11 +7906,13 @@ Usage: morpheus monitor-groups add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new group of monitoring checks.
 [name] is required and can be passed as --name instead.
@@ -7502,10 +7938,12 @@ Usage: morpheus monitor-groups get [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-groups history
@@ -7534,10 +7972,12 @@ Usage: morpheus monitor-groups history [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-groups list
@@ -7566,10 +8006,12 @@ Usage: morpheus monitor-groups list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-groups mute
@@ -7592,11 +8034,13 @@ Usage: morpheus monitor-groups mute [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute a check group. This prevents it from creating new incidents.
 [name] is required. This is the name or id of a check group.
@@ -7622,11 +8066,13 @@ Usage: morpheus monitor-groups mute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute all check groups. This prevents the creation of new incidents.
 ```
@@ -7641,7 +8087,7 @@ Usage: morpheus monitor-groups remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-groups unmute
@@ -7660,11 +8106,13 @@ Usage: morpheus monitor-groups unmute [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute a check group.
 [name] is required. This is the name or id of a check.
@@ -7686,11 +8134,13 @@ Usage: morpheus monitor-groups unmute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute all check groups.
 ```
@@ -7720,11 +8170,13 @@ Usage: morpheus monitor-groups update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a check group.
 [name] is required. This is the name or id of a check group.
@@ -7764,10 +8216,12 @@ Usage: morpheus monitor-incidents close [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents get
@@ -7791,10 +8245,12 @@ Usage: morpheus monitor-incidents get [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents history
@@ -7823,10 +8279,12 @@ Usage: morpheus monitor-incidents history [id] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents list
@@ -7856,10 +8314,12 @@ Usage: morpheus monitor-incidents list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents mute
@@ -7883,10 +8343,12 @@ Usage: morpheus monitor-incidents mute [id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute an incident.
 [id] is required. This is the id of an incident.
@@ -7913,10 +8375,12 @@ Usage: morpheus monitor-incidents mute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Mute all open incidents.
 ```
@@ -7945,10 +8409,12 @@ Usage: morpheus monitor-incidents notifications [id] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents reopen
@@ -7965,10 +8431,12 @@ Usage: morpheus monitor-incidents reopen [id list]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents stats
@@ -7995,10 +8463,12 @@ Usage: morpheus monitor-incidents stats
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents unmute
@@ -8018,10 +8488,12 @@ Usage: morpheus monitor-incidents unmute [id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute an incident.
 [id] is required. This is the id of an incident.
@@ -8044,10 +8516,12 @@ Usage: morpheus monitor-incidents unmute-all
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Unmute all open incidents.
 ```
@@ -8073,10 +8547,12 @@ Usage: morpheus monitor-incidents update [id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -8123,10 +8599,12 @@ Usage: morpheus network-domains add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new network domain.
 [name] is required and can be passed as --name instead.
@@ -8151,10 +8629,12 @@ Usage: morpheus network-domains get [network-domain]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a network domain.
 [network-domain] is required. This is the name or id of a network domain.
@@ -8184,10 +8664,12 @@ Usage: morpheus network-domains list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List network domains.
 ```
@@ -8207,10 +8689,12 @@ Usage: morpheus network-domains remove [network-domain]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a network domain.
 [network-domain] is required. This is the name or id of a network domain.
@@ -8238,10 +8722,12 @@ Usage: morpheus network-domains update [network-domain] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a network domain.
 [network-domain] is required. This is the id of a network domain.
@@ -8290,10 +8776,12 @@ Usage: morpheus network-groups add --networks [id,id,id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new network group.
 [name] is required and can be passed as --name instead.
@@ -8318,10 +8806,12 @@ Usage: morpheus network-groups get [network-group]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a network group.
 [network-group] is required. This is the name or id of a network group.
@@ -8351,10 +8841,12 @@ Usage: morpheus network-groups list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List network groups.
 ```
@@ -8374,10 +8866,12 @@ Usage: morpheus network-groups remove [network-group]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a network group.
 [network-group] is required. This is the name or id of a network group.
@@ -8412,10 +8906,12 @@ Usage: morpheus network-groups update [network-group] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a network group.
 [network-group] is required. This is the id of a network group.
@@ -8456,10 +8952,12 @@ Usage: morpheus network-pool-servers add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new network pool server.
 [name] is required and can be passed as --name instead.
@@ -8484,10 +8982,12 @@ Usage: morpheus network-pool-servers get [network-pool-server]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a network pool server.
 [network-pool-server] is required. This is the name or id of a network pool server.
@@ -8517,10 +9017,12 @@ Usage: morpheus network-pool-servers list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List network pool servers.
 ```
@@ -8540,10 +9042,12 @@ Usage: morpheus network-pool-servers remove [network-pool-server]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a network pool server.
 [network-pool-server] is required. This is the name or id of a network pool server.
@@ -8570,10 +9074,12 @@ Usage: morpheus network-pool-servers update [network-pool-server] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a network pool server.
 [network-pool-server] is required. This is the id of a network pool server.
@@ -8615,10 +9121,12 @@ Usage: morpheus network-pools add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new network pool.
 [name] is required and can be passed as --name instead.
@@ -8643,10 +9151,12 @@ Usage: morpheus network-pools get [network-pool]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a network pool.
 [network-pool] is required. This is the name or id of a network pool.
@@ -8676,10 +9186,12 @@ Usage: morpheus network-pools list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List network pools.
 ```
@@ -8699,10 +9211,12 @@ Usage: morpheus network-pools remove [network-pool]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a network pool.
 [network-pool] is required. This is the name or id of a network pool.
@@ -8730,10 +9244,12 @@ Usage: morpheus network-pools update [network-pool] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a network pool.
 [network-pool] is required. This is the id of a network pool.
@@ -8782,10 +9298,12 @@ Usage: morpheus network-proxies add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new network proxy.
 [name] is required and can be passed as --name instead.
@@ -8810,10 +9328,12 @@ Usage: morpheus network-proxies get [network-proxy]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a network proxy.
 [network-proxy] is required. This is the name or id of a network proxy.
@@ -8843,10 +9363,12 @@ Usage: morpheus network-proxies list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List network proxies.
 ```
@@ -8866,10 +9388,12 @@ Usage: morpheus network-proxies remove [network-proxy]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a network proxy.
 [network-proxy] is required. This is the name or id of a network proxy.
@@ -8904,10 +9428,12 @@ Usage: morpheus network-proxies update [network-proxy] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a network proxy.
 [network-proxy] is required. This is the id of a network proxy.
@@ -8946,10 +9472,12 @@ Usage: morpheus network-services list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List network services.
 ```
@@ -9007,10 +9535,12 @@ Usage: morpheus networks add -t TYPE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new network.
 [name] is required and can be passed as --name instead.
@@ -9035,10 +9565,12 @@ Usage: morpheus networks get [network]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a network.
 [network] is required. This is the name or id of a network.
@@ -9069,10 +9601,12 @@ Usage: morpheus networks list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List networks.
 ```
@@ -9092,10 +9626,12 @@ Usage: morpheus networks remove [network]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a network.
 [network] is required. This is the name or id of a network.
@@ -9138,10 +9674,12 @@ Usage: morpheus networks update [network] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a network.
 [network] is required. This is the id of a network.
@@ -9152,25 +9690,27 @@ Update a network.
 
 ```
 Usage: morpheus passwd [username] [options]
-        --username USERNAME          Username. Default is your own.
-        --password VALUE             New password
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
-    -P, --prompt                     Always prompts. Use passed options as the default value.
+        --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Change your password or the password of another user.
 [username] is optional. This is the username of the user to update. Default is your own.
@@ -9223,10 +9763,12 @@ Usage: morpheus policies add -t TYPE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new policy.
 [name] is optional and can be passed as --name instead.
@@ -9253,10 +9795,12 @@ Usage: morpheus policies get [policy]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a policy.
 [policy] is required. This is the id of a policy.
@@ -9274,10 +9818,12 @@ Usage: morpheus policies get-type [policy-type]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a policy type.
 [policy-type] is required. This is ID of a policy type.
@@ -9312,10 +9858,12 @@ Usage: morpheus policies list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List policies.
 ```
@@ -9339,10 +9887,12 @@ Usage: morpheus policies list-types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List policy types.
 ```
@@ -9362,10 +9912,12 @@ Usage: morpheus policies remove [policy]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a policy.
 [policy] is required. This is the id of a policy.
@@ -9393,10 +9945,12 @@ Usage: morpheus policies update [policy] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a policy.
 [policy] is required. This is the id of a policy.
@@ -9457,11 +10011,13 @@ Usage: morpheus power-schedules add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new power schedule.
 [name] is required and can be passed as --name instead.
@@ -9483,11 +10039,13 @@ Usage: morpheus power-schedules add-hosts [name] [host]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Assign hosts to a power schedule.
 [name] is required. This is the name or id of a power schedule.
@@ -9510,11 +10068,13 @@ Usage: morpheus power-schedules add-instances [name] [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Assign instances to a power schedule.
 [name] is required. This is the name or id of a power schedule.
@@ -9542,10 +10102,12 @@ Usage: morpheus power-schedules get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus power-schedules list
@@ -9572,10 +10134,12 @@ Usage: morpheus power-schedules list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus power-schedules remove
@@ -9589,7 +10153,7 @@ Usage: morpheus power-schedules remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus power-schedules remove-hosts
@@ -9608,11 +10172,13 @@ Usage: morpheus power-schedules remove-hosts [name] [host]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Remove hosts from a power schedule.
 [name] is required. This is the name or id of a power schedule.
@@ -9635,11 +10201,13 @@ Usage: morpheus power-schedules remove-instances [name] [instance]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Remove instances from a power schedule.
 [name] is required. This is the name or id of a power schedule.
@@ -9684,11 +10252,13 @@ Usage: morpheus power-schedules update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a power schedule.
 [name] is required. This is the name or id of a power schedule.
@@ -9725,10 +10295,12 @@ Usage: morpheus process get [id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Display details for a specific process.
 ```
@@ -9753,10 +10325,12 @@ Usage: morpheus process get-event [event-id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Display details for a specific process event.
 [event-id] is required. This is the id of the process event.
@@ -9793,10 +10367,12 @@ Usage: morpheus process list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List historical processes.
 ```
@@ -9830,10 +10406,12 @@ Usage: morpheus recent-activity
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -9868,7 +10446,7 @@ Usage: morpheus remote add [name] [url]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This will add a new remote appliance to your morpheus client configuration.
 If the new remote is your one and only, --use is automatically applied and 
@@ -9887,7 +10465,7 @@ Usage: morpheus remote check [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This can be used to refresh a remote appliance.
 It makes an api request to the configured appliance url to check the status and version.
@@ -9902,7 +10480,7 @@ Usage: morpheus remote current
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print details about the current remote appliance.The default behavior is the same as 'remote get current'.
 ```
@@ -9922,7 +10500,7 @@ Usage: morpheus remote get [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus remote list
@@ -9941,7 +10519,7 @@ Usage: morpheus remote list
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This outputs a list of the configured remote appliances. It also indicates
 the current appliance. The current appliance is where morpheus will send 
@@ -9957,7 +10535,7 @@ Usage: morpheus remote remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This will delete an appliance from your list.
 ```
@@ -9974,7 +10552,7 @@ Usage: morpheus remote setup
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
 
 This can be used to initialize a new appliance.
@@ -9989,7 +10567,7 @@ Usage: morpheus remote unuse
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This clears the current remote appliance.
 You will need to use an appliance, or pass the --remote option to your commands.
@@ -10007,7 +10585,7 @@ Usage: morpheus remote update [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 This can be used to update remote appliance settings.
 ```
@@ -10020,7 +10598,7 @@ Usage: morpheus remote use [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Make an appliance the current remote appliance.
 This allows you to switch between your different appliances.
@@ -10075,10 +10653,12 @@ Usage: morpheus roles add [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles get
@@ -10106,10 +10686,12 @@ Usage: morpheus roles get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a role.
 [name] is required. This is the name or id of a role.
@@ -10140,10 +10722,12 @@ Usage: morpheus roles list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List roles.
 ```
@@ -10161,10 +10745,12 @@ Usage: morpheus roles remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles update
@@ -10191,10 +10777,12 @@ Usage: morpheus roles update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles update-blueprint-access
@@ -10212,10 +10800,12 @@ Usage: morpheus roles update-blueprint-access [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update role access for an blueprint or all blueprints.
 [name] is required. This is the name or id of a role.
@@ -10239,10 +10829,12 @@ Usage: morpheus roles update-cloud-access [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update role access for a cloud or all clouds.
 [name] is required. This is the name or id of a role.
@@ -10262,10 +10854,12 @@ Usage: morpheus roles update-feature-access [name] [code] [full|read|user|yes|no
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles update-global-blueprint-access
@@ -10280,10 +10874,12 @@ Usage: morpheus roles update-global-blueprint-access [name] [full|custom|none]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles update-global-cloud-access
@@ -10298,10 +10894,12 @@ Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles update-global-group-access
@@ -10316,10 +10914,12 @@ Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles update-global-instance-type-access
@@ -10334,10 +10934,12 @@ Usage: morpheus roles update-global-instance-type-access [name] [full|custom|non
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus roles update-group-access
@@ -10355,10 +10957,12 @@ Usage: morpheus roles update-group-access [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update role access for a group or all groups.
 [name] is required. This is the name or id of a role.
@@ -10382,10 +10986,12 @@ Usage: morpheus roles update-instance-type-access [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update role access for an instance type or all instance types.
 [name] is required. This is the name or id of a role.
@@ -10418,7 +11024,7 @@ Usage: morpheus security-group-rules add-custom-rule SOURCE_CIDR PORT_RANGE PROT
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-group-rules add-instance-rule
@@ -10433,7 +11039,7 @@ Usage: morpheus security-group-rules add_instance_rule SOURCE_CIDR INSTANCE_TYPE
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-group-rules list
@@ -10445,7 +11051,7 @@ Usage: morpheus security-group-rules list [id]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-group-rules remove
@@ -10458,7 +11064,7 @@ Usage: morpheus security-group-rules remove [id] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -10485,7 +11091,7 @@ Usage: morpheus security-groups add [name] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-groups get
@@ -10497,7 +11103,7 @@ Usage: morpheus security-groups get [id]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-groups list
@@ -10525,10 +11131,12 @@ Usage: morpheus security-groups list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-groups remove
@@ -10540,7 +11148,7 @@ Usage: morpheus security-groups remove [id]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-groups unuse
@@ -10551,7 +11159,7 @@ Usage: morpheus security-groups use [id] [--none]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus security-groups use
@@ -10562,7 +11170,7 @@ Usage: morpheus security-groups use [id] [--none]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -10577,7 +11185,7 @@ Usage: morpheus shell
     -C, --nocolor                    Disable ANSI coloring
     -V, --debug                      Print extra output for debugging.
     -B, --benchmark                  Print benchmark time after each command is finished, including shell itself.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -10630,10 +11238,12 @@ Usage: morpheus storage-buckets add
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new storage bucket.
 [name] is required and can be passed as --name instead.
@@ -10650,7 +11260,7 @@ Usage: morpheus storage-buckets download [provider:/path] [local-file]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Download a file or directory.
 [provider:/path] is required. This is the name or id of the provider and /path the file or folder to be downloaded.
@@ -10677,10 +11287,12 @@ Usage: morpheus storage-buckets get [storage-bucket]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a storage bucket.
 [storage-bucket] is required. This is the name or id of a storage bucket.
@@ -10710,10 +11322,12 @@ Usage: morpheus storage-buckets list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List storage buckets.
 ```
@@ -10741,7 +11355,7 @@ Usage: morpheus storage-buckets list-files [provider:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List files in a storage bucket. 
 Include [/path] to show files under a directory.
@@ -10766,7 +11380,7 @@ Usage: morpheus storage-buckets ls [bucket/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print filenames for a given location.
 Pass storage location in the format bucket/path.
@@ -10780,7 +11394,7 @@ Usage: morpheus storage-buckets read [provider:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Print the contents of a storage file.
 [provider:/path] is required. This is the name or id of the provider and /path the file or folder to be downloaded.
@@ -10800,10 +11414,12 @@ Usage: morpheus storage-buckets remove [storage-bucket]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a storage bucket.
 [storage-bucket] is required. This is the name or id of a storage bucket.
@@ -10820,7 +11436,7 @@ Usage: morpheus storage-buckets remove-file [provider:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a storage file or directory.
 ```
@@ -10836,7 +11452,7 @@ Usage: morpheus storage-buckets remove-file [provider:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a storage file or directory.
 ```
@@ -10870,10 +11486,12 @@ Usage: morpheus storage-buckets update [storage-bucket] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a storage bucket.
 [storage-bucket] is required. This is the id of a storage bucket.
@@ -10891,7 +11509,7 @@ Usage: morpheus storage-buckets upload [local-file] [provider:/path]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Upload a local file or folder to a storage bucket. 
 The first argument [local-file] should be the path of a local file or directory.
@@ -10938,10 +11556,12 @@ Usage: morpheus tasks add [name] -t TASK_TYPE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus tasks get
@@ -10963,10 +11583,12 @@ Usage: morpheus tasks get [workflow]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus tasks list
@@ -10995,10 +11617,12 @@ Usage: morpheus tasks list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus tasks remove
@@ -11015,10 +11639,12 @@ Usage: morpheus tasks remove [task]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
     -f, --force                      Force Delete
 ```
 
@@ -11034,10 +11660,12 @@ Usage: morpheus tasks types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus tasks update
@@ -11055,10 +11683,12 @@ Usage: morpheus tasks update [task] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -11094,11 +11724,13 @@ Usage: morpheus tenants add [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus tenants count
@@ -11112,11 +11744,13 @@ Usage: morpheus tenants count [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get the number of tenants.
 ```
@@ -11132,11 +11766,13 @@ Usage: morpheus tenants get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus tenants groups
@@ -11170,11 +11806,13 @@ Usage: morpheus tenants list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List tenants.
 ```
@@ -11191,11 +11829,13 @@ Usage: morpheus tenants remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus tenants update
@@ -11216,11 +11856,13 @@ Usage: morpheus tenants update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -11262,11 +11904,13 @@ Usage: morpheus user-groups add [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new user group.
 [name] is required and can be passed as --name instead.
@@ -11284,11 +11928,13 @@ Usage: morpheus user-groups add-user [name] [user]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Add a user to a user group.
 [name] is required. This is the name or id of a user group.
@@ -11314,10 +11960,12 @@ Usage: morpheus user-groups get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus user-groups list
@@ -11344,10 +11992,12 @@ Usage: morpheus user-groups list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus user-groups remove
@@ -11361,7 +12011,7 @@ Usage: morpheus user-groups remove [name]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus user-groups remove-user
@@ -11376,11 +12026,13 @@ Usage: morpheus user-groups remove-user [name] [user]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Remove a user from a user group.
 [name] is required. This is the name or id of a user group.
@@ -11410,11 +12062,13 @@ Usage: morpheus user-groups update [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a user group.
 [name] is required. This is the name or id of a user group.
@@ -11455,10 +12109,12 @@ Usage: morpheus user-settings clear-access-token [client-id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Clear API access token for a specific client.
 [client-id] is required. This is the id of an api client.
@@ -11484,10 +12140,12 @@ Usage: morpheus user-settings get
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get your user settings.
 ```
@@ -11512,10 +12170,12 @@ Usage: morpheus user-settings list-clients
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List available api clients.
 ```
@@ -11540,10 +12200,12 @@ Usage: morpheus user-settings regenerate-access-token [client-id]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Regenerate API access token for a specific client.
 [client-id] is required. This is the id of an api client.
@@ -11569,10 +12231,12 @@ Usage: morpheus user-settings update [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update your user settings.
 ```
@@ -11590,10 +12254,12 @@ Usage: morpheus user-settings update-avatar [file]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update your avatar profile image.
 [file] is required. This is the local path of a file to upload [png|jpg|svg].
@@ -11609,10 +12275,12 @@ Usage: morpheus user-settings view-avatar
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 View your avatar profile image.
 This opens the avatar image url with a web browser.
@@ -11651,10 +12319,12 @@ Usage: morpheus user-sources activate [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Activate a user source.
 [name] is required. This is the name or id of a user source.
@@ -11687,10 +12357,12 @@ Usage: morpheus user-sources add [account] [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a new user source.
 [account] is required. This is the name or id of an account.
@@ -11711,10 +12383,12 @@ Usage: morpheus user-sources deactivate [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Deactivate a user source.
 [name] is required. This is the name or id of a user source.
@@ -11739,10 +12413,12 @@ Usage: morpheus user-sources get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about an user source.
 [name] is required. This is the name or id of an user source.
@@ -11767,10 +12443,12 @@ Usage: morpheus user-sources get-type [type]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a user source type.
 [type] is required. This is the type identifier.
@@ -11802,10 +12480,12 @@ Usage: morpheus user-sources list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List user sources.
 ```
@@ -11834,10 +12514,12 @@ Usage: morpheus user-sources list-types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List user source types.
 ```
@@ -11855,10 +12537,12 @@ Usage: morpheus user-sources remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Delete a user_source.
 ```
@@ -11883,10 +12567,12 @@ Usage: morpheus user-sources update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a user source.
 [name] is required. This is the name or id of a user source.
@@ -11908,10 +12594,12 @@ Usage: morpheus user-sources update-subdomain [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update subdomain for a user source.
 [name] is required. This is the name or id of a user source.
@@ -11963,7 +12651,7 @@ Usage: morpheus users add [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus users count
@@ -11979,11 +12667,13 @@ Usage: morpheus users count [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get the number of users.
 ```
@@ -12011,10 +12701,12 @@ Usage: morpheus users get [username]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a user.
 [username] is required. This is the username or id of a user.
@@ -12047,10 +12739,12 @@ Usage: morpheus users list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List users.
 ```
@@ -12072,11 +12766,13 @@ Usage: morpheus users passwd [username] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus users remove
@@ -12091,7 +12787,7 @@ Usage: morpheus users remove [username]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus users update
@@ -12125,7 +12821,7 @@ Usage: morpheus users update [username] [options]
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -12137,7 +12833,7 @@ morpheus version
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -12175,10 +12871,12 @@ Usage: morpheus virtual-images add [name] -t TYPE
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Create a virtual image.
 ```
@@ -12199,10 +12897,12 @@ Usage: morpheus virtual-images add-file [name] [filepath]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Upload a virtual image file.
 [name] is required. This is the name or id of a virtual image.
@@ -12229,10 +12929,12 @@ Usage: morpheus virtual-images get [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Get details about a virtual image.
 [name] is required. This is the name or id of a virtual image.
@@ -12267,10 +12969,12 @@ Usage: morpheus virtual-images list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 List virtual images.
 ```
@@ -12288,10 +12992,12 @@ Usage: morpheus virtual-images remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus virtual-images remove-file
@@ -12307,10 +13013,12 @@ Usage: morpheus virtual-images remove-file [name] [filename]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus virtual-images types
@@ -12325,10 +13033,12 @@ Usage: morpheus virtual-images types
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus virtual-images update
@@ -12351,10 +13061,12 @@ Usage: morpheus virtual-images update [name] [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 
 Update a virtual image.
 [name] is required. This is the name or id of a virtual image.
@@ -12375,11 +13087,13 @@ Usage: morpheus whoami [options]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
@@ -12417,10 +13131,12 @@ Usage: morpheus workflows add [name] --tasks taskId:phase,taskId2:phase,taskId3:
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus workflows get
@@ -12442,10 +13158,12 @@ Usage: morpheus workflows get [workflow]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus workflows list
@@ -12473,10 +13191,12 @@ Usage: morpheus workflows list
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus workflows remove
@@ -12493,10 +13213,12 @@ Usage: morpheus workflows remove [name]
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 #### morpheus workflows update
@@ -12521,10 +13243,12 @@ Usage: morpheus workflows update [name] --tasks taskId:phase,taskId2:phase,taskI
     -U, --username USERNAME          Username for authentication.
     -P, --password PASSWORD          Password for authentication.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
-    -h, --help                       Prints this help
+    -h, --help                       Print this help
 ```
 
 
