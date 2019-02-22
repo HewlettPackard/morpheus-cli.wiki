@@ -62,6 +62,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated command `roles get` output to remove deprecated 'Role Instance Limits' settings. Also, moved global settings to details section to improve readability.
 * Updated command `users get` output to remove deprecated 'Instance Limits' settings.
 * New option `--thin` for less bulky headers and tables. At the moment,  support for this is...thin. A few popular commands fully support it eg. `instances`.
+* Changed time format to no longer display the timezone ISO code. This was taking up extra space on some already too-wide tables.  We can add a timezone setting to the cli soon.
 
 ### Fixes
 * Fix `groups list` missing support for `--dry-run`
