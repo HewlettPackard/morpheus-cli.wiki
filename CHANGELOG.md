@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.12
+
+* Improve `history` command to support standard search `-s` and sort `-S` options.
+
+### Fixes
+* Removed extraneous debugging output with `cypher put`.
+
 ## 3.6.11
 
 * Improved `process list`, `process get`, `instances history` and `apps history` by truncating output by default. The new option `--details` can be used to see everything.
