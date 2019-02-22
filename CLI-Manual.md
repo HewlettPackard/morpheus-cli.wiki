@@ -243,7 +243,7 @@ Usage: morpheus alias add [name]='[command]'
 
 Define a new alias.
 [name] is required. This is the alias name. It should be one word.
-[command] is required. This is the full command or or expression wrapped in quotes.
+[command] is required. This is the full command wrapped in quotes.
 Aliases can be exported for future use with the -e option.
 The `alias add` command can be invoked with `alias [name]=[command]`
 
@@ -251,9 +251,6 @@ Examples:
     alias cloud=clouds
     alias ij='instances get -j'
     alias new-hosts='hosts list -S id -D'
-    alias infra='clouds list -m 5; networks list -m 5; hosts list -m 5'
-    alias find-answer='(instances get 42 || instances add) || echo "oh dear..."' -e
-    
 For more information, see https://github.com/gomorpheus/morpheus-cli/wiki/Alias
 ```
 
@@ -469,6 +466,7 @@ Get details about an app.
 Usage: morpheus apps history [app]
         --events                     Display sub processes (events).
         --output                     Display process output.
+        --details                    Display more details. Shows everything, untruncated.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -5055,6 +5053,7 @@ Get details about an instance.
 Usage: morpheus instances history [instance]
         --events                     Display sub processes (events).
         --output                     Display process output.
+        --details                    Display more details. Shows everything, untruncated.
         --process-id ID              Display details about a specfic process only.
         --event-id ID                Display details about a specfic process event only.
     -m, --max MAX                    Max Results
@@ -11048,6 +11047,7 @@ Commands:
 
 ```
 Usage: morpheus process get [id]
+        --details                    Display more details. Shows everything, untruncated.
     -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --yaml                       YAML Output
@@ -11115,6 +11115,8 @@ Display details for a specific process event.
 Usage: morpheus process list
         --events                     Display sub processes (events).
         --output                     Display process output.
+        --details                    Display all details. Includes sub processes, output and error data is not truncated.
+        --app ID                     Limit results to specific app(s).
         --instance ID                Limit results to specific instance(s).
         --container ID               Limit results to specific container(s).
         --host ID                    Limit results to specific host(s).
