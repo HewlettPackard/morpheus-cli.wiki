@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.10
+
+### Enhancements
+* Finished adding support for `--curl`, `--timeout` and `--header` to all commands that should have it.
+* Removed default 30 second timeout for `POST` and `PUT` api requests. Only `GET` requests will use the default 30 second timeout.  The new option `--timeout`  gives users a workaround as well.
+
+### Fixes
+* Fixed `whoami --dry-run` causing error.
+
+### Deprecations
+* Removed command `app-templates`. This has been deprecated and hidden since it was replaced with `blueprints`.
+
 ## 3.6.9
 
 ### Enhancements

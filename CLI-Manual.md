@@ -207,6 +207,8 @@ Usage: morpheus access-token refresh
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -j, --json                       JSON Output
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
@@ -348,6 +350,8 @@ Usage: morpheus apps add [name] [options]
     -j, --json                       JSON Output
         --yaml                       YAML Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -367,6 +371,8 @@ Usage: morpheus apps add-instance [app] [instance] [tier]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -386,6 +392,8 @@ Usage: morpheus apps apply-security-groups [app] [--clear] [-s]
     -s, --secgroups SECGROUPS        Apply the specified comma separated security group ids
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -398,6 +406,8 @@ Usage: morpheus apps apply-security-groups [app] [--clear] [-s]
 Usage: morpheus apps firewall-disable [app]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -410,6 +420,8 @@ Usage: morpheus apps firewall-disable [app]
 Usage: morpheus apps firewall-enable [app]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -432,6 +444,8 @@ Usage: morpheus apps get [app]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
         --out FILE                   Write standard output to a file instead of the terminal.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -470,6 +484,8 @@ Usage: morpheus apps history [app]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -507,6 +523,8 @@ Usage: morpheus apps list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -534,6 +552,8 @@ Usage: morpheus apps logs [app]
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -554,6 +574,8 @@ Usage: morpheus apps remove [app]
     -f, --force                      Force Delete
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
@@ -574,6 +596,8 @@ Usage: morpheus apps remove-instance [app] [instance]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -591,6 +615,8 @@ Usage: morpheus apps restart [app]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -615,6 +641,8 @@ Restart an app.
 Usage: morpheus apps security-groups [app]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -628,6 +656,8 @@ Usage: morpheus apps start [app]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -653,6 +683,8 @@ Usage: morpheus apps stop [app]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -688,6 +720,8 @@ Usage: morpheus apps update [app] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -744,6 +778,8 @@ Usage: morpheus archives add [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -760,6 +796,8 @@ Usage: morpheus archives add-file-link [bucket:/path]
     -e, --expire SECONDS             The time to live for this link. The default is 1200 (20 minutes). A value less than 1 means never expire.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -778,6 +816,8 @@ Usage: morpheus archives download [bucket:/path] [local-file]
         --mkdir                      Create missing directories for [local-file] if they do not exist.
     -p, --public                     Use Public Download URL instead of Private. The file must be in a public archives.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -797,6 +837,8 @@ Usage: morpheus archives download-bucket [bucket] [local-file]
     -f, --force                      Overwrite existing [local-file] if it exists.
     -p, --mkdir                      Create missing directories for [local-file] if they do not exist.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -816,6 +858,8 @@ Usage: morpheus archives download-link [link-key] [local-file]
     -f, --force                      Overwrite existing [local-file] if it exists.
     -p, --mkdir                      Create missing directories for [local-file] if they do not exist.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -835,6 +879,8 @@ Usage: morpheus archives file [bucket:/path]
     -H, --all-history                Display all history instead of only 10.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -856,6 +902,8 @@ Usage: morpheus archives file-history [bucket:/path]
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -875,6 +923,8 @@ Usage: morpheus archives file-links [bucket:/path]
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -889,6 +939,8 @@ List links for an archive file.
 Usage: morpheus archives get [bucket:/path]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -910,6 +962,8 @@ Usage: morpheus archives list
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -930,6 +984,8 @@ Usage: morpheus archives list-files [bucket:/path]
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -954,6 +1010,8 @@ Usage: morpheus archives ls [bucket/path]
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -969,6 +1027,8 @@ Pass archive location in the format bucket/path.
 Usage: morpheus archives read [bucket:/path]
     -y, --yes                        Auto Confirm
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -987,6 +1047,8 @@ Usage: morpheus archives remove [bucket]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -1001,6 +1063,8 @@ Usage: morpheus archives remove-file [bucket:/path]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -1015,6 +1079,8 @@ Delete an archive file or directory.
 Usage: morpheus archives remove-file-link [bucket:/path] [token]
     -y, --yes                        Auto Confirm
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -1033,6 +1099,8 @@ Usage: morpheus archives remove-file [bucket:/path]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -1061,6 +1129,8 @@ Usage: morpheus archives update [bucket] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -1079,6 +1149,8 @@ Usage: morpheus archives upload [local-file] [bucket:/path]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -1271,6 +1343,8 @@ Usage: morpheus blueprints add [name] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -1299,6 +1373,8 @@ Usage: morpheus blueprints add-instance [id] [tier] [instance-type]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1331,6 +1407,8 @@ Usage: morpheus blueprints add-instance-config [id] [tier] [instance]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1363,6 +1441,8 @@ Usage: morpheus blueprints add-tier [id] [tier]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1383,6 +1463,8 @@ Usage: morpheus blueprints add-tier [id] [tier]
 Usage: morpheus blueprints available-tiers
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1403,6 +1485,8 @@ Usage: morpheus blueprints available-tiers
 Usage: morpheus blueprints connect-tiers [id] [Tier1] [Tier2]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1423,6 +1507,8 @@ Usage: morpheus blueprints connect-tiers [id] [Tier1] [Tier2]
 Usage: morpheus blueprints disconnect-tiers [id] [Tier1] [Tier2]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1444,6 +1530,8 @@ Usage: morpheus blueprints duplicate [id] [new name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1477,6 +1565,8 @@ Usage: morpheus blueprints get [id]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
         --out FILE                   Write standard output to a file instead of the terminal.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1513,6 +1603,8 @@ Usage: morpheus blueprints list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1536,6 +1628,8 @@ Usage: morpheus blueprints remove [id]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1560,6 +1654,8 @@ Usage: morpheus blueprints remove-instance [id] [tier] [instance]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1584,6 +1680,8 @@ Usage: morpheus blueprints remove-instance-config [id] [tier] [instance] -g GROU
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1611,6 +1709,8 @@ Usage: morpheus blueprints remove-tier [id] [tier]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1638,6 +1738,8 @@ Usage: morpheus blueprints types
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1669,6 +1771,8 @@ Usage: morpheus blueprints update [id] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -1708,6 +1812,8 @@ Usage: morpheus blueprints update-permissions [id] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -1739,6 +1845,8 @@ Usage: morpheus blueprints update-tier [id] [tier]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1759,6 +1867,8 @@ Usage: morpheus blueprints update-tier [id] [tier]
 Usage: morpheus blueprints upload-image [id] [file]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -1814,6 +1924,8 @@ Usage: morpheus clouds add [name] --group GROUP --type TYPE
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1836,6 +1948,8 @@ Usage: morpheus clouds apply-security-groups [name] [-s] [--clear]
     -s, --secgroups SECGROUPS        Apply the specified comma separated security group ids
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1864,6 +1978,8 @@ Usage: morpheus clouds count [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -1878,6 +1994,8 @@ Get the number of clouds.
 Usage: morpheus clouds firewall-disable [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1898,6 +2016,8 @@ Usage: morpheus clouds firewall-disable [name]
 Usage: morpheus clouds firewall-enable [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1925,6 +2045,8 @@ Usage: morpheus clouds get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1963,6 +2085,8 @@ Usage: morpheus clouds list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -1987,6 +2111,8 @@ Usage: morpheus clouds remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2007,6 +2133,8 @@ Usage: morpheus clouds remove [name]
 Usage: morpheus clouds security-groups [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2027,6 +2155,8 @@ Usage: morpheus clouds security-groups [name]
 Usage: morpheus clouds types
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2054,6 +2184,8 @@ Usage: morpheus clouds update [name] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2093,6 +2225,8 @@ Usage: morpheus containers action [id list] -a CODE
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2116,6 +2250,8 @@ Execute an action for a container or containers
 Usage: morpheus containers actions [id list]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2139,6 +2275,8 @@ Usage: morpheus containers eject [id list]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2170,6 +2308,8 @@ Usage: morpheus containers exec [id] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2205,6 +2345,8 @@ Usage: morpheus containers get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2226,6 +2368,8 @@ Usage: morpheus containers restart [id list]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2248,6 +2392,8 @@ Usage: morpheus containers start [id list]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2270,6 +2416,8 @@ Usage: morpheus containers stop [id list]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2292,6 +2440,8 @@ Usage: morpheus containers suspend [id list]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2334,6 +2484,8 @@ Usage: morpheus cypher get [key]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2372,6 +2524,8 @@ Usage: morpheus cypher list [key]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2405,6 +2559,8 @@ Usage: morpheus cypher put [key] [value]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2432,6 +2588,8 @@ Usage: morpheus cypher remove [key]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -2475,6 +2633,8 @@ Usage: morpheus datastores get [datastore]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2512,6 +2672,8 @@ Usage: morpheus datastores list -c [cloud]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2549,6 +2711,8 @@ Usage: morpheus datastores update [datastore] -c [cloud] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2571,6 +2735,17 @@ Update a datastore.
 
 ```
 Usage: morpheus deploy [environment]
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -2602,6 +2777,8 @@ Usage: morpheus deployments add [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2627,6 +2804,8 @@ Usage: morpheus deployments list
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2648,6 +2827,8 @@ Usage: morpheus deployments remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2671,6 +2852,8 @@ Usage: morpheus deployments update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2696,6 +2879,8 @@ Usage: morpheus deployments versions [name] versions
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2774,6 +2959,8 @@ Usage: morpheus execute-schedules add [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2802,6 +2989,8 @@ Usage: morpheus execute-schedules add-hosts [name] [host]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2831,6 +3020,8 @@ Usage: morpheus execute-schedules add-instances [name] [instance]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2865,6 +3056,8 @@ Usage: morpheus execute-schedules get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2897,6 +3090,8 @@ Usage: morpheus execute-schedules list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2917,6 +3112,8 @@ Usage: morpheus execute-schedules list
 Usage: morpheus execute-schedules remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
@@ -2935,6 +3132,8 @@ Usage: morpheus execute-schedules remove-hosts [name] [host]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -2964,6 +3163,8 @@ Usage: morpheus execute-schedules remove-instances [name] [instance]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3002,6 +3203,8 @@ Usage: morpheus execute-schedules update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3050,6 +3253,8 @@ Usage: morpheus execution-request execute [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3083,6 +3288,8 @@ Usage: morpheus execution-request get [uid]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3124,6 +3331,8 @@ Usage: morpheus file-copy-request download [uid] [file]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3159,6 +3368,8 @@ Usage: morpheus file-copy-request execute [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3193,6 +3404,8 @@ Usage: morpheus file-copy-request get [uid]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3242,6 +3455,8 @@ Usage: morpheus groups add [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3264,6 +3479,8 @@ Create a new group.
 Usage: morpheus groups add-cloud [name] CLOUD
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3306,6 +3523,8 @@ Usage: morpheus groups get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3342,6 +3561,8 @@ Usage: morpheus groups list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3364,6 +3585,8 @@ List groups (sites).
 Usage: morpheus groups remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -y, --yes                        Auto Confirm
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3387,6 +3610,8 @@ Delete a group.
 Usage: morpheus groups remove-cloud [name] CLOUD
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3428,6 +3653,8 @@ Usage: morpheus groups update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3498,6 +3725,8 @@ Usage: morpheus hosts add [cloud] [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3527,6 +3756,8 @@ Usage: morpheus hosts count [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -3551,6 +3782,8 @@ Usage: morpheus hosts exec [id] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3585,6 +3818,8 @@ Usage: morpheus hosts get [name]
         --yaml                       YAML Output
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3641,6 +3876,8 @@ Usage: morpheus hosts list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3668,6 +3905,8 @@ Usage: morpheus hosts logs [name]
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3691,6 +3930,8 @@ Usage: morpheus hosts make-managed [name]
         --serverOs VALUE             OS Type (optional)
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3718,6 +3959,8 @@ Usage: morpheus hosts remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3742,6 +3985,8 @@ Usage: morpheus hosts resize [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3770,6 +4015,8 @@ Usage: morpheus hosts run-workflow [name] [workflow] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3812,6 +4059,8 @@ Usage: morpheus hosts start [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3842,6 +4091,8 @@ Usage: morpheus hosts stats [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3864,6 +4115,8 @@ Usage: morpheus hosts stop [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3899,6 +4152,8 @@ Usage: morpheus hosts update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -3919,6 +4174,8 @@ Usage: morpheus hosts update [name]
 Usage: morpheus hosts upgrade-agent [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -3975,7 +4232,7 @@ Usage: morpheus image-builder add [options]
         --conversionFormats VALUE    Conversion Formats ie. ovf, qcow2, vhd
         --keepResults VALUE          Keep only the most recent builds. Older executions will be deleted along with their associated Virtual Images. The value 0 disables this functionality.
     -O, --option OPTION              Option in the format -O field="value"
-    -P, --prompt                     Always prompts. Use passed options as the default value.
+        --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
         --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
@@ -3983,6 +4240,16 @@ Usage: morpheus image-builder add [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -4008,6 +4275,16 @@ Commands:
 Usage: morpheus image-builder get [image-build]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -4025,6 +4302,16 @@ Usage: morpheus image-builder list
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -4042,6 +4329,16 @@ Usage: morpheus image-builder list-runs [image-build]
     -D, --desc                       Reverse Sort Order
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -4072,6 +4369,16 @@ Usage: morpheus image-builder remove [image-build]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -4087,6 +4394,16 @@ Usage: morpheus image-builder run [image-build]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -4117,7 +4434,7 @@ Usage: morpheus image-builder update [image-build] [options]
         --conversionFormats VALUE    Conversion Formats ie. ovf, qcow2, vhd
         --keepResults VALUE          Keep only the most recent builds. Older executions will be deleted along with their associated Virtual Images. The value 0 disables this functionality.
     -O, --option OPTION              Option in the format -O field="value"
-    -P, --prompt                     Always prompts. Use passed options as the default value.
+        --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
         --payload FILE               Payload from a local JSON or YAML file, skip all prompting
         --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
@@ -4125,6 +4442,16 @@ Usage: morpheus image-builder update [image-build] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -4155,6 +4482,8 @@ Usage: morpheus instance-types get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4191,6 +4520,8 @@ Usage: morpheus instance-types list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4267,6 +4598,8 @@ Usage: morpheus instances action [id list] -a CODE
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -4290,6 +4623,8 @@ Execute an action for one or many instances.
 Usage: morpheus instances actions [id or name list]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4332,6 +4667,8 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4359,6 +4696,8 @@ Usage: morpheus instances apply-security-groups [name] [-S] [-c]
     -c, --clear                      Clear all security groups
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -4381,6 +4720,8 @@ Usage: morpheus instances backup [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4401,6 +4742,8 @@ Usage: morpheus instances backup [name]
 Usage: morpheus instances backups [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4425,6 +4768,8 @@ Usage: morpheus instances clone [name] -g GROUP
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4471,6 +4816,8 @@ Usage: morpheus instances containers [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4499,6 +4846,8 @@ Usage: morpheus instances count [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -4513,6 +4862,8 @@ Get the number of instances.
 Usage: morpheus instances delenv [name] VAR
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4535,6 +4886,8 @@ Usage: morpheus instances eject [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4558,6 +4911,8 @@ Eject an instance.
 Usage: morpheus instances envs [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4588,6 +4943,8 @@ Usage: morpheus instances exec [id] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -4613,6 +4970,8 @@ Execute an arbitrary script or command on an instance.
 Usage: morpheus instances firewall-disable [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -4634,6 +4993,8 @@ Usage: morpheus instances firewall-disable [name]
 Usage: morpheus instances firewall-enable [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -4669,6 +5030,8 @@ Usage: morpheus instances get [instance]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4709,6 +5072,8 @@ Usage: morpheus instances history [instance]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4740,6 +5105,8 @@ Usage: morpheus instances history-details [instance] [process-id]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4772,6 +5139,8 @@ Usage: morpheus instances history-event [instance] [event-id]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4798,6 +5167,8 @@ Usage: morpheus instances import-snapshot [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4835,6 +5206,8 @@ Usage: morpheus instances list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4869,6 +5242,8 @@ Usage: morpheus instances logs [name]
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4894,6 +5269,8 @@ Usage: morpheus instances remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -4918,6 +5295,8 @@ Usage: morpheus instances resize [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4941,6 +5320,8 @@ Usage: morpheus instances restart [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4967,6 +5348,8 @@ Usage: morpheus instances restart-service [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -4993,6 +5376,8 @@ Usage: morpheus instances run-workflow [name] [workflow] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5020,6 +5405,8 @@ Usage: morpheus instances scaling [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5059,6 +5446,8 @@ Usage: morpheus instances scaling-update [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5081,6 +5470,8 @@ Update scaling threshold information for an instance.
 Usage: morpheus instances security-groups [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5103,6 +5494,8 @@ Usage: morpheus instances setenv [name] VAR VALUE [-e]
     -M                               Masked
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5126,6 +5519,8 @@ Usage: morpheus instances start [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5151,6 +5546,8 @@ Usage: morpheus instances start-service [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5181,6 +5578,8 @@ Usage: morpheus instances stats [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5224,6 +5623,8 @@ Usage: morpheus instances stop [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5250,6 +5651,8 @@ Usage: morpheus instances stop-service [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5276,6 +5679,8 @@ Usage: morpheus instances suspend [name]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5314,6 +5719,8 @@ Usage: morpheus instances update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5344,6 +5751,8 @@ Usage: morpheus instances update-notes [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5386,10 +5795,20 @@ Usage: morpheus key-pairs add [name] [options]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
-    -P, --prompt                     Always prompts. Use passed options as the default value.
+        --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -5402,7 +5821,26 @@ Usage: morpheus key-pairs add [name] [options]
 Usage: morpheus key-pairs get [name]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -5420,7 +5858,26 @@ Usage: morpheus key-pairs list
     -s, --search PHRASE              Search Phrase
     -S, --sort ORDER                 Sort Order
     -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -5436,6 +5893,16 @@ Usage: morpheus key-pairs remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -5450,10 +5917,20 @@ Usage: morpheus key-pairs update [name] [options]
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
     -O, --option OPTION              Option in the format -O field="value"
-    -P, --prompt                     Always prompts. Use passed options as the default value.
+        --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -5494,6 +5971,8 @@ Usage: morpheus library-file-templates add [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5525,6 +6004,8 @@ Usage: morpheus library-file-templates get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5557,6 +6038,8 @@ Usage: morpheus library-file-templates list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5577,6 +6060,8 @@ Usage: morpheus library-file-templates list
 Usage: morpheus library-file-templates remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
@@ -5604,6 +6089,8 @@ Usage: morpheus library-file-templates update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5659,6 +6146,8 @@ Usage: morpheus library-instance-types add
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5688,6 +6177,8 @@ Usage: morpheus library-instance-types get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5724,6 +6215,8 @@ Usage: morpheus library-instance-types list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5747,6 +6240,8 @@ Usage: morpheus library-instance-types remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5781,6 +6276,8 @@ Usage: morpheus library-instance-types update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5804,6 +6301,8 @@ Update an instance type.
 Usage: morpheus library-instance-types update-logo [name] [file]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5857,6 +6356,8 @@ Usage: morpheus library-layouts add [instance-type]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5887,6 +6388,8 @@ Usage: morpheus library-layouts get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5924,6 +6427,8 @@ Usage: morpheus library-layouts list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5947,6 +6452,8 @@ Usage: morpheus library-layouts remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -5979,6 +6486,8 @@ Usage: morpheus library-layouts update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6027,6 +6536,8 @@ Usage: morpheus library-node-types add
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6057,6 +6568,8 @@ Usage: morpheus library-node-types get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6096,6 +6609,8 @@ Usage: morpheus library-node-types list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6119,6 +6634,8 @@ Usage: morpheus library-node-types remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6149,6 +6666,8 @@ Usage: morpheus library-node-types update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6200,6 +6719,8 @@ Usage: morpheus library-option-lists add [type] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6220,6 +6741,8 @@ Usage: morpheus library-option-lists add [type] [options]
 Usage: morpheus library-option-lists get [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6247,6 +6770,8 @@ Usage: morpheus library-option-lists list
     -D, --desc                       Reverse Sort Order
     -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -j, --json                       JSON Output
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -6271,6 +6796,8 @@ Usage: morpheus library-option-lists remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6306,6 +6833,8 @@ Usage: morpheus library-option-lists update [name] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6350,6 +6879,8 @@ Usage: morpheus library-option-types add [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6377,6 +6908,8 @@ Usage: morpheus library-option-types get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6402,6 +6935,8 @@ Usage: morpheus library-option-types list
     -D, --desc                       Reverse Sort Order
     -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -j, --json                       JSON Output
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -6426,6 +6961,8 @@ Usage: morpheus library-option-types remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6457,6 +6994,8 @@ Usage: morpheus library-option-types update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6504,6 +7043,8 @@ Usage: morpheus library-scripts add [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6535,6 +7076,8 @@ Usage: morpheus library-scripts get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6568,6 +7111,8 @@ Usage: morpheus library-scripts list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6590,6 +7135,8 @@ List container scripts.
 Usage: morpheus library-scripts remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
@@ -6617,6 +7164,8 @@ Usage: morpheus library-scripts update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6668,6 +7217,8 @@ Usage: morpheus library-upgrades add [instance-type] [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6698,6 +7249,8 @@ Usage: morpheus library-upgrades get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6736,6 +7289,8 @@ Usage: morpheus library-upgrades list [instance-type]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6760,6 +7315,8 @@ Usage: morpheus library-upgrades remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6792,6 +7349,8 @@ Usage: morpheus library-upgrades update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6825,6 +7384,8 @@ Commands:
 Usage: morpheus license apply [key]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6845,6 +7406,8 @@ Usage: morpheus license apply [key]
 Usage: morpheus license decode [key]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6867,6 +7430,8 @@ Decode a license key.
 Usage: morpheus license get
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6905,6 +7470,8 @@ Usage: morpheus load-balancers add [name] -t LB_TYPE
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6932,6 +7499,8 @@ Usage: morpheus load-balancers get [name]
         --yaml                       YAML Output
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6964,6 +7533,8 @@ Usage: morpheus load-balancers list
         --yaml                       YAML Output
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -6985,6 +7556,8 @@ Usage: morpheus load-balancers remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7005,6 +7578,8 @@ Usage: morpheus load-balancers remove [name]
 Usage: morpheus load-balancers types
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7028,6 +7603,8 @@ Usage: morpheus load-balancers update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7053,6 +7630,8 @@ Usage: morpheus login [username] [password]
     -T, --token ACCESS_TOKEN         Use an existing access token to login instead of authenticating with a username and password.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
@@ -7132,6 +7711,8 @@ Usage: morpheus monitor-apps add [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7164,6 +7745,8 @@ Usage: morpheus monitor-apps get [id list]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7198,6 +7781,8 @@ Usage: morpheus monitor-apps list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7226,6 +7811,8 @@ Usage: morpheus monitor-apps mute [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7258,6 +7845,8 @@ Usage: morpheus monitor-apps mute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7281,6 +7870,8 @@ Mute all monitoring apps. This prevents the creation of new incidents.
 Usage: morpheus monitor-apps remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -7298,6 +7889,8 @@ Usage: morpheus monitor-apps unmute [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7326,6 +7919,8 @@ Usage: morpheus monitor-apps unmute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7363,6 +7958,8 @@ Usage: morpheus monitor-apps update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7420,6 +8017,8 @@ Usage: morpheus monitor-checks add [name] -t CODE
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -7450,6 +8049,8 @@ Usage: morpheus monitor-checks get [id list]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7484,6 +8085,8 @@ Usage: morpheus monitor-checks history [name] [options]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7518,6 +8121,8 @@ Usage: morpheus monitor-checks list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7550,6 +8155,8 @@ Usage: morpheus monitor-checks list-types
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7580,6 +8187,8 @@ Usage: morpheus monitor-checks mute [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -7612,6 +8221,8 @@ Usage: morpheus monitor-checks mute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -7635,6 +8246,8 @@ Mute all checks. This prevents the creation new incidents.
 Usage: morpheus monitor-checks remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -7660,6 +8273,8 @@ Usage: morpheus monitor-checks unmute [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -7688,6 +8303,8 @@ Usage: morpheus monitor-checks unmute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -7723,6 +8340,8 @@ Usage: morpheus monitor-checks update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -7765,6 +8384,8 @@ Usage: morpheus monitor-contacts add [id]
         --slackHook STRING           Contact slack hook
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -7786,6 +8407,8 @@ Usage: morpheus monitor-contacts get [id list]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7818,6 +8441,8 @@ Usage: morpheus monitor-contacts list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -7832,6 +8457,8 @@ Usage: morpheus monitor-contacts remove [id list]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7856,6 +8483,8 @@ Usage: morpheus monitor-contacts update [id]
         --slackHook STRING           Contact slack hook
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -7900,6 +8529,8 @@ Usage: morpheus monitor-groups add [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7932,6 +8563,8 @@ Usage: morpheus monitor-groups get [id list]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -7966,6 +8599,8 @@ Usage: morpheus monitor-groups history [name] [options]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8000,6 +8635,8 @@ Usage: morpheus monitor-groups list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8028,6 +8665,8 @@ Usage: morpheus monitor-groups mute [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8060,6 +8699,8 @@ Usage: morpheus monitor-groups mute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8083,6 +8724,8 @@ Mute all check groups. This prevents the creation of new incidents.
 Usage: morpheus monitor-groups remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -8100,6 +8743,8 @@ Usage: morpheus monitor-groups unmute [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8128,6 +8773,8 @@ Usage: morpheus monitor-groups unmute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8164,6 +8811,8 @@ Usage: morpheus monitor-groups update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8210,6 +8859,8 @@ Usage: morpheus monitor-incidents close [id list]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8239,6 +8890,8 @@ Usage: morpheus monitor-incidents get [id list]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8273,6 +8926,8 @@ Usage: morpheus monitor-incidents history [id] [options]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8308,6 +8963,8 @@ Usage: morpheus monitor-incidents list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8336,6 +8993,8 @@ Usage: morpheus monitor-incidents mute [id]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8368,6 +9027,8 @@ Usage: morpheus monitor-incidents mute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8403,6 +9064,8 @@ Usage: morpheus monitor-incidents notifications [id] [options]
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8425,6 +9088,8 @@ Usage: morpheus monitor-incidents reopen [id list]
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8457,6 +9122,8 @@ Usage: morpheus monitor-incidents stats
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8481,6 +9148,8 @@ Usage: morpheus monitor-incidents unmute [id]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8509,6 +9178,8 @@ Usage: morpheus monitor-incidents unmute-all
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8540,6 +9211,8 @@ Usage: morpheus monitor-incidents update [id]
         --inUptime BOOL              Set 'In Availability'
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8592,6 +9265,8 @@ Usage: morpheus network-domains add
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8623,6 +9298,8 @@ Usage: morpheus network-domains get [network-domain]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8658,6 +9335,8 @@ Usage: morpheus network-domains list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8683,6 +9362,8 @@ Usage: morpheus network-domains remove [network-domain]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8716,6 +9397,8 @@ Usage: morpheus network-domains update [network-domain] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8769,6 +9452,8 @@ Usage: morpheus network-groups add --networks [id,id,id]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8800,6 +9485,8 @@ Usage: morpheus network-groups get [network-group]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8835,6 +9522,8 @@ Usage: morpheus network-groups list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8860,6 +9549,8 @@ Usage: morpheus network-groups remove [network-group]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8900,6 +9591,8 @@ Usage: morpheus network-groups update [network-group] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -8945,6 +9638,8 @@ Usage: morpheus network-pool-servers add
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -8976,6 +9671,8 @@ Usage: morpheus network-pool-servers get [network-pool-server]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9011,6 +9708,8 @@ Usage: morpheus network-pool-servers list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9036,6 +9735,8 @@ Usage: morpheus network-pool-servers remove [network-pool-server]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9068,6 +9769,8 @@ Usage: morpheus network-pool-servers update [network-pool-server] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9114,6 +9817,8 @@ Usage: morpheus network-pools add
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -9145,6 +9850,8 @@ Usage: morpheus network-pools get [network-pool]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9180,6 +9887,8 @@ Usage: morpheus network-pools list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9205,6 +9914,8 @@ Usage: morpheus network-pools remove [network-pool]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9238,6 +9949,8 @@ Usage: morpheus network-pools update [network-pool] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9291,6 +10004,8 @@ Usage: morpheus network-proxies add
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -9322,6 +10037,8 @@ Usage: morpheus network-proxies get [network-proxy]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9357,6 +10074,8 @@ Usage: morpheus network-proxies list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9382,6 +10101,8 @@ Usage: morpheus network-proxies remove [network-proxy]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9422,6 +10143,8 @@ Usage: morpheus network-proxies update [network-proxy] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9466,6 +10189,8 @@ Usage: morpheus network-services list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9528,6 +10253,8 @@ Usage: morpheus networks add -t TYPE
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -9559,6 +10286,8 @@ Usage: morpheus networks get [network]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9595,6 +10324,8 @@ Usage: morpheus networks list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9620,6 +10351,8 @@ Usage: morpheus networks remove [network]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9668,6 +10401,8 @@ Usage: morpheus networks update [network] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9697,6 +10432,8 @@ Usage: morpheus passwd [username] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9756,6 +10493,8 @@ Usage: morpheus policies add -t TYPE
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -9789,6 +10528,8 @@ Usage: morpheus policies get [policy]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9812,6 +10553,8 @@ Get details about a policy.
 Usage: morpheus policies get-type [policy-type]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9852,6 +10595,8 @@ Usage: morpheus policies list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9881,6 +10626,8 @@ Usage: morpheus policies list-types
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9906,6 +10653,8 @@ Usage: morpheus policies remove [policy]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -9939,6 +10688,8 @@ Usage: morpheus policies update [policy] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10005,6 +10756,8 @@ Usage: morpheus power-schedules add [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10033,6 +10786,8 @@ Usage: morpheus power-schedules add-hosts [name] [host]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10062,6 +10817,8 @@ Usage: morpheus power-schedules add-instances [name] [instance]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10096,6 +10853,8 @@ Usage: morpheus power-schedules get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10128,6 +10887,8 @@ Usage: morpheus power-schedules list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10148,6 +10909,8 @@ Usage: morpheus power-schedules list
 Usage: morpheus power-schedules remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
@@ -10166,6 +10929,8 @@ Usage: morpheus power-schedules remove-hosts [name] [host]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10195,6 +10960,8 @@ Usage: morpheus power-schedules remove-instances [name] [instance]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10246,6 +11013,8 @@ Usage: morpheus power-schedules update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10289,6 +11058,8 @@ Usage: morpheus process get [id]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10319,6 +11090,8 @@ Usage: morpheus process get-event [event-id]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10361,6 +11134,8 @@ Usage: morpheus process list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10400,6 +11175,8 @@ Usage: morpheus recent-activity
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10549,6 +11326,8 @@ Usage: morpheus remote setup
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -10647,6 +11426,8 @@ Usage: morpheus roles add [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10680,6 +11461,8 @@ Usage: morpheus roles get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10716,6 +11499,8 @@ Usage: morpheus roles list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10739,6 +11524,8 @@ Usage: morpheus roles remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10771,6 +11558,8 @@ Usage: morpheus roles update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10794,6 +11583,8 @@ Usage: morpheus roles update-blueprint-access [name]
         --access VALUE               Access value [full|read|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10823,6 +11614,8 @@ Usage: morpheus roles update-cloud-access [name]
     -g, --group GROUP                Group to find cloud in
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10848,6 +11641,8 @@ Update role access for a cloud or all clouds.
 Usage: morpheus roles update-feature-access [name] [code] [full|read|user|yes|no|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10868,6 +11663,8 @@ Usage: morpheus roles update-feature-access [name] [code] [full|read|user|yes|no
 Usage: morpheus roles update-global-blueprint-access [name] [full|custom|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10888,6 +11685,8 @@ Usage: morpheus roles update-global-blueprint-access [name] [full|custom|none]
 Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10908,6 +11707,8 @@ Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
 Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10928,6 +11729,8 @@ Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom
 Usage: morpheus roles update-global-instance-type-access [name] [full|custom|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10951,6 +11754,8 @@ Usage: morpheus roles update-group-access [name]
         --access VALUE               Access value [full|read|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -10980,6 +11785,8 @@ Usage: morpheus roles update-instance-type-access [name]
         --access VALUE               Access value [full|read|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11021,6 +11828,16 @@ Usage: morpheus security-group-rules add-custom-rule SOURCE_CIDR PORT_RANGE PROT
     -s, --secgroup SECGROUP          Security Group ID (Use will use security as set with 'security-groups use id'
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11036,6 +11853,16 @@ Usage: morpheus security-group-rules add_instance_rule SOURCE_CIDR INSTANCE_TYPE
     -s, --secgroup secgroup          Security Group ID (Use will use security as set with 'security-groups use id'
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11048,6 +11875,16 @@ Usage: morpheus security-group-rules add_instance_rule SOURCE_CIDR INSTANCE_TYPE
 Usage: morpheus security-group-rules list [id]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11061,6 +11898,16 @@ Usage: morpheus security-group-rules remove [id] [options]
     -s, --secgroup secgroup          Security Group ID (Use will use security as set with 'security-groups use id'
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11088,6 +11935,8 @@ Usage: morpheus security-groups add [name] [options]
         --description Description    Description of the security group
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11100,6 +11949,8 @@ Usage: morpheus security-groups add [name] [options]
 Usage: morpheus security-groups get [id]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11125,6 +11976,8 @@ Usage: morpheus security-groups list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11145,6 +11998,8 @@ Usage: morpheus security-groups list
 Usage: morpheus security-groups remove [id]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11231,6 +12086,8 @@ Usage: morpheus storage-buckets add
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -11256,6 +12113,8 @@ Usage: morpheus storage-buckets download [provider:/path] [local-file]
     -f, --force                      Overwrite existing [local-file] if it exists.
     -p, --mkdir                      Create missing directories for [local-file] if they do not exist.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
@@ -11281,6 +12140,8 @@ Usage: morpheus storage-buckets get [storage-bucket]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11316,6 +12177,8 @@ Usage: morpheus storage-buckets list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11352,6 +12215,8 @@ Usage: morpheus storage-buckets list-files [provider:/path]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11377,6 +12242,8 @@ Usage: morpheus storage-buckets ls [bucket/path]
     -j, --json                       JSON Output
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11391,6 +12258,8 @@ Pass storage location in the format bucket/path.
 ```
 Usage: morpheus storage-buckets read [provider:/path]
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11408,6 +12277,8 @@ Usage: morpheus storage-buckets remove [storage-bucket]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11433,6 +12304,8 @@ Usage: morpheus storage-buckets remove-file [provider:/path]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11449,6 +12322,8 @@ Usage: morpheus storage-buckets remove-file [provider:/path]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11480,6 +12355,8 @@ Usage: morpheus storage-buckets update [storage-bucket] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11506,6 +12383,8 @@ Usage: morpheus storage-buckets upload [local-file] [provider:/path]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11549,6 +12428,8 @@ Usage: morpheus tasks add [name] -t TASK_TYPE
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -11577,6 +12458,8 @@ Usage: morpheus tasks get [workflow]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11611,6 +12494,8 @@ Usage: morpheus tasks list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11632,6 +12517,8 @@ Usage: morpheus tasks remove [task]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -11654,6 +12541,8 @@ Usage: morpheus tasks remove [task]
 Usage: morpheus tasks types
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11677,6 +12566,8 @@ Usage: morpheus tasks update [task] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11727,6 +12618,8 @@ Usage: morpheus tenants add [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11747,6 +12640,8 @@ Usage: morpheus tenants count [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11769,6 +12664,8 @@ Usage: morpheus tenants get [name]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11809,12 +12706,14 @@ Usage: morpheus tenants list
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Print this help
 
-List tenants.
+List tenants (accounts).
 ```
 
 #### morpheus tenants remove
@@ -11832,6 +12731,8 @@ Usage: morpheus tenants remove [name]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11859,6 +12760,8 @@ Usage: morpheus tenants update [name] [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11898,6 +12801,8 @@ Usage: morpheus user-groups add [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11922,6 +12827,8 @@ Create a new user group.
 Usage: morpheus user-groups add-user [name] [user]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11954,6 +12861,8 @@ Usage: morpheus user-groups get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -11986,6 +12895,8 @@ Usage: morpheus user-groups list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12006,6 +12917,8 @@ Usage: morpheus user-groups list
 Usage: morpheus user-groups remove [name]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -y, --yes                        Auto Confirm
     -C, --nocolor                    Disable ANSI coloring
@@ -12020,6 +12933,8 @@ Usage: morpheus user-groups remove [name]
 Usage: morpheus user-groups remove-user [name] [user]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12056,6 +12971,8 @@ Usage: morpheus user-groups update [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12102,6 +13019,8 @@ Usage: morpheus user-settings clear-access-token [client-id]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -12134,6 +13053,8 @@ Usage: morpheus user-settings get
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12164,6 +13085,8 @@ Usage: morpheus user-settings list-clients
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12193,6 +13116,8 @@ Usage: morpheus user-settings regenerate-access-token [client-id]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -12224,6 +13149,8 @@ Usage: morpheus user-settings update [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -12247,6 +13174,8 @@ Update your user settings.
 Usage: morpheus user-settings update-avatar [file]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -12313,6 +13242,8 @@ Usage: morpheus user-sources activate [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12351,6 +13282,8 @@ Usage: morpheus user-sources add [account] [name]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12377,6 +13310,8 @@ Usage: morpheus user-sources deactivate [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12407,6 +13342,8 @@ Usage: morpheus user-sources get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12437,6 +13374,8 @@ Usage: morpheus user-sources get-type [type]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12474,6 +13413,8 @@ Usage: morpheus user-sources list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12508,6 +13449,8 @@ Usage: morpheus user-sources list-types
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12531,6 +13474,8 @@ Usage: morpheus user-sources remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12561,6 +13506,8 @@ Usage: morpheus user-sources update [name] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12588,6 +13535,8 @@ Usage: morpheus user-sources update-subdomain [name]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12648,6 +13597,8 @@ Usage: morpheus users add [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -12670,6 +13621,8 @@ Usage: morpheus users count [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -12695,6 +13648,8 @@ Usage: morpheus users get [username]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12733,6 +13688,8 @@ Usage: morpheus users list
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12760,6 +13717,8 @@ Usage: morpheus users passwd [username] [options]
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12784,6 +13743,8 @@ Usage: morpheus users remove [username]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -12818,6 +13779,8 @@ Usage: morpheus users update [username] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -12865,6 +13828,8 @@ Usage: morpheus virtual-images add [name] -t TYPE
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12890,6 +13855,8 @@ Usage: morpheus virtual-images add-file [name] [filepath]
         --gzip                       Compress uploaded file
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -12923,6 +13890,8 @@ Usage: morpheus virtual-images get [name]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12963,6 +13932,8 @@ Usage: morpheus virtual-images list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -12986,6 +13957,8 @@ Usage: morpheus virtual-images remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13007,6 +13980,8 @@ Usage: morpheus virtual-images remove-file [name] [filename]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13027,6 +14002,8 @@ Usage: morpheus virtual-images remove-file [name] [filename]
 Usage: morpheus virtual-images types
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13055,6 +14032,8 @@ Usage: morpheus virtual-images update [name] [options]
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13090,6 +14069,9 @@ Usage: morpheus whoami [options]
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -13124,6 +14106,8 @@ Usage: morpheus workflows add [name] --tasks taskId:phase,taskId2:phase,taskId3:
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -13152,6 +14136,8 @@ Usage: morpheus workflows get [workflow]
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13185,6 +14171,8 @@ Usage: morpheus workflows list
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13206,6 +14194,8 @@ Usage: morpheus workflows remove [name]
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
@@ -13236,6 +14226,8 @@ Usage: morpheus workflows update [name] --tasks taskId:phase,taskId2:phase,taskI
         --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
