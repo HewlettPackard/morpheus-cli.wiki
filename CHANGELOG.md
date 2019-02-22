@@ -4,6 +4,22 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.11
+
+* Improved `process list`, `process get`, `instances history` and `apps history` by truncating output by default. The new option `--details` can be used to see everything.
+* New option `process list --app` for filtering by app(s).
+
+### Fixes
+* Fixed `cypher put` so that it skips the 'overwrite' confirmation prompt if the key does not exist already. It makes a list request beforehand to check if the key exists.
+* Fix `apps security-groups-apply` causing Unexpected Error
+* Fixed issue `history` command itself being logged consecutive times in the command history list.
+* Fixed `man -gq` not being quiet
+* Fixed a few help docs.
+
+
+### Enhancements
+* Fixed versioning to match current morpheus appliance version: `3.6.1`. Hopefully this avoid some confusion.
+
 ## 3.6.10
 
 ### Enhancements
