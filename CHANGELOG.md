@@ -6,10 +6,13 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 3.6.12
 
-* Improve `history` command to support standard search `-s` and sort `-S` options.
+### Enhancments
+* Improved `history` command to support standard search `-s` and sort `-S` options.
+* Changed `debug` command to work the same as `debug on`. The same goes for `coloring`.
 
 ### Fixes
 * Removed extraneous debugging output with `cypher put`.
+* Changed `cypher put` to put `ttl` in the query params and not the JSON payload.
 
 ## 3.6.11
 
