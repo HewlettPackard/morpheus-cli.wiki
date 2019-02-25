@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.13
+
+### Enhancments
+* Improved table display by preventing table wrapping. Only the columns that fit the terminal width will be displayed. This is enabled by default. If you want to see columns that are hidden because of terminal width, you can use `--all-fields` or `--fields x,y,z` option.
+* Removed the *table_print* gem as a dependency.
+* Changed usage of `tenants groups list -a [account]` to `tenants groups list [tenant]`.
+* Improved `history` command. All prior commands are viewable now, instead of only the last 1000. History recording is now supported on Windows.
+
+### Fixes
+* Fixed `history` on Windows only displaying commands from current shell session.
+* Fixed `clouds types` error.
+
 ## 3.6.12
 
 ### Enhancments

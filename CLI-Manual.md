@@ -12677,7 +12677,7 @@ Usage: morpheus tenants get [name]
 #### morpheus tenants groups
 
 ```
-Usage: morpheus account groups [command] [options]
+Usage: morpheus tenants groups [command] [options]
 Commands:
 	add
 	add-cloud
