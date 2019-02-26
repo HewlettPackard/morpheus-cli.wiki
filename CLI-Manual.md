@@ -506,6 +506,7 @@ List historical processes for a specific app.
 ```
 Usage: morpheus apps list
         --created-by USER            Created By User Username or ID
+        --details                    Display more details: memory and storage usage used / max values.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -3859,6 +3860,7 @@ Usage: morpheus hosts list
         --noagent
                                      Show only Servers with No agent
         --created-by USER            Created By User Username or ID
+        --details                    Display more details: memory and storage usage used / max values.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -5053,7 +5055,7 @@ Get details about an instance.
 Usage: morpheus instances history [instance]
         --events                     Display sub processes (events).
         --output                     Display process output.
-        --details                    Display more details. Shows everything, untruncated.
+        --details                    Display more details: memory and storage usage used / max values.
         --process-id ID              Display details about a specfic process only.
         --event-id ID                Display details about a specfic process event only.
     -m, --max MAX                    Max Results
@@ -5190,6 +5192,7 @@ Usage: morpheus instances list
     -c, --cloud CLOUD                Cloud Name or ID
         --host HOST                  Host Name or ID
         --created-by USER            Created By User Username or ID
+        --details                    Display more details: memory and storage usage used / max values.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -12745,6 +12748,7 @@ Usage: morpheus tenants remove [name]
 
 ```
 Usage: morpheus tenants update [name] [options]
+        --active [on|off]            Can be used to disable a network
         --name VALUE                 Name
         --description VALUE          Description (optional)
         --role VALUE                 Base Role (optional)

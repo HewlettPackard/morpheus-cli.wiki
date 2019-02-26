@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.14
+
+### Enhancments
+* New options `instances list --details` to Display more details: memory and storage usage used / max values. `apps` and `hosts` have this option too.
+* New option `tenants update --active [on|off]`
+
+### Fixes
+* Fixed `tenants update -O` not working. 
+ 
 ## 3.6.13
 
 ### Enhancments
