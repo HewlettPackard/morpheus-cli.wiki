@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.15
+
+### Fixes
+* Fixed `groups use` causing unexpected error. This error was NOT seen when inside a morpheus shell, and likely impacted other commands too.
+
 ## 3.6.14
 
 ### Enhancments
