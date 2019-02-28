@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.18
+
+### Fixes
+* Fixed `history` command some more.
+
+## 3.6.17
+
+### Fixes
+* Fixed `history` command behavior.
+
 ## 3.6.16
 
 ### Fixes
