@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.19
+
+### Enhancements
+* Updated `instances list` to display a `CREATED BY` column.
+
 ## 3.6.18
 
 ### Fixes
