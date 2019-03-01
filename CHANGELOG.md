@@ -119,7 +119,6 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New command `access-token refresh`.
 * Updated `whoami` to 
 * New command `login --test` for testing credentials without updating the your session.
-* New command `login --test` for testing credentials without updating the your session.
 * New command `passwd` for changing passwords.
 * New command `benchmark` to run adhoc benchmark tests for a command or series of commands. Also provides [on|off] commands to control the global benchmarking flag while in a shell.
 * New option `-B` or `--benchmark` to print output about how long it took to run a command and the exit status.
