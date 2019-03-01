@@ -4,6 +4,24 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.21
+
+### Enhancements
+* New command `apps count`
+* Added options to `instances count` and `hosts count`
+* New command `hosts types` to list all server types via API.  *Required appliance version 3.6.2* 
+
+### Deprecations
+* Removed command `hosts server-types [cloud]`. This has been replaced with `hosts types -c [cloud]`.
+
+### Fixes
+* Fixed issue with `apps list` having an extra newline in the output.
+
+## 3.6.20
+
+### Fixes
+* Fixed issue with `apps add --validate` not displaying some errors, such as 'name: must be unique'.
+
 ## 3.6.19
 
 ### Enhancements
