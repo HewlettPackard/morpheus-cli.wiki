@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.22
+
+### Enhancements
+* Updated `alias` to allow [command] to be an expression.
+* New option `morpheus -e` to execute an expression. This works just like `morpheus shell -e`.
+* New option `benchmark exec -n` to run many iterations and print the average duration.
+
+### Fixes
+* Fixed issue with some commands exiting 0 when an error occurs.
+* Fixed issue with `apps add` where JSON errors were not rendered nicely.
+* Fixed issue with `hosts get ID` making a redundant api request.
+
 ## 3.6.21
 
 ### Enhancements
