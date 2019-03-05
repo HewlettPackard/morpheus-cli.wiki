@@ -128,11 +128,12 @@ Commands:
 	whoami
 	workflows
 Options:
-    -v, --version                    Print the version.
+    -e, --exec EXPRESSION            Execute the command(s) expression. This is an alternative to passing [command] [options]
         --noprofile                  Do not read and execute the personal initialization script .morpheus_profile
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
+    -v, --version                    Print the version.
     -h, --help                       Print this help
 
 For more information, see https://github.com/gomorpheus/morpheus-cli/wiki
@@ -1210,6 +1211,7 @@ Commands:
 
 ```
 Usage: morpheus benchmark exec [command...]
+    -n, --iterations NUMBER          Number of iterations to run. The default is 1.
         --name NAME                  Name for the benchmark. Default is the command itself.
     -q, --quiet                      No Output, do not print to stdout
     -C, --nocolor                    Disable ANSI coloring
@@ -12141,7 +12143,7 @@ Usage: morpheus security-groups use [id] [--none]
 
 ```
 Usage: morpheus shell
-    -e, --exec COMMAND               Execute the provided morpheus commands and exit.
+    -e, --exec EXPRESSION            Execute the command(s) expression and exit.
         --norc                       Do not read and execute the personal initialization script .morpheusrc
     -I, --insecure                   Allow for insecure HTTPS communication i.e. bad SSL certificate
     -Z, --incognito                  Incognito mode. Use a temporary shell. Remotes are loaded without without saved credentials or history logging.
