@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.23
+
+### Fixes
+* Fixed issue with `instances add` for Nutanix clouds not prompting for Datastore for volumes.
+* Fixed issue with `instances add --layout` causing HTTP 500 error
+
 ## 3.6.22
 
 ### Enhancements
