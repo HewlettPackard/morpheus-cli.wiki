@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.24
+
+### Fixes
+* Fixed issue `curl --insecure` option having the typo 'inescure'.
+* Fixed issue `curl` copy + paste + enter not working, due to trailing ansi reset character suffix.
+
 ## 3.6.23
 
 ### Fixes
