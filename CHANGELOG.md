@@ -8,7 +8,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Fixes
 * Fixed issue with `curl --insecure` option having the typo 'inescure'.
-* Fixed issue with `curl` copy + paste + enter not working, due to trailing ansi reset character.
+* Fixed issue with `--curl` option output, copy + paste + enter not working, due to trailing ansi reset character.
 
 ## 3.6.23
 
