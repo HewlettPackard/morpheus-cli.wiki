@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.26
+
+### Fixes
+* Fixed issue with `apps add --blueprint` prompting for values that are already set in the config.
+* Fixed issue with `apps add --blueprint -N` erroring with message about 'rootVolume.storageType' being required.
+* Fixed issue with `apps add -N` erroring with message about 'Version' being required.
+
 ## 3.6.24
 
 ### Fixes
