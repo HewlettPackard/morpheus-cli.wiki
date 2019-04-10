@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.27
+
+### Fixes
+* Fixed issue with `library-node-types add` error generating 'Sorry, no options were found for provision type' for some types.
+
 ## 3.6.26
 
 ### Fixes
