@@ -10343,6 +10343,10 @@ Usage: morpheus networks add -t TYPE
         --pool ID                    Network Pool
         --dhcp-server [on|off]       DHCP Server
         --allow-ip-override [on|off] Allow IP Override
+        --domain VALUE               Network Domain ID
+        --scan [on|off]              Scan Network
+        --proxy-bypass [on|off]      Bypass Proxy for Appliance URL
+        --no-proxy LIST              No Proxy Addresses
         --group-access-all [on|off]  Toggle Access for all groups.
         --group-access LIST          Group Access, comma separated list of group IDs.
         --group-defaults LIST        Group Default Selection, comma separated list of group IDs
@@ -10491,6 +10495,10 @@ Usage: morpheus networks update [network] [options]
         --pool ID                    Network Pool
         --dhcp-server [on|off]       DHCP Server
         --allow-ip-override [on|off] Allow IP Override
+        --domain VALUE               Network Domain ID
+        --scan [on|off]              Scan Network
+        --proxy-bypass [on|off]      Bypass Proxy for Appliance URL
+        --no-proxy LIST              No Proxy Addresses
         --group-access-all [on|off]  Toggle Access for all groups.
         --group-access LIST          Group Access, comma separated list of group IDs.
         --group-defaults LIST        Group Default Selection, comma separated list of group IDs

@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.28
+
+### Enhancements
+* Updated `networks add` to have prompts for Network Domain and Proxy input fields
+
 ## 3.6.27
 
 ### Fixes
