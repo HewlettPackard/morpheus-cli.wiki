@@ -7,7 +7,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 3.6.28
 
 ### Enhancements
-* Updated `networks add` to have prompts for Network Domain and Proxy input fields
+* Updated `networks add` to have options for Network Domain and Proxy settings.
 
 ## 3.6.27
 
