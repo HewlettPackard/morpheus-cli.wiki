@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.29
+
+### Enhancements
+* New command `resource-pools`
+* New command `resource-folders`
+* Updates to command `security-groups`
+
+### Fixes
+* Fixed issue with `instances add`  requiring Resource Pool when there are none available.
+
 ## 3.6.28
 
 ### Enhancements
