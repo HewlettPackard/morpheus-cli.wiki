@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.30
+
+### Fixes
+* Fixed error seen with `instances resize` 
+
 ## 3.6.29
 
 ### Enhancements
@@ -11,11 +16,12 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New command `resource-folders`
 * Updates to command `security-groups` for rule and location management.
 
+### Fixes
+* Fixed issue with `instances add`  requiring Resource Pool when there are none available.
+
 ### Deprecations
 * Deprecated `security-group-rules`, replaced by `security-groups get|add-rule|remove-rule`
 
-### Fixes
-* Fixed issue with `instances add`  requiring Resource Pool when there are none available.
 
 ## 3.6.28
 
