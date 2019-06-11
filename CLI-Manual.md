@@ -10791,7 +10791,7 @@ Usage: morpheus policies add -t TYPE
     -g, --group GROUP                Group Name or ID, for scoping the policy to a group.
     -c, --cloud CLOUD                Cloud Name or ID, for scoping the policy to a cloud
     -u, --user USER                  Username or ID, for scoping the policy to a user
-        --role ROLE                  Role Authority or ID, for scoping the policy to a user
+        --role ROLE                  Role Authority or ID, for scoping the policy to a role
         --each-user [on|off]         Apply individually to each user in role, for use with policy scoped by role.
     -t, --type ID                    Policy Type Name or ID
         --name VALUE                 Name for this policy
