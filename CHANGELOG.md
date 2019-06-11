@@ -9,7 +9,10 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * New command `resource-pools`
 * New command `resource-folders`
-* Updates to command `security-groups`
+* Updates to command `security-groups` for rule and location management.
+
+### Deprecations
+* Deprecated `security-group-rules`, replaced by `security-groups get|add-rule|remove-rule`
 
 ### Fixes
 * Fixed issue with `instances add`  requiring Resource Pool when there are none available.
