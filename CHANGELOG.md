@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.31
+
+### Fixes
+* Fixed error seen with `instances resize` again
+
 ## 3.6.30
 
 ### Fixes
