@@ -4,6 +4,24 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.32
+
+### Enhancements
+* New command `reports`
+* New option `instances add --environment`
+* New option `networks list -c [cloud]`
+* Improved `instances clone` prompting
+
+### Fixes
+* Fixed issue with `instances scaling`
+* Fixed issue with `recent-activity` data parameters
+* Fix issue with `library-node-types update` specifying atleast one option error with -O
+* Fixed issue with `remote list` name column not being wide enough.
+* Fixed `tenants` commands missing support for `--dry-run`, etc
+
+### Deprecations
+* Deprecated `instances firewall-enable and firewall-disable` which have been recently deprecated in the api.
+
 ## 3.6.31
 
 ### Fixes

@@ -314,8 +314,6 @@ Commands:
 	add-instance
 	apply-security-groups
 	count
-	firewall-disable
-	firewall-enable
 	get
 	history
 	list
@@ -425,34 +423,6 @@ Usage: morpheus apps count [options]
     -h, --help                       Print this help
 
 Get the number of apps.
-```
-
-#### morpheus apps firewall-disable
-
-```
-Usage: morpheus apps firewall-disable [app]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Print this help
-```
-
-#### morpheus apps firewall-enable
-
-```
-Usage: morpheus apps firewall-enable [app]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Print this help
 ```
 
 #### morpheus apps get
@@ -2087,8 +2057,6 @@ Commands:
 	add
 	apply-security-groups
 	count
-	firewall-disable
-	firewall-enable
 	get
 	list
 	remove
@@ -2176,50 +2144,6 @@ Usage: morpheus clouds count [options]
     -h, --help                       Print this help
 
 Get the number of clouds.
-```
-
-#### morpheus clouds firewall-disable
-
-```
-Usage: morpheus clouds firewall-disable [name]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Print this help
-```
-
-#### morpheus clouds firewall-enable
-
-```
-Usage: morpheus clouds firewall-enable [name]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Print this help
 ```
 
 #### morpheus clouds get
@@ -4816,8 +4740,6 @@ Commands:
 	eject
 	envs
 	exec
-	firewall-disable
-	firewall-enable
 	get
 	history
 	history-details
@@ -4905,6 +4827,7 @@ Usage: morpheus instances add [name] -c CLOUD -t TYPE
     -t, --type CODE                  Instance Type
         --name NAME                  Instance Name
         --description [TEXT]         Description
+        --environment ENV            Environment code
         --copies NUMBER              Number of copies to provision
         --layout-size NUMBER         Apply a multiply factor of containers/vms within the instance
         --workflow ID                Automation: Workflow ID
@@ -5017,9 +4940,16 @@ Usage: morpheus instances backups [instance]
 
 ```
 Usage: morpheus instances clone [instance] -g GROUP
-        --name VALUE                 Name - Enter a name for the new instance
+        --name VALUE                 Name
     -g, --group GROUP                Group Name or ID for the new instance
     -c, --cloud CLOUD                Cloud Name or ID for the new instance
+    -O, --option OPTION              Option in the format -O field="value"
+        --prompt                     Always prompts. Use passed options as the default value.
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -5222,52 +5152,6 @@ Usage: morpheus instances exec [id] [options]
 Execute an arbitrary script or command on an instance.
 [id] is required. This is the id or name of an instance.
 [script] is required. This is the script that is to be executed.
-```
-
-#### morpheus instances firewall-disable
-
-```
-Usage: morpheus instances firewall-disable [instance]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Print this help
-```
-
-#### morpheus instances firewall-enable
-
-```
-Usage: morpheus instances firewall-enable [instance]
-    -j, --json                       JSON Output
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
-    -q, --quiet                      No Output, do not print to stdout
-    -r, --remote REMOTE              Remote name. The current remote is used by default.
-        --remote-url URL             Remote url. The current remote url is used by default.
-    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
-    -U, --username USERNAME          Username for authentication.
-    -P, --password PASSWORD          Password for authentication.
-    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
-    -H, --header HEADER              Additional HTTP header to include with requests.
-        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
-    -C, --nocolor                    Disable ANSI coloring
-    -B, --benchmark                  Print benchmark time after the command is finished.
-    -V, --debug                      Print extra output for debugging.
-    -h, --help                       Print this help
 ```
 
 #### morpheus instances get
@@ -5658,6 +5542,7 @@ Usage: morpheus instances run-workflow [instance] [workflow] [options]
 
 ```
 Usage: morpheus instances scaling [instance]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -10582,6 +10467,7 @@ Get details about a network.
 
 ```
 Usage: morpheus networks list
+    -c, --cloud CLOUD                Cloud
         --cidr VALUE                 Filter by cidr, matches beginning of value.
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
@@ -11483,6 +11369,7 @@ Usage: morpheus recent-activity
         --end TIMESTAMP              End timestamp. Default is now.
     -a, --account ACCOUNT            Account Name
     -A, --account-id ID              Account ID
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -m, --max MAX                    Max Results
     -o, --offset OFFSET              Offset Results
     -s, --search PHRASE              Search Phrase
@@ -11758,6 +11645,7 @@ Usage: morpheus reports get [id]
         --refresh [SECONDS]          Refresh until status is ready,failed. Default interval is 5 seconds.
         --refresh-until STATUS       Refresh until a specified status is reached.
         --rows                       Print Report Data rows too.
+        --view                       View report result in web browser too.
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -11849,6 +11737,7 @@ Usage: morpheus reports run [type] [options]
         --type CODE                  Report Type code
         --no-refresh                 Do not refresh until finished
         --rows                       Print Report Data rows too.
+        --view                       View report result in web browser when it is finished.
     -O, --option OPTION              Option in the format -O field="value"
         --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
@@ -13640,6 +13529,17 @@ Get the number of tenants.
 ```
 Usage: morpheus tenants get [name]
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+        --out FILE                   Write standard output to a file instead of the terminal.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13648,9 +13548,6 @@ Usage: morpheus tenants get [name]
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -13682,6 +13579,16 @@ Usage: morpheus tenants list
     -D, --desc                       Reverse Sort Order
     -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -r, --remote REMOTE              Remote name. The current remote is used by default.
         --remote-url URL             Remote url. The current remote url is used by default.
     -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
@@ -13690,9 +13597,6 @@ Usage: morpheus tenants list
     -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
     -H, --header HEADER              Additional HTTP header to include with requests.
         --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
-    -d, --dry-run                    Dry Run, print the API request instead of executing it
-        --curl                       Dry Run to output API request as a curl command.
-        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
