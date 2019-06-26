@@ -11,6 +11,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New option `instances add --environment`
 * New option `networks list -c [cloud]`
 * Improved `instances clone` prompting
+* New command `environments`
 
 ### Fixes
 * Fixed issue with `instances scaling`
