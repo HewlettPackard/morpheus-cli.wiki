@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.33
+
+### Fixes
+* Fixed issue with `instances add -O instanceContext` option not being included in payload
+* Fixed issue with `access refresh-token` 
+
 ## 3.6.32
 
 ### Enhancements
