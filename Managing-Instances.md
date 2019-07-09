@@ -159,5 +159,3 @@ Removing morpheus instances is also fairly simple.
 ```bash
 morpheus instances remove "My Test Instance"
 ```
-
-**NOTE**: As of appliance version 2.1.9 a delete issue has been discovered with the CLI and API. We should have this resolved in the next release cycle `2.2.x`
