@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.34
+
+### Fixes
+* Hide new `wiki` command until 4.0
+
 ## 3.6.33
 
 ### Fixes
