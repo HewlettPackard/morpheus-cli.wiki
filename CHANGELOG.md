@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 3.6.36
+
+### Fixes
+* Fix issue with `instances start-service`
+
 ## 3.6.35
 
 ### Fixes
