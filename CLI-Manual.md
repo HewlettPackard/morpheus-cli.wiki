@@ -6260,7 +6260,8 @@ Stop service on an instance.
 
 ```
 Usage: morpheus instances suspend [instance]
-        --muteMonitoring [on|off]    Mute monitoring. Default is off.
+        --mute-monitoring [on|off]   Mute monitoring. Default is on.
+        --server [on|off]            Suspend instance server. Default is off.
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -13811,6 +13812,13 @@ Usage: morpheus tasks add [name] -t TASK_TYPE
         --name NAME                  Task Name
         --code CODE                  Task Code
         --result-type VALUE          Result Type
+        --execute-target VALUE       Execute Target
+        --target-host VALUE          Target Host
+        --target-port VALUE          Target Port
+        --target-username VALUE      Target Username
+        --target-password VALUE      Target Password
+        --git-repo VALUE             Git Repo ID
+        --git-ref VALUE              Git Ref
         --retryable [on|off]         Retryable
         --retry-count COUNT          Retry Count
         --retry-delay SECONDS        Retry Delay Seconds
