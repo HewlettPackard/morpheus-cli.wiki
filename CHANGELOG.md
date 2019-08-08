@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.0.0
+
+### Enhancements
+* New command `wiki`
+* New subcommands `network-pools list-ips|get-ip|etc` for managing network pool IPs
+* New subcommands `network-domains list-records|get-record|etc` for managing network network domain records.
+* Changed `--refresh` default interval to 30 seconds, instead of 5.
+
+
 ## 3.6.38
 
 ### Fixes
