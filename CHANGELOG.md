@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.0.0.1
+
+### Fixes
+* Fix issue with `instances history-event` breaking when an event had an error to display.
+
 ## 4.0.0
 
 ### Enhancements
