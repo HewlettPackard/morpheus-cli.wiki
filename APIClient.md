@@ -2,6 +2,8 @@
 
 The Morpheus CLI gem provides the `APIClient` class for use in your own ruby code.
 
+This guide is written for use with the latest morpheus-cli version **4.2.1**.
+
 ## Authentication
 
 APIClient can be used with either a username and password or an access token.
