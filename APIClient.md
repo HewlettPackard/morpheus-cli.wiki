@@ -19,9 +19,9 @@ client = Morpheus::APIClient.new(url:"https://morpheus.yourcompany.com", verify_
 client.login("admin", ENV['MORPHEUS_PASSWORD'])
 ```
 
-Instantiate a new APIClient with just an access token.
-
 ### Client With Access Token
+
+Instantiate a new APIClient with an access token.
 
 ```ruby
 require 'morpheus/api'
