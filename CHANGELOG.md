@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.2
+
+### Enhancements
+* Improved `APIClient` so that is easier to use. See [APIClient](APIClient).
+
 ## 4.1.1
 
 ### Fixes
