@@ -15,7 +15,8 @@ Instantiate a new APIClient and login with a username and password.
 ```ruby
 require 'morpheus/api'
 
-client = Morpheus::APIClient.new(url:"https://morpheus.yourcompany.com", verify_ssl: false)
+client = Morpheus::APIClient.new(url:"https://morpheus.yourcompany.com",
+    verify_ssl: false)
 client.login("admin", ENV['MORPHEUS_PASSWORD'])
 ```
 
@@ -26,7 +27,9 @@ Instantiate a new APIClient with an access token.
 ```ruby
 require 'morpheus/api'
 
-client = Morpheus::APIClient.new(url: "https://morpheus.yourcompany.com", verify_ssl: false, access_token: ENV['MORPHEUS_ACCESS_TOKEN'])
+client = Morpheus::APIClient.new(url: "https://morpheus.yourcompany.com",
+    verify_ssl: false, 
+    access_token: ENV['MORPHEUS_ACCESS_TOKEN'])
 ```
 
 ### Refresh Access Token
