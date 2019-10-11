@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.1
+
+### Fixes
+* Fix issue with `resource-pools add` resulting in no Group and Plan access. Now it passes `resourcePermissions.all=true` by default.
+
 ## 4.1.0
 
 ### Enhancements

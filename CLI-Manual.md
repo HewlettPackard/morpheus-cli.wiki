@@ -14714,6 +14714,10 @@ Usage: morpheus resource-folders update [cloud] [folder] [options]
     -c, --cloud CLOUD                Cloud Name or ID
         --group-access-all [on|off]  Toggle Access for all groups.
         --group-access LIST          Group Access, comma separated list of group IDs.
+        --group-defaults LIST        Group Default Selection, comma separated list of group IDs
+        --plan-access-all [on|off]   Toggle Access for all plans.
+        --plan-access LIST           Plan Access, comma separated list of plan IDs.
+        --plan-defaults LIST         Plan Default Selection, comma separated list of plan IDs
         --tenants LIST               Tenant Access, comma separated list of account IDs
         --visibility [private|public]
                                      Visibility
@@ -14767,6 +14771,10 @@ Usage: morpheus resource-pools add [cloud] [pool] [options]
         --name VALUE                 Name
         --group-access-all [on|off]  Toggle Access for all groups.
         --group-access LIST          Group Access, comma separated list of group IDs.
+        --group-defaults LIST        Group Default Selection, comma separated list of group IDs
+        --plan-access-all [on|off]   Toggle Access for all plans.
+        --plan-access LIST           Plan Access, comma separated list of plan IDs.
+        --plan-defaults LIST         Plan Default Selection, comma separated list of plan IDs
         --tenants LIST               Tenant Access, comma separated list of account IDs
         --visibility [private|public]
                                      Visibility
@@ -14903,6 +14911,10 @@ Usage: morpheus resource-pools update [cloud] [pool] [options]
     -c, --cloud CLOUD                Cloud Name or ID
         --group-access-all [on|off]  Toggle Access for all groups.
         --group-access LIST          Group Access, comma separated list of group IDs.
+        --group-defaults LIST        Group Default Selection, comma separated list of group IDs
+        --plan-access-all [on|off]   Toggle Access for all plans.
+        --plan-access LIST           Plan Access, comma separated list of plan IDs.
+        --plan-defaults LIST         Plan Default Selection, comma separated list of plan IDs
         --tenants LIST               Tenant Access, comma separated list of account IDs
         --visibility [private|public]
                                      Visibility
