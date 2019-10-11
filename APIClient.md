@@ -2,7 +2,7 @@
 
 The Morpheus CLI gem provides the `APIClient` class for use in your own ruby code.
 
-This guide is written for use with the latest morpheus-cli version **4.2.1**.
+This guide is written for use with the latest morpheus-cli version **4.1.2**.
 
 ## Authentication
 
