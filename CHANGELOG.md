@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.3
+
+### Fixes
+* Fix issue with `instances clone` that would result in a 'Cloud not found' error when trying to use a shared/public cloud.
+* Fixed an error that could be seen with select options having an Integer default value.
+ 
 ## 4.1.2
 
 ### Enhancements
@@ -23,6 +29,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated `roles add` and `roles update` to support the `--payload` option.
 * New command `networks list-subnets|get-subnet|etc` for managing network subnets.
 * New subcommand `containers logs`
+* Select option prompts that have just one value are no longer skipped, and will now be seen with the only option selected as the default value.
 
 ### Fixes
 * Fix issue with `library-option-lists update`  not allowing arbitrary `-O` options.
