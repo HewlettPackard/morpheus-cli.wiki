@@ -12,6 +12,12 @@ gem install morpheus-cli
 
 **Windows Guide:** [Installing on Windows](/gomorpheus/morpheus-cli/wiki/installing-on-windows)
 
+### Update to Latest Version
+
+```bash
+gem update morpheus-cli
+```
+
 ## Guides
 
 * [Getting Started](/gomorpheus/morpheus-cli/wiki/Getting-Started)
