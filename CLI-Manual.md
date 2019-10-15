@@ -1925,6 +1925,11 @@ Usage: morpheus blueprints remove-instance [id] [tier] [instance]
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Print this help
+
+Update a blueprint, removing a specified instance.
+[id] is required. This is the name or id of a blueprint.
+[tier] is required. This is the name of the tier.
+[instance] is required. This is the instance identifier, which may be the type, the name, or the index (starting with 0.
 ```
 
 #### morpheus blueprints remove-instance-config
@@ -1955,7 +1960,7 @@ Usage: morpheus blueprints remove-instance-config [id] [tier] [instance] -g GROU
 Update a blueprint, removing a specified instance config.
 [id] is required. This is the name or id of a blueprint.
 [tier] is required. This is the name of the tier.
-[instance] is required. This is the type of instance.
+[instance] is required. This is the instance identifier, which may be the type, the name, or the index (starting with 0.
 The config scope is specified with the -g GROUP, -c CLOUD and -e ENV. The -g and -c options are required.
 ```
 

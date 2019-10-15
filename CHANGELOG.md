@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.4
+
+### Fixes
+* Fix issue with `blueprints add-instance` that would not allow multiple instances of the same type for a tier.
+* Fix issue with `blueprints add-instance-config` not prompting for Group, and instance can now be specified by name or index instead of just type.
+
 ## 4.1.3
 
 ### Fixes
