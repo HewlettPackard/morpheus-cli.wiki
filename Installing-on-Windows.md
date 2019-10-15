@@ -5,8 +5,10 @@ The morpheus cli is capable of running on many platforms due to its ruby runtime
 Now that ruby is installed, simply open a `PowerShell` window and run 
 
 ```
-gem install morpheus-cli --no-ri --no-rdoc
+gem install morpheus-cli --no-document
 ```
+
+The *--no-document* option is relatively new and can be achieved in previous versions of rubygems by using *--no-rdoc --no-ri* instead.
 
 A list of installed dependencies should start sliding by the screen. Once this has completed the CLI setup is complete. Now all that must be done is configuring the cli to point to an appliance for use.
 
