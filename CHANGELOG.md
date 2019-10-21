@@ -33,7 +33,6 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New command `networks list-subnets|get-subnet|etc` for managing network subnets.
 * New option `user-settings --user-id` for managing other users tokens,etc.
 * Updated `roles add` and `roles update` to support the `--payload` option.
-* New command `networks list-subnets|get-subnet|etc` for managing network subnets.
 * New subcommand `containers logs`
 * Select option prompts that have just one value are no longer skipped, and will now be seen with the only option selected as the default value.
 
