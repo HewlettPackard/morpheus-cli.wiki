@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.5
+
+### Enhancements
+* New command `clusters list-datastores|get-datastore|add-datastore` for managing cluster datastores. *Requires appliance version 4.2.0* 
+* New subcommand `monitor-incidents add`. *Requires appliance version 4.2.0* 
+
+### Fixes
+* Fixed `roles update` to support the `--payload` option.
+
 ## 4.1.4
 
 ### Fixes

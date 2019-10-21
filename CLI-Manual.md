@@ -1929,7 +1929,7 @@ Usage: morpheus blueprints remove-instance [id] [tier] [instance]
 Update a blueprint, removing a specified instance.
 [id] is required. This is the name or id of a blueprint.
 [tier] is required. This is the name of the tier.
-[instance] is required. This is the instance identifier, which may be the type, the name, or the index (starting with 0.
+[instance] is required. This is the instance identifier, which may be the type, the name, or the index starting with 0.
 ```
 
 #### morpheus blueprints remove-instance-config
@@ -1960,7 +1960,7 @@ Usage: morpheus blueprints remove-instance-config [id] [tier] [instance] -g GROU
 Update a blueprint, removing a specified instance config.
 [id] is required. This is the name or id of a blueprint.
 [tier] is required. This is the name of the tier.
-[instance] is required. This is the instance identifier, which may be the type, the name, or the index (starting with 0.
+[instance] is required. This is the instance identifier, which may be the type, the name, or the index starting with 0.
 The config scope is specified with the -g GROUP, -c CLOUD and -e ENV. The -g and -c options are required.
 ```
 
@@ -2502,12 +2502,14 @@ Commands:
 	api-config
 	count
 	get
+	get-datastore
 	get-namespace
 	history
 	history-details
 	history-event
 	list
 	list-containers
+	list-datastores
 	list-deployments
 	list-jobs
 	list-masters
@@ -2532,6 +2534,7 @@ Commands:
 	restart-pod
 	restart-stateful-set
 	update
+	update-datastore
 	update-namespace
 	update-permissions
 	update-wiki
@@ -2786,6 +2789,40 @@ Usage: morpheus clusters get [id]
 Get details about a cluster.
 ```
 
+#### morpheus clusters get-datastore
+
+```
+Usage: morpheus clusters get-datastore [cluster] [datastore]
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+Get details about a cluster datastore.
+[cluster] is required. This is the name or id of an existing cluster.
+[datastore] is required. This is the name or id of an existing datastore.
+```
+
 #### morpheus clusters get-namespace
 
 ```
@@ -3006,6 +3043,44 @@ Usage: morpheus clusters list-containers [cluster]
     -h, --help                       Print this help
 
 List containers for a cluster.
+[cluster] is required. This is the name or id of an existing cluster.
+```
+
+#### morpheus clusters list-datastores
+
+```
+Usage: morpheus clusters list-datastores [cluster]
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+List datastores for a cluster.
 [cluster] is required. This is the name or id of an existing cluster.
 ```
 
@@ -3796,6 +3871,45 @@ Usage: morpheus clusters update [cluster] --name --description --active
 
 Update a cluster.
 [cluster] is required. This is the name or id of an existing cluster.
+```
+
+#### morpheus clusters update-datastore
+
+```
+Usage: morpheus clusters update-datastore [cluster] [datastore] [options]
+        --active [on|off]            Enable datastore
+        --group-access-all [on|off]  Toggle Access for all groups.
+        --group-access LIST          Group Access, comma separated list of group IDs.
+        --visibility [private|public]
+                                     Visibility
+        --tenants LIST               Tenant Access, comma separated list of account IDs
+    -O, --option OPTION              Option in the format -O field="value"
+        --prompt                     Always prompts. Use passed options as the default value.
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+Update a cluster datastore.
+[cluster] is required. This is the name or id of an existing cluster.
+[datastore] is required. This is the name or id of an existing datastore.
 ```
 
 #### morpheus clusters update-namespace
@@ -11179,6 +11293,7 @@ Update a check group.
 ```
 Usage: morpheus monitor-incidents [command] [options]
 Commands:
+	add
 	close
 	get
 	history
@@ -11191,6 +11306,37 @@ Commands:
 	unmute
 	unmute-all
 	update
+```
+
+#### morpheus monitor-incidents add
+
+```
+Usage: morpheus monitor-incidents add [id]
+    -c, --comment STRING             Comment on this incident
+        --resolution STRING          Description of the resolution to this incident
+        --status STATUS              Set status (open or closed)
+        --severity STATUS            Set severity (critical, warning or info)
+        --name STRING                Set display name (subject)
+        --startDate TIME             Set start time
+        --endDate TIME               Set end time
+        --inUptime BOOL              Set 'In Availability'
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
 ```
 
 #### morpheus monitor-incidents close
@@ -15116,6 +15262,10 @@ Usage: morpheus roles update [name] [options]
     -O, --option OPTION              Option in the format -O field="value"
         --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
