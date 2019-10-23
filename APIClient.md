@@ -14,12 +14,11 @@ Instantiate a new APIClient and login with a username and password.
 
 ```ruby
 require 'morpheus/api'
-
-client = Morpheus::APIClient.new(
-    url:"https://morpheus.yourcompany.com",
-    verify_ssl: false)
-client.login("admin", ENV['MORPHEUS_PASSWORD'])
+client = Morpheus::APIClient.new(url:"https://morpheus.yourcompany.com", verify_ssl: false)
+client.login("admin", "your-morpheus-password")
 ```
+
+Setting `verify_ssl: false` is needed to ignore SSL Certificate errors. It should only be used with the a trusted remote Morpheus appliance `url`.
 
 ### Client With Access Token
 
@@ -27,11 +26,16 @@ Instantiate a new APIClient with an access token.
 
 ```ruby
 require 'morpheus/api'
+client = Morpheus::APIClient.new(url:ENV['MORPHEUS_API_URL'], access_token: ENV['MORPHEUS_API_TOKEN'], verify_ssl: false)
+```
 
-client = Morpheus::APIClient.new(
-    url: "https://morpheus.yourcompany.com",
-    verify_ssl: false, 
-    access_token: ENV['MORPHEUS_ACCESS_TOKEN'])
+This example uses environment variables to read the your morpheus url and token. 
+
+You can set your morpheus api environment variables like so:
+
+```bash
+export MORPHEUS_API_URL="https://morpheus.yourcompany.com"
+export MORPHEUS_API_TOKEN="your-morpheus-access-token"
 ```
 
 ### Refresh Access Token
@@ -47,7 +51,7 @@ client.refresh_token()
 
 ## Example Usage
 
-After authenticating, you can interact with the API by invoking the interface methods. The paradigm is `client.interface.method()`.
+After authenticating, you can interact with the API by invoking the interface methods. The paradigm is `client.interface.method(params)`.
 
 ### Whoami
 
@@ -55,6 +59,7 @@ Fetch details about yourself, the current user.
 
 ```ruby
 results = client.whoami.get()
+puts "Hello #{results['user']['username']}"
 ```
 
 ### List Instances
@@ -72,6 +77,47 @@ Fetch a specific instance by ID.
 ```ruby
 instance = client.instances.get(5)
 ```
+
+### Find an App By Name
+
+Fetch a list of apps, filtered by an exact match on name.
+
+```ruby
+results = client.apps.list({name:"Test App"})
+```
+
+### Search for Apps
+
+Fetch a list of apps, filtered by phrase to match any part of the app name.
+
+```ruby
+results = client.apps.list({phrase:"dev"})
+```
+
+### List All Users
+
+Fetch a list of all users. Print their usernames. 
+
+The first argument for the `users` interface methods is `account_id`. Passing `nil` indicates to use your own account.
+
+```ruby
+results = client.users.list(nil, {max:10000,sort:"username"})
+users = results['users']
+puts "Morpheus Users (#{users.size})", "==================", users.collect {|u| "#{u['username']} | #{u['firstName']} #{u['lastName']}" }.join("\n")
+```
+
+### Get Count of Clouds
+
+Fetch a list of all users. Print their usernames. 
+
+The first argument for the `users` interface methods is `account_id`. Passing `nil` indicates to use your own account.
+
+```ruby
+results = client.clouds.list()
+puts "#{results['meta']['total']} clouds"
+```
+
+The results from the `list` methods typically return a `meta` object that contains the total count that was found and other info about the results returned.
 
 ### Create Instance
 
@@ -141,6 +187,12 @@ APIClient provides the following interfaces, each with their own list of methods
 * load_balancers
 * logs
 * monitoring
+* monitoring.checks
+* monitoring.groups
+* monitoring.apps
+* monitoring.incidents
+* monitoring.alerts
+* monitoring.contacts
 * network_domain_records
 * network_domains
 * network_groups
