@@ -137,10 +137,36 @@ This is true when the API returns **200 OK**, otherwise an exception is raised. 
 
 ## Error Handling
 
-If an API method does **not** return **200 OK**, a `RestClient` Exception will be raised containing details about the HTTP Error Code, etc.
+When an API method does succeed, an exeception will be raised. 
 
-If the server itself is unreachable, `Errno::ECONNREFUSED` or `SocketError` will raised.
+### Exceptions
 
+The following exceptions can be raised when invoking interface methods.
+
+#### RestClient::Exception
+
+This means the server returned something other than 200 OK, like **400 Bad Request**, **401 Unauthorized**, **403 Forbidden**, or **500 Server Error**.
+
+You can can inspect the exception for more information about the error.
+
+#### RestClient::Exceptions::Timeout
+
+This means the API request took too long.
+The default timeout for most GET methods is 30 seconds.
+
+You can use `client.setopts(timeout:300)` to work around this.
+
+#### OpenSSL::SSL::SSLError
+
+This indicates a bogus SSL certificate. You can configure your client with `verify_ssl:false` to resolve this.
+
+#### Errno::ECONNREFUSED
+
+This means the client `url` did not respond.
+
+#### Errno::SocketError
+
+This means the client `url` could not be communicated with.
 
 ## List of API Interfaces
 
