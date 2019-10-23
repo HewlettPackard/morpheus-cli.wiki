@@ -80,7 +80,7 @@ instance = client.instances.get(5)
 
 ### Find an App By Name
 
-Fetch a list of apps, filtered by an exact match on name.
+Fetch a list of apps filtered by an exact match on name.
 
 ```ruby
 results = client.apps.list({name:"Test App"})
@@ -88,7 +88,7 @@ results = client.apps.list({name:"Test App"})
 
 ### Search for Apps
 
-Fetch a list of apps, filtered by phrase to match any part of the app name.
+Fetch a list of apps filtered by phrase to match any part of the name.
 
 ```ruby
 results = client.apps.list({phrase:"dev"})
@@ -108,16 +108,13 @@ puts "Morpheus Users (#{users.size})", "==================", users.collect {|u| 
 
 ### Get Count of Clouds
 
-Fetch a list of all users. Print their usernames. 
-
-The first argument for the `users` interface methods is `account_id`. Passing `nil` indicates to use your own account.
-
 ```ruby
 results = client.clouds.list()
 puts "#{results['meta']['total']} clouds"
 ```
 
 The results from the `list` methods typically return a `meta` object that contains the total count that was found and other info about the results returned.
+
 
 ### Create Instance
 
