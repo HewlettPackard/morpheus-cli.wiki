@@ -7,9 +7,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 4.1.5
 
 ### Enhancements
+* New format for `-S, --sort ORDER` Sort Order. DIRECTION may be included as "ORDER [asc|desc]". Example: `instances list -S "dateCreated desc"`
 * New command `clusters list-datastores|get-datastore|add-datastore` for managing cluster datastores. *Requires appliance version 4.2.0* 
 * New subcommand `monitor-incidents add`. *Requires appliance version 4.2.0* 
-* New format for `-S, --sort ORDER` Sort Order. DIRECTION may be included as "ORDER [asc|desc]".
 * New command `appliance-settings`. *Requires appliance version 4.2.0*
 * New command `monitor-alerts`. *Requires appliance version 4.1.1*
 
