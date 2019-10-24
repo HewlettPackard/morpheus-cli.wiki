@@ -12,10 +12,12 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New subcommand `monitor-incidents add`. *Requires appliance version 4.2.0* 
 * New command `appliance-settings`. *Requires appliance version 4.2.0*
 * New command `monitor-alerts`. *Requires appliance version 4.1.1*
+* Improved commands `monitor-contacts add` by adding prompting. This was also done for `monitor-checks`, `monitor-groups` and `monitor-apps`.
 
 ### Fixes
 * Fixed `roles update` to support the `--payload` option.
 * Fixed issue with `instances logs`, `containers logs`, etc displaying records in the reverse order. Changed to match the UI.
+* Fixed `instances view` and `apps view` only allowing one `[instance]` argument.
 
 ## 4.1.4
 
