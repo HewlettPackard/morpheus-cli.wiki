@@ -6,15 +6,12 @@ The Morpheus CLI provides a command line interface for [Morpheus](https://www.mo
 
 The Morpheus CLI is built on Ruby and requires **Ruby 2.0** or newer to be installed. Most unix based systems should have this installed already.
 
-### Install Using Gem
-
 ```bash
 gem install morpheus-cli
 ```
 
 * [Installing on Windows](/gomorpheus/morpheus-cli/wiki/installing-on-windows).
 * [Managing Ruby Gems](#(https://rvm.io/)
-
 
 ### Update to Latest Version
 
