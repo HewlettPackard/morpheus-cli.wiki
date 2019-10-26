@@ -73,3 +73,35 @@ To exit a shell, use `exit`
 ```bash
 morpheus> exit
 ```
+
+## Set Prompt
+
+You can customize the morpheus shell prompt to have it display things like your username and the name of the appliance. 
+
+Edit your .morpheusrc configuration file.
+
+```bash
+morpheus edit-rc
+```
+
+Enter the following script into your configuration file and save it.
+
+```bash
+set-prompt "%cyan%username%reset@%magenta%remote %cyanmorpheus> %reset"
+version
+remote get current
+echo "Welcome back %username"
+echo
+```
+
+Now start a new morpheus shell to see it working:
+
+```bash
+morphehus shell
+```
+
+If you are already in a morpheus shell, you can just use reload:
+
+```bash
+morpheus> reload
+```
