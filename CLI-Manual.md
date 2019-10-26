@@ -61,6 +61,7 @@ Usage: morpheus [command] [options]
 Commands:
 	access-token
 	alias
+	appliance-settings
 	apps
 	archives
 	benchmark
@@ -96,6 +97,8 @@ Commands:
 	load-balancers
 	login
 	logout
+	logs
+	monitor-alerts
 	monitor-apps
 	monitor-checks
 	monitor-contacts
@@ -305,6 +308,106 @@ Usage: morpheus alias remove [alias1] [alias2]
     -h, --help                       Print this help
 
 This is how you remove alias definitions from your .morpheus_profile
+```
+
+
+### morpheus appliance-settings
+
+```
+Usage: morpheus appliance-settings [command] [options]
+Commands:
+	get
+	update
+```
+
+#### morpheus appliance-settings get
+
+```
+Usage: morpheus appliance-settings get
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+Get appliance settings.
+```
+
+#### morpheus appliance-settings update
+
+```
+Usage: morpheus appliance-settings update
+        --appliance-url STRING       Appliance URL
+        --internal-appliance-url STRING
+                                     Internal appliance URL (PXE)
+        --api-allowed-origins STRING API allowed origins
+        --registration-enabled [on|off]
+                                     Tenant registration enabled
+        --default-tenant-role ROLE   Default tenant role authority or ID
+        --default-user-role ROLE     Default user role authority or ID
+        --docker-privileged-mode [on|off]
+                                     Docker privileged mode
+        --expire-pwd-days NUMBER     Expire password after specified days. Set to 0 to disable this feature
+        --disable-after-attempts NUMBER
+                                     Disable user after attempts. Set to 0 to disable this feature
+        --disable-after-days-inactive NUMBER
+                                     Disable user if inactive for specified days. Set to 0 to disable this feature
+        --warn-user-days-before NUMBER
+                                     Send warning email before deactivating. Set to 0 to disable this feature
+        --smtp-from-email STRING     From email address
+        --smtp-server STRING         SMTP server / host
+        --smtp-port NUMBER           SMTP port
+        --smtp-ssl [on|off]          Use SSL for SMTP connections
+        --smtp-tls [on|off]          Use TLS for SMTP connections
+        --smtp-user STRING           SMTP user
+        --smtp-password STRING       SMTP password
+        --proxy-host STRING          Proxy host
+        --proxy-port NUMBER          Proxy port
+        --proxy-user STRING          Proxy user
+        --proxy-password STRING      Proxy password
+        --proxy-domain STRING        Proxy domain
+        --proxy-workstation STRING   Proxy workstation
+        --currency-provider STRING   Currency provider
+        --currency-key STRING        Currency provider API key
+        --enable-all-zone-types      Set all cloud types enabled status on, overrides --enable-zone-types and --disable-zone-types options
+        --enable-zone-types LIST     List of cloud types to set enabled status on, each item can be either name or ID
+        --disable-zone-types LIST    List of cloud types to set enabled status off, each item can be either name or ID
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
 ```
 
 
@@ -7152,6 +7255,7 @@ Usage: morpheus instances clone [instance] -g GROUP
         --name VALUE                 Name
     -g, --group GROUP                Group Name or ID for the new instance
     -c, --cloud CLOUD                Cloud Name or ID for the new instance
+        --create-user on|off         User Config: Create Your User. Default is on
     -O, --option OPTION              Option in the format -O field="value"
         --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
@@ -10079,6 +10183,7 @@ Usage: morpheus login [username] [password]
     -u, --username USERNAME          Username
     -p, --password PASSWORD          Password
     -t, --test                       Test credentials only, does not update stored credentials for the appliance.
+        --client-id CLIENT           Used to test authentication with a client_id other than morph-cli. Currently treated like --test, credentials are not stored.
     -T, --token ACCESS_TOKEN         Use an existing access token to login instead of authenticating with a username and password.
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
@@ -10127,6 +10232,255 @@ Usage: morpheus logout
 ```
 
 
+### morpheus logs
+
+```
+Usage: morpheus logs
+Commands:
+	list
+```
+
+#### morpheus logs list
+
+```
+Usage: morpheus logs list [id]
+        --hosts HOSTS                Filter logs to specific Host ID(s)
+        --servers HOSTS              alias for --hosts
+        --vms HOSTS                  alias for --hosts
+        --container CONTAINER        Filter logs to specific Container ID(s)
+        --cluster ID                 Filter logs to specific Cluster ID
+        --start TIMESTAMP            Start timestamp. Default is 30 days ago.
+        --end TIMESTAMP              End timestamp. Default is now.
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order. DIRECTION may be included as "ORDER [asc|desc]".
+    -D, --desc                       Reverse Sort Order
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+List logs for a container.
+[id] is required. This is the id of a container.
+```
+
+
+### morpheus monitor-alerts
+
+```
+Usage: morpheus monitor-alerts [command] [options]
+Commands:
+	add
+	get
+	list
+	remove
+	update
+```
+
+#### morpheus monitor-alerts add
+
+```
+Usage: morpheus monitor-alerts add [name]
+        --name STRING                Alert name
+        --min-severity VALUE         Min. Severity. Trigger when severity level is reached. Default is critical
+        --min-duration MINUTES       Min. Duration. Trigger after a number of minutes. Default is 0 (immediate)
+        --all-checks [on|off]        Toggle trigger for all checks.
+        --checks LIST                Checks, comma separated list of names or IDs.
+        --all-groups [on|off]        Toggle trigger for all check groups.
+        --groups LIST                Check Groups, comma separated list of names or IDs.
+        --all-apps [on|off]          Toggle trigger for all check groups.
+        --apps LIST                  Monitor Apps, comma separated list of names or IDs.
+        --contacts LIST              Contacts, comma separated list of Contact names or IDs. Additional recipient settings can be passed like Contact ID:method:notifyOnClose:notifyOnChange.
+    -O, --option OPTION              Option in the format -O field="value"
+        --prompt                     Always prompts. Use passed options as the default value.
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+Create a monitoring alert rule.
+[name] is required. This is the name of the new alert rule.
+```
+
+#### morpheus monitor-alerts get
+
+```
+Usage: morpheus monitor-alerts get [alert]
+    -j, --json                       JSON Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+Get details about a monitoring alert rule.
+[alert] is required. This is the name or ID of the alert rule. Supports 1-N [alert] arguments.
+```
+
+#### morpheus monitor-alerts list
+
+```
+Usage: morpheus monitor-alerts list
+    -m, --max MAX                    Max Results
+    -o, --offset OFFSET              Offset Results
+    -s, --search PHRASE              Search Phrase
+    -S, --sort ORDER                 Sort Order. DIRECTION may be included as "ORDER [asc|desc]".
+    -D, --desc                       Reverse Sort Order
+        --last-updated TIME          Filter by Last Updated (gte)
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+        --yaml                       YAML Output
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+List monitoring alert rules.
+```
+
+#### morpheus monitor-alerts remove
+
+```
+Usage: morpheus monitor-alerts remove [alert]
+    -y, --yes                        Auto Confirm
+    -q, --quiet                      No Output, do not print to stdout
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+Delete a monitoring alert rule.
+[alert] is required. This is the name or ID of the alert rule. Supports 1-N [alert] arguments.
+```
+
+#### morpheus monitor-alerts update
+
+```
+Usage: morpheus monitor-alerts update [alert]
+        --name STRING                Alert name
+        --min-severity VALUE         Min. Severity. Trigger when severity level is reached. Default is critical
+        --min-duration MINUTES       Min. Duration. Trigger after a number of minutes. Default is 0 (immediate)
+        --all-checks [on|off]        Toggle trigger for all checks.
+        --checks LIST                Checks, comma separated list of names or IDs.
+        --all-groups [on|off]        Toggle trigger for all check groups.
+        --groups LIST                Check Groups, comma separated list of check group ID or names.
+        --all-apps [on|off]          Toggle trigger for all check groups.
+        --apps LIST                  Monitor Apps, comma separated list of monitor app ID or names.
+        --contacts LIST              Contacts, comma separated list of contact ID or names. Additional recipient settings can be passed like Contact ID:method:notifyOnClose:notifyOnChange
+    -O, --option OPTION              Option in the format -O field="value"
+        --prompt                     Always prompts. Use passed options as the default value.
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
+    -j, --json                       JSON Output
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+Update a monitoring alert rule.
+[alert] is required. This is the name or ID of the alert rule.
+```
+
+
 ### morpheus monitor-apps
 
 ```
@@ -10152,8 +10506,9 @@ Usage: morpheus monitor-apps add [name]
         --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the app that must be happy to keep the app from becoming unhealthy.
         --severity VALUE             Max Severity. Determines the maximum severity level this app can incur on an incident when failing. Default is critical
         --inUptime [on|off]          Affects Availability. Default is on.
-        --checks LIST                Checks to include in this app, comma separated list of IDs
-        --checkGroups LIST           Check Groups to include in this app, comma separated list of IDs
+        --muted [on|off]             Muted, Turns Affects Availability off.
+        --checks LIST                Checks to include in this app, comma separated list of names or IDs.
+        --groups LIST                Check Groups to include in this app, comma separated list of names or IDs.
     -O, --option OPTION              Option in the format -O field="value"
         --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
@@ -10188,6 +10543,7 @@ Create a new app of monitoring checks.
 ```
 Usage: morpheus monitor-apps get [id list]
         --history                    Display Monitoring App History
+    -a, --all                        Display All Details (History, Notifications)
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -10321,11 +10677,20 @@ Mute all monitoring apps. This prevents the creation of new incidents.
 
 ```
 Usage: morpheus monitor-apps remove [name]
+    -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
         --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -10400,8 +10765,9 @@ Usage: morpheus monitor-apps update [name]
         --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the app that must be happy to keep the app from becoming unhealthy.
         --severity VALUE             Max Severity. Determines the maximum severity level this app can incur on an incident when failing. Default is critical
         --inUptime [on|off]          Affects Availability. Default is on.
-        --checks LIST                Checks to include in this app, comma separated list of IDs
-        --checkGroups LIST           Check Groups to include in this app, comma separated list of IDs
+        --muted [on|off]             Muted, Turns Affects Availability off.
+        --checks LIST                Checks to include in this app, comma separated list of names or IDs.
+        --groups LIST                Check Groups to include in this app, comma separated list of names or IDs.
     -O, --option OPTION              Option in the format -O field="value"
         --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
@@ -10454,7 +10820,7 @@ Commands:
 
 ```
 Usage: morpheus monitor-checks add [name] -t CODE
-    -t, --type CODE                  Check Type Code or ID
+    -t, --type CODE                  Check Type Code
         --name VALUE                 Name
         --description VALUE          Description
         --checkInterval MILLIS       Check Interval. Value is in milliseconds. Default varies by type.
@@ -10494,6 +10860,7 @@ List monitoring checks.
 ```
 Usage: morpheus monitor-checks get [id list]
         --history                    Display Check History
+    -a, --all                        Display All Details (History, Notifications)
     -j, --json                       JSON Output
         --csv                        CSV Output
         --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
@@ -10698,6 +11065,7 @@ Mute all checks. This prevents the creation new incidents.
 
 ```
 Usage: morpheus monitor-checks remove [name]
+    -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
@@ -10836,21 +11204,39 @@ Usage: morpheus monitor-contacts add [id]
         --email STRING               Contact email address
         --mobile STRING              Contact sms addresss
         --slackHook STRING           Contact slack hook
+    -O, --option OPTION              Option in the format -O field="value"
+        --prompt                     Always prompts. Use passed options as the default value.
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
         --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Print this help
+
+Create a monitoring contact.
+[name] is required. This is the name of the new contact.
 ```
 
 #### morpheus monitor-contacts get
 
 ```
-Usage: morpheus monitor-contacts get [id list]
+Usage: morpheus monitor-contacts get [contact]
         --history                    Display History
         --notifications              Display Notifications
     -j, --json                       JSON Output
@@ -10875,6 +11261,9 @@ Usage: morpheus monitor-contacts get [id list]
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Print this help
+
+Get details about a monitoring contact.
+[contact] is required. This is the name or ID of the contact. Supports 1-N [contact] arguments.
 ```
 
 #### morpheus monitor-contacts list
@@ -10898,16 +11287,26 @@ Usage: morpheus monitor-contacts list
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
         --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Print this help
+
+List monitoring contacts.
 ```
 
 #### morpheus monitor-contacts remove
 
 ```
-Usage: morpheus monitor-contacts remove [id list]
+Usage: morpheus monitor-contacts remove [contact]
     -y, --yes                        Auto Confirm
     -q, --quiet                      No Output, do not print to stdout
     -j, --json                       JSON Output
@@ -10926,25 +11325,46 @@ Usage: morpheus monitor-contacts remove [id list]
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Print this help
+
+Delete a monitoring contact.
+[contact] is required. This is the name or ID of the contact. Supports 1-N [contact] arguments.
 ```
 
 #### morpheus monitor-contacts update
 
 ```
-Usage: morpheus monitor-contacts update [id]
+Usage: morpheus monitor-contacts update [contact]
         --name STRING                Contact name
         --email STRING               Contact email address
         --mobile STRING              Contact sms addresss
         --slackHook STRING           Contact slack hook
+    -O, --option OPTION              Option in the format -O field="value"
+        --prompt                     Always prompts. Use passed options as the default value.
+    -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
+        --payload FILE               Payload from a local JSON or YAML file, skip all prompting
+        --payload-dir DIRECTORY      Payload from a local directory containing 1-N JSON or YAML files, skip all prompting
+        --payload-json JSON          Payload JSON, skip all prompting
+        --payload-yaml YAML          Payload YAML, skip all prompting
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
         --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
     -h, --help                       Print this help
+
+Update a monitoring contact.
+[contact] is required. This is the name or ID of the contact.
 ```
 
 
@@ -10974,7 +11394,7 @@ Usage: morpheus monitor-groups add [name]
         --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the group that must be happy to keep the group from becoming unhealthy.
         --severity VALUE             Max Severity. Determines the maximum severity level this group can incur on an incident when failing. Default is critical
         --inUptime [on|off]          Affects Availability. Default is on.
-        --checks LIST                Checks to include in this group, comma separated list of IDs
+        --checks LIST                Checks to include in this group, comma separated list of names or IDs.
     -O, --option OPTION              Option in the format -O field="value"
         --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
@@ -11009,6 +11429,7 @@ Create a new group of monitoring checks.
 ```
 Usage: morpheus monitor-groups get [id list]
         --history                    Display Check Group History
+    -a, --all                        Display All Details (History, Notifications)
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -11178,11 +11599,20 @@ Mute all check groups. This prevents the creation of new incidents.
 
 ```
 Usage: morpheus monitor-groups remove [name]
+    -y, --yes                        Auto Confirm
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
         --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
     -q, --quiet                      No Output, do not print to stdout
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
     -C, --nocolor                    Disable ANSI coloring
     -B, --benchmark                  Print benchmark time after the command is finished.
     -V, --debug                      Print extra output for debugging.
@@ -11257,7 +11687,7 @@ Usage: morpheus monitor-groups update [name]
         --minHappy VALUE             Min Checks. This specifies the minimum number of checks within the group that must be happy to keep the group from becoming unhealthy.
         --severity VALUE             Max Severity. Determines the maximum severity level this group can incur on an incident when failing. Default is critical
         --inUptime [on|off]          Affects Availability. Default is on.
-        --checks LIST                Checks to include in this group, comma separated list of IDs
+        --checks LIST                Checks to include in this group, comma separated list of names or IDs.
     -O, --option OPTION              Option in the format -O field="value"
         --prompt                     Always prompts. Use passed options as the default value.
     -N, --no-prompt                  Skip prompts. Use default values for all optional fields.
@@ -11312,7 +11742,7 @@ Commands:
 
 ```
 Usage: morpheus monitor-incidents add [id]
-    -c, --comment STRING             Comment on this incident
+    -c, --comment STRING             Comment on this incident. Updates summary field.
         --resolution STRING          Description of the resolution to this incident
         --status STATUS              Set status (open or closed)
         --severity STATUS            Set severity (critical, warning or info)
@@ -11369,6 +11799,7 @@ Usage: morpheus monitor-incidents close [id list]
 Usage: morpheus monitor-incidents get [id list]
         --history                    Display Incident History
         --notifications              Display Incident Notifications
+    -a, --all                        Display All Details (History, Notifications)
     -j, --json                       JSON Output
         --yaml                       YAML Output
         --csv                        CSV Output
@@ -11377,6 +11808,7 @@ Usage: morpheus monitor-incidents get [id list]
         --csv-quotes                 Wrap CSV values with ". Default: false
         --csv-no-header              Exclude header for CSV Output.
     -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -Q, --query PARAMS               Query parameters. PARAMS format is 'phrase=foobar&category=web'
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
         --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
@@ -11690,7 +12122,7 @@ Unmute all open incidents.
 
 ```
 Usage: morpheus monitor-incidents update [id]
-    -c, --comment STRING             Comment on this incident
+    -c, --comment STRING             Comment on this incident. Updates summary field.
         --resolution STRING          Description of the resolution to this incident
         --status STATUS              Set status (open or closed)
         --severity STATUS            Set severity (critical, warning or info)
@@ -15107,6 +15539,7 @@ Commands:
 	add
 	get
 	list
+	list-permissions
 	remove
 	update
 	update-blueprint-access
@@ -15158,7 +15591,8 @@ Usage: morpheus roles add [options]
 
 ```
 Usage: morpheus roles get [name]
-    -f, --feature-access             Display Feature Access
+    -p, --permissions                Display Permissions
+    -f, --feature-access             Display Feature Access [deprecated]
     -g, --group-access               Display Group Access
     -c, --cloud-access               Display Cloud Access
     -i, --instance-type-access       Display Instance Type Access
@@ -15227,6 +15661,38 @@ Usage: morpheus roles list
     -h, --help                       Print this help
 
 List roles.
+```
+
+#### morpheus roles list-permissions
+
+```
+Usage: morpheus roles list-permissions [role]
+    -j, --json                       JSON Output
+        --yaml                       YAML Output
+        --csv                        CSV Output
+        --csv-delim CHAR             Delimiter for CSV Output values. Default: ','
+        --csv-newline [CHAR]         Delimiter for CSV Output rows. Default: '\n'
+        --csv-quotes                 Wrap CSV values with ". Default: false
+        --csv-no-header              Exclude header for CSV Output.
+    -F, --fields x,y,z               Filter Output to a limited set of fields. Default is all fields.
+    -d, --dry-run                    Dry Run, print the API request instead of executing it
+        --curl                       Dry Run to output API request as a curl command.
+        --scrub                      Mask secrets in output, such as the Authorization header. For use with --curl and --dry-run.
+    -r, --remote REMOTE              Remote name. The current remote is used by default.
+        --remote-url URL             Remote url. The current remote url is used by default.
+    -T, --token TOKEN                Access token for authentication with --remote. Saved credentials are used by default.
+    -U, --username USERNAME          Username for authentication.
+    -P, --password PASSWORD          Password for authentication.
+    -I, --insecure                   Allow insecure HTTPS communication.  i.e. bad SSL certificate.
+    -H, --header HEADER              Additional HTTP header to include with requests.
+        --timeout SECONDS            Timeout for api requests. Default is typically 30 seconds.
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -h, --help                       Print this help
+
+List the permissions for a role.
+[role] is required. This is the name or id of a role.
 ```
 
 #### morpheus roles remove
@@ -15414,7 +15880,7 @@ Usage: morpheus roles update-global-cloud-access [name] [full|custom|none]
 #### morpheus roles update-global-group-access
 
 ```
-Usage: morpheus roles update-global-group-access [name] [code] [full|read|custom|none]
+Usage: morpheus roles update-global-group-access [name] [full|read|custom|none]
     -j, --json                       JSON Output
     -d, --dry-run                    Dry Run, print the API request instead of executing it
         --curl                       Dry Run to output API request as a curl command.
