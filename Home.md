@@ -12,17 +12,15 @@ The Morpheus CLI is built on Ruby and requires **Ruby 2.0** or newer to be insta
 gem install morpheus-cli
 ```
 
+* [Installing on Windows](/gomorpheus/morpheus-cli/wiki/installing-on-windows).
+* [Managing Ruby Gems](#(https://rvm.io/)
+
+
 ### Update to Latest Version
 
 ```bash
 gem update morpheus-cli
 ```
-
-### Troubleshooting
-
-**Windows Guide:** [Installing on Windows](/gomorpheus/morpheus-cli/wiki/installing-on-windows).
-**Installing ruby and gem** A good tool is [RVM](https://rvm.io/).
-
 
 ## Guides
 
