@@ -4,7 +4,7 @@ The Morpheus CLI provides a command line interface for [Morpheus](https://www.mo
 
 ## Installation
 
-The Morpheus CLI is built on Ruby and requires **Ruby 2.0** or newer* to be installed. Most unix based systems should have this installed already.
+The Morpheus CLI is built on Ruby and requires **Ruby 2.0** or newer to be installed. Most unix based systems should have this installed already.
 
 ### Install Using Gem
 
