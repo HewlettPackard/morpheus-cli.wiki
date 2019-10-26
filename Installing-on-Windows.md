@@ -13,7 +13,7 @@ The *--no-document* option is relatively new and can be achieved in previous ver
 A list of installed dependencies should start sliding by the screen. Once this has completed the CLI setup is complete. Now all that must be done is configuring the cli to point to an appliance for use.
 
 ```
-morpheus remote add myapp https://applianceUrl
+morpheus remote add myapp https://yourmorpheus.com
 morpheus remote use myapp
 morpheus login
 ```

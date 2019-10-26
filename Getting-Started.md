@@ -9,7 +9,7 @@ A Prerequisite to running the CLI is to have ruby 2.0.0+ installed (2.5 or great
 The first thing that needs to be done after installing the cli is pointing the cli to the appliance. The CLI can be pointed at many appliances and uses the RESTful OAUTH public developer apis to perform tasks. To set this up simply add a remote appliance with the `morpheus remote add` command
 
 ```
-morpheus remote add myappliance https://applianceUrl
+morpheus remote add myappliance https://yourmorpheus.com
 morpheus remote use myappliance
 morpheus login
 ```
