@@ -11,7 +11,7 @@ gem install morpheus-cli
 ```
 
 * [Installing on Windows](/gomorpheus/morpheus-cli/wiki/installing-on-windows).
-* [Install Ruby and Ruby Gems](https://rvm.io/)
+* [Installing Ruby and Ruby Gems](https://rvm.io/)
 
 ### Update to Latest Version
 
