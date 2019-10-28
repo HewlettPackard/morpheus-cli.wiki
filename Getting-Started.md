@@ -1,4 +1,4 @@
-The morpheus cli is a ruby based cli that provides a lot of functionality out of the box and is rapidly growing in coverage to be able to perform every task that can be performed in the morpheus UI. It is also a great way to get started in exploring the morpheus API and understanding some of the data model aspects.
+The Morpheus CLI is a ruby based command line interface that provides a lot of functionality out of the box and is rapidly growing in coverage to be able to perform every task that can be performed in the Morpheus UI. It is also a great way to get started in exploring the morpheus API and understanding some of the data model aspects.
 
 ## Installation
 
@@ -6,11 +6,11 @@ A Prerequisite to running the CLI is to have ruby 2.0.0+ installed (2.5 or great
 
 ## Setup
 
-The first thing that needs to be done after installing the cli is pointing the cli to the appliance. The CLI can be pointed at many appliances and uses the RESTful OAUTH public developer apis to perform tasks. To set this up simply add a remote appliance with the `morpheus remote add` command
+The first thing that needs to be done after installing the cli is pointing the cli to the appliance. The CLI can be pointed at many appliances and uses the RESTful OAUTH public developer apis to perform tasks. To set this up simply add a remote appliance with the command `morpheus remote add [name] [url]`.
 
 ```
-morpheus remote add myappliance https://yourmorpheus.com
-morpheus remote use myappliance
+morpheus remote add dev https://mymorpheus.com
+morpheus remote use dev
 morpheus login
 ```
 
@@ -19,7 +19,7 @@ There are several commands available when dealing with configuration of remote a
 
 ## Getting Started
 
-To get started with the morpheus cli its helpful to use `morpheus shell`. The [shell](Shell) provides a handy shell with history and some  autocomplete features for learning to use it. All commands mentioned prefixed with `morpheus` can be omitted since we are in shell mode.
+To get started with the CLI, the [shell](Shell) command is helpful. It provides a way to view and search your command history and some autocomplete features for learning the CLI. Most importantly, you do not need to prefix every command with `morpheus `, as you do when working in your operating system's terminal like Bash or PowerShell.
 
 To confirm that we are hooked into the appliance properly lets check our authentication information:
 

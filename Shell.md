@@ -1,6 +1,6 @@
-The CLI provides a command called **shell** that allows you enter an interactive shell.
+The CLI provides a command called **shell** that allows you enter an interactive terminal and execute many morpheus commands.
 
-This is a convenient way to test things out quickly, and to avoid prefixing your commands with `morpheus `
+This is a nice way to test things out quickly.
 
 ## Open a shell
 
@@ -11,12 +11,12 @@ morpheus shell
 Now you may run all the available commands like so:
 
 ```bash
-morpheus> remote use qa
+morpheus> remote use dev
 morpheus> login
 morpheus> clouds list
 ```
 
-To see the list of all available commands, use `help`
+To see the list of all available commands, use `help`.
 
 ```bash
 morpheus> help
@@ -28,7 +28,7 @@ morpheus> help
 
 The **↑** and **↓** arrow keys can be used to navigate through the shell history.
 
-To see a list of all the commands you've executed in a shell, use `history`
+To see a list of all the commands you've executed in a shell, use `history`.
 
 ```bash
 morpheus> history

@@ -14,11 +14,13 @@ Instantiate a new APIClient and login with a username and password.
 
 ```ruby
 require 'morpheus/api'
-client = Morpheus::APIClient.new(url:"https://yourmorpheus.com", verify_ssl: false)
-client.login("admin", "your-morpheus-password")
+client = Morpheus::APIClient.new(url:"http://10.0.2.2:8080")
+client.login("admin", "your-password")
 ```
 
-Setting `verify_ssl: false` is needed to ignore SSL Certificate errors. It should only be used with the a trusted remote Morpheus appliance `url`.
+#### Verify SSL
+
+Using HTTPS with an unverified SSL Certificate causes the CLI to error. This error can be supressed by configuring your client with `verify_ssl: false` to ignore SSL Certificate errors.  Always be sure to point your client to a trusted appliance `url`.
 
 ### Client With Access Token
 
@@ -34,7 +36,7 @@ This example uses environment variables to read the your morpheus url and token.
 You can set your morpheus api environment variables like so:
 
 ```bash
-export MORPHEUS_API_URL="https://yourmorpheus.com"
+export MORPHEUS_API_URL="https://mymorpheus.com"
 export MORPHEUS_API_TOKEN="your-morpheus-access-token"
 ```
 

@@ -3,24 +3,24 @@ The Morpheus CLI can be used to setup a freshly installed Morpheus Appliance.
 First, add your remote appliance with `remote add`
 
 ```bash
-morpheus remote add myappliance https://myappliance.mysite.com --use
+morpheus remote add demo http://10.0.2.2:8080 --use
 ```
 *Note that the `--use` option is not necessary if this is the first and only appliance in your CLI config*
 
-Now, use the `remote setup` command to walk you through setting up your appliance.
+Now run the `remote setup` command to walk you through setting up your appliance.
 
 ```bash
 morpheus remote setup
 ```
 
-This will prompt you for all the settings required to initialize the appliance, and then log you as the new master System Admin user.
+This will prompt you for all the settings required to initialize the appliance, and then log you as the new master user with the role of System Admin.
 
 ```bash
 Morpheus Appliance Setup
 ==================
 
 It looks like you're the first one here.
-Let's initialize your remote appliance at https://myappliance.mysite.com
+Let's initialize your remote appliance at http://10.0.2.2:8080
 
 Create Master account
 ==================
@@ -32,39 +32,39 @@ Create Master User
 
 First Name (optional): 
 Last Name (optional): 
-Username: james
-Email: james@morpheusdata.com
+Username: admin
+Email: admin@demomorpheus.com
 Password: 
 Confirm Password: 
 
 Initial Setup
 ==================
 
-Appliance Name: myappliance
-Appliance URL [http://10.0.2.2:8080/]: https://myappliance.mysite.com
+Appliance Name: demo
+Appliance URL [http://10.0.2.2:8080]: 
 Enable Backups (yes/no) [no]: 
 Enable Monitoring (yes/no) [yes]: 
 Enable Logs (yes/no) [yes]: 
 Initializing the appliance...
 
 You have successfully setup the appliance.
-You are now logged in as the System Admin james.
+You are now logged in as the System Admin admin.
 
 Would you like to apply your License Key now? (yes/no) [yes]:    
 License Key: <your key>
 
 Do you want to create the first group now? (yes/no) [yes]: 
-Name: g1
+Name: dev
 Code (optional): 
 Location (optional): 
-Added group g1
+Added group dev
 
 Morpheus Groups
 ==================
 
    | ID | NAME | LOCATION | CLOUDS | HOSTS
 ---|----|------|----------|--------|------
-=> | 1  | g1   |          | 0      | 0    
+=> | 1  | dev   |          | 0      | 0    
 
 Viewing 1-1 of 1
 
@@ -97,11 +97,12 @@ Cloud Servers (0)
 
 ```
 
-That's it, your appliance is ready for use now, and you've already created your first Group and Cloud.
+Your appliance setup is now complete and you have created your first Group and Cloud.
 
-This command can only be done once.
+The setup command can only be completed once, attempting to run it again will result in an error:
 
 ```bash
 morpheus remote setup
 Appliance has already been setup
 ```
+
