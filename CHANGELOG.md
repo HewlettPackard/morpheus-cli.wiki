@@ -12,7 +12,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New subcommand `monitor-incidents add`. *Requires appliance version 4.2.0* 
 * New command `appliance-settings`. *Requires appliance version 4.2.0*
 * New command `monitor-alerts`. *Requires appliance version 4.1.1*
-* Improved commands `monitor-contacts add` by adding prompting. This was also done for `monitor-checks`, `monitor-groups` and `monitor-apps`.
+* Improved commands `monitor-contacts add`, `monitor-checks`, `monitor-groups` and `monitor-apps` by adding prompting.
 
 ### Fixes
 * Fixed `roles update` to support the `--payload` option.
