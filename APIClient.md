@@ -136,11 +136,11 @@ This is true when the API returns **200 OK**, otherwise an exception is raised. 
 
 ## Error Handling
 
-When an API method does succeed, an exeception will be raised. 
+When an API method does **not** succeed, an [Exception](#Errors) will be raised. 
 
-### Exceptions
+### Errors
 
-The following exceptions can be raised when invoking interface methods.
+The following errors can be encountered when invoking interface methods.
 
 #### RestClient::Exception
 

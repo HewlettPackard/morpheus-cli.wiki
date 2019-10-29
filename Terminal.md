@@ -59,6 +59,48 @@ terminal.execute("remote remove term -y")
 
 Note that this will prompt for input values to login. The option `-N`  can be used to supress prompting, but you will need to pass all the required options.
 
+## Login with Terminal
+
+You can also have your script login directly
+
+```ruby
+require 'morpheus'
+terminal = Morpheus::Terminal.new
+terminal.execute("login")
+```
+
+Or to only login if needed you could use:
+
+```ruby
+require 'morpheus'
+terminal = Morpheus::Terminal.new
+terminal.execute("whoami -q || login")
+```
+
+The above example could be written this way as well:
+
+```ruby
+require 'morpheus'
+terminal = Morpheus::Terminal.new
+r, err = terminal.execute("whoami -q")
+if r != 0
+    terminal.execute("login")
+end
+```
+
+## Login with Terminal
+
+You can also have your script add and remove its own remote each time.
+
+```ruby
+require 'morpheus'
+terminal = Morpheus::Terminal.new
+# terminal.execute("remote get term -q && remote remove term -y")
+terminal.execute("remote add term https://mymorpheus.com --insecure --use -y")
+terminal.execute("remote users list -m 100")
+terminal.execute("remote remove term -y")
+```
+
 ## Terminal Output
 
 Terminal allows directing where output is written to.
