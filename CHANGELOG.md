@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.6
+
+### Fixes
+* Fixed issue with `security-groups get` not displaying anything.
+* Fixed issue with extra "Unexpected Error" being printed some typical errors.
+
 ## 4.1.5
 
 ### Enhancements
