@@ -4,7 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.7
+
+### Fixes
+* Fixed issue with `subnets get -j` causing an error.
+
 ## 4.1.6
+
+### Enhancements
+* New command `subnets` for managing network subnets. This replaces the commands that were named `networks *-subnets`.
 
 ### Fixes
 * Fixed issue with `security-groups get` not displaying anything.
