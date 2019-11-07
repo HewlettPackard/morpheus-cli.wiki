@@ -6,8 +6,13 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 4.1.7
 
+### Enhancements
+* Updated `security-groups add` and `security-groups update` to support the options `--tenants`, `--group-access` and `--visibility`.
+
 ### Fixes
 * Fixed issue with `subnets get -j` causing an error.
+* Renamed `servers install-agent` to `servers make-managed` and added support for option `--install-agent off`.
+* Fixed issue with `instances actions` causing an error.
 
 ## 4.1.6
 
