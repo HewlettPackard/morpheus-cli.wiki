@@ -2,7 +2,7 @@
 
 The Morpheus CLI gem provides the **Morpheus::Terminal** class for use in your own ruby code. This provides an easy way to invoke CLI commands in your own ruby code.  Terminal can share the same configuration with the `morpheus` binary command, or it may be kept separate by using its own [Home Directory](#home-directory).
 
-If you would prefer to interact with the Morpheus API directly and are not interested in executing the CLI commands in their familiar format, then consider using the lower level [APIClient](#apiclient) instead.
+If you would prefer to interact with the Morpheus API directly and are not interested in executing the CLI commands in their familiar format, then consider using the lower level [APIClient](/gomorpheus/morpheus-cli/wiki/APIClient) instead.
 
 ## Home Directory
 
@@ -140,4 +140,4 @@ tail morpheus-terminal.out
 
 The return value of `terminal.execute(cmd)` is an Array with two indexes in the format `[0,nil]`. The first value is the exit code as a number, `0` indicates the command was successful. An error will be indicated by any non zero exit code such as `1`. The second value is the error message a string, `nil`. A command can fail and return non-zero with a nil error message, although is is typical for a command to return the error message with a bad exit code.
 
-If you are looking for JSON data, you're better off using [APIClient](#apiclient) instead.
+If you want to work with JSON data, you're better off using [APIClient](/gomorpheus/morpheus-cli/wiki/APIClient) instead.
