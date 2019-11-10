@@ -4,7 +4,7 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
-## 4.1.7
+## 4.1.8
 
 ### Fixes
 * Fixed issue with monitor commands such as `mute` and `mute-all` displaying 'Unmuted...' instead of 'Muted...'.
