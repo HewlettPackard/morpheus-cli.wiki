@@ -6,6 +6,11 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 4.1.7
 
+### Fixes
+* Fixed issue with monitor commands such as `mute` and `mute-all` displaying 'Unmuted...' instead of 'Muted...'.
+
+## 4.1.7
+
 ### Enhancements
 * Updated `security-groups add` and `security-groups update` to support the options `--tenants`, `--group-access` and `--visibility`.
 
