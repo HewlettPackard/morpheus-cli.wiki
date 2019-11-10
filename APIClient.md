@@ -173,6 +173,7 @@ APIClient provides the following interfaces, each with their own list of methods
 
 * account_groups
 * accounts
+* appliance_settings
 * apps
 * archive_buckets
 * archive_files
@@ -191,7 +192,6 @@ APIClient provides the following interfaces, each with their own list of methods
 * deploy
 * deployments
 * environments
-* execute
 * execute_schedules
 * execution_request
 * file_copy_request
@@ -211,6 +211,7 @@ APIClient provides the following interfaces, each with their own list of methods
 * license
 * load_balancers
 * logs
+* log_settings
 * monitoring
 * monitoring.checks
 * monitoring.groups
@@ -246,6 +247,7 @@ APIClient provides the following interfaces, each with their own list of methods
 * service_plans
 * setup
 * storage_providers
+* subnets
 * task_sets
 * tasks
 * user_groups
@@ -254,4 +256,5 @@ APIClient provides the following interfaces, each with their own list of methods
 * users
 * virtual_images
 * whoami
+* whitelabel_settings
 * wiki
