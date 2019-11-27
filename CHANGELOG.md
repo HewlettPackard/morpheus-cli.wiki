@@ -8,6 +8,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Fixes
 * Fixed issue with monitor commands such as `mute` and `mute-all` displaying 'Unmuted...' instead of 'Muted...'.
+* Fixed issue with `remote-url` option causing 'wrong number of arguments' error.
 
 ## 4.1.7
 
