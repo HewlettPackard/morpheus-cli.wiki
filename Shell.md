@@ -97,7 +97,7 @@ echo
 Now start a new morpheus shell to see it working:
 
 ```bash
-morphehus shell
+morpheus shell
 ```
 
 If you are already in a morpheus shell, you can just use reload:
