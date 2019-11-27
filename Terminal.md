@@ -8,7 +8,7 @@ If you would prefer to interact with the Morpheus API directly and are not inter
 
 The `morpheus` binary itself uses Terminal to execute commands too. So by default, your scripts will share the same environment. That means you will be able to use all the same remote appliance names, urls and saved credentials. The same active appliance and/or group is used by default too. 
 
-If you do not want **Morpheus::Terminal** to share its configuration with the `morpheus` binary, then simply use a different `MORPHEUS_HOME_CLI`.
+If you do not want **Morpheus::Terminal** to share its configuration with the `morpheus` binary, then simply use a different `MORPHEUS_CLI_HOME`.
 
 The default home directory is `~/.morpheus`.
 
@@ -17,7 +17,7 @@ The default home directory is `~/.morpheus`.
 You can export the home directory in your bash environment.
 
 ```bash
-export MORPHEUS_HOME_CLI="~/morpheus-terminal"
+export MORPHEUS_CLI_HOME="~/morpheus-terminal"
 ```
 
 Alternatively, you can set the home directory in your script.
