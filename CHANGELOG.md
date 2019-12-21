@@ -4,6 +4,23 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.9
+
+This release corresponds to the release of the Morpheus API version **4.1.2**.
+
+### Enhancements
+* New command `appliance-settings`
+* New command `provisioning-settings`
+* New command `whitelabel-settings`
+* New command `approvals`
+* New command `budgets`
+* Updated command `cypher put` to support more flexible format and store secret values as a string or object.
+* Updated command `workflows add` to create operational workflows, associate option types and to prompt for inputs.
+* New subcommands `workflows execute` and `tasks execute` to execute operational workflows
+
+### Fixes
+* Fixed an error seen on Windows with select prompting.
+
 ## 4.1.8
 
 ### Fixes
