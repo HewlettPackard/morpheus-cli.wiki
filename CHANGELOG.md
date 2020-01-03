@@ -12,11 +12,17 @@ This release corresponds to the release of the Morpheus API version **4.1.2**.
 * New command `appliance-settings`
 * New command `provisioning-settings`
 * New command `whitelabel-settings`
+* New command `log-settings`
 * New command `approvals`
 * New command `budgets`
-* Updated command `cypher put` to support more flexible format and store secret values as a string or object.
+* New command `health`
+* New command `service-plans`
+* New command `prices`
+* New command `price-sets`
+* Updated command `logs` output format to match more closely with the UI. This includes `logs list`, `instances logs`, `apps logs`, etc.
+* Updated command `cypher put` to support more flexible format and store secret values as a string or object. Default TTL is now unlimited (0.)
 * Updated command `workflows add` to create operational workflows, associate option types and to prompt for inputs.
-* New subcommands `workflows execute` and `tasks execute` to execute operational workflows
+* New subcommands `workflows execute` and `tasks execute`.
 
 ### Fixes
 * Fixed an error seen on Windows with select prompting.
