@@ -26,6 +26,7 @@ This release corresponds to the release of the Morpheus API version **4.1.2**.
 
 ### Fixes
 * Fixed an error seen on Windows with select prompting.
+* Fixed shell prompt still having ansi coloring with `shell -C` and after `coloring off`.
 
 ## 4.1.8
 
