@@ -23,10 +23,12 @@ This release corresponds to the release of the Morpheus API version **4.1.2**.
 * Updated command `cypher put` to support more flexible format and store secret values as a string or object. Default TTL is now unlimited (0.)
 * Updated command `workflows add` to create operational workflows, associate option types and to prompt for inputs.
 * New subcommands `workflows execute` and `tasks execute`.
+* Updated prompting to support `dependsOnCode` option type setting. This improves prompting for commands like `instances add` where irrelevant or duplicate option prompts could be seen.
 
 ### Fixes
 * Fixed an error seen on Windows with select prompting.
 * Fixed shell prompt still having ansi coloring with `shell -C` and after `coloring off`.
+* Fix issue with `-r [remote]` still using the previous remote's active group for `instances add`, `clusters add`, `apps add`
 
 ## 4.1.8
 
