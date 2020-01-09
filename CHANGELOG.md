@@ -28,7 +28,8 @@ This release corresponds to the release of the Morpheus API version **4.1.2**.
 ### Fixes
 * Fixed an error seen on Windows with select prompting.
 * Fixed shell prompt still having ansi coloring with `shell -C` and after `coloring off`.
-* Fix issue with `-r [remote]` still using the previous remote's active group for `instances add`, `clusters add`, `apps add`
+* Fixed issue with `-r [remote]` still using the previous remote's active group for `instances add`, `clusters add`, `apps add`.
+* Fixed issue with the `-F`, `--fields` not excluding keys outside of the object scope. eg. `meta: {...}`.
 
 ## 4.1.8
 
