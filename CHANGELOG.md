@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.1.10
+
+### Fixes
+* Fixed `service-plans deactivate` missing confirmation prompt.
+
 ## 4.1.9
 
 This release corresponds to the release of the Morpheus API version **4.1.2**.
