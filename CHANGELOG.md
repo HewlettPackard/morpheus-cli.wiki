@@ -24,7 +24,7 @@ This release corresponds to the release of the Morpheus API version **4.2**.
 ### Fixes
 * Fixed `tasks update --payload` not being supported.
 * Fixed `prices add` and `price-sets add` prompts to match -O options
-* Fixed `cluster-layouts add` prompts to match -O options
+* Fixed `library-cluster-layouts add` prompts to match -O options
 
 ## 4.1.10
 
