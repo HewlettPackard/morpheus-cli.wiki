@@ -4,6 +4,28 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2
+
+This release corresponds to the release of the Morpheus API version **4.2**.
+
+### Enhancements
+* New command `network-routers`
+* New option `networks add --group`
+* New options `tasks add --source --url` for task types that supporting file-content instead of script content. ie. Groovy and Python
+* Updated command `tasks get` with improved output format.
+* New command `library-spec-templates`
+* Updated commands `library-option-types`, `library-option-lists` by adding , `library-scripts`, and `library-file-templates` with prompting and standard option support.
+* New option `library-instance-types add --option-types [x,y,z]`.
+* New option `clusters add --worker-count N` and `clusters add-worker -n N`
+* New option `service-plans update --active`.
+* Updated `jobs add` to support `--schedule datetime --datetime DATE`.
+* New option `instances add --ports ARRAY` and prompting for exposed ports.
+
+### Fixes
+* Fixed `tasks update --payload` not being supported.
+* Fixed `prices add` and `price-sets add` prompts to match -O options
+* Fixed `cluser-layouts add` prompts to match -O options
+
 ## 4.1.10
 
 ### Fixes
