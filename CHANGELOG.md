@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.1
+
+### Enhancements
+* New subcommand `service-plans activate`
+
+### Fixes
+* Fixed `instances add` potential 500 error when retrieving datastores.
+
+
 ## 4.2
 
 This release corresponds to the release of the Morpheus API version **4.2**.
