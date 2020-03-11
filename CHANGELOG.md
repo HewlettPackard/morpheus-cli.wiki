@@ -10,7 +10,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New subcommand `service-plans activate`
 
 ### Fixes
-* Fixed `instances add` potential 500 error when retrieving datastores.
+* Fixed 404 error when fetching layout seen when pointing at appliance versions older than 4.2.  This change is to use /library instead of /libray-instance-types when for those resources.
 
 
 ## 4.2
