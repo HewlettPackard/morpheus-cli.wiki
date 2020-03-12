@@ -4,13 +4,23 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.2
+
+### Enhancements
+* New command `invoices`
+
+### Fixes
+* Fixed `instances add` requiring Library permission to fetch layout.
+* Fixed `instances add` requiring Clouds permission to fetch datastores.
+* Fixed `instances add` potential 500 error when retrieving datastores.
+
 ## 4.2.1
 
 ### Enhancements
 * New subcommand `service-plans activate`
 
 ### Fixes
-* Fixed 404 error when fetching layout seen when pointing at appliance versions older than 4.2.  This change is to use /library instead of /libray-instance-types when for those resources.
+* Fixed 404 error when fetching layout seen when pointing at appliance versions older than 4.2.  This change is to use /library instead of /libray/instance-types when for those resources.
 
 
 ## 4.2
