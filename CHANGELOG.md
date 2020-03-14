@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.3
+
+### Enhancements
+* TBD
+
+### Fixes
+* Fixed `clouds add` groups dropdown being limited to 25.
+* Fixed multiselect option types not working when passed in eg. `--tenants "one, two"`
+
 ## 4.2.2
 
 ### Enhancements
