@@ -7,7 +7,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 4.2.3
 
 ### Enhancements
-* TBD
+* Updated command `invoices` to show more info and make `--raw-data` an option.
 
 ### Fixes
 * Fixed `clouds add` groups dropdown being limited to 25.
