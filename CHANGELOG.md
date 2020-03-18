@@ -4,8 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.7
 
-## 4.2.4 - 4.2.5
+### Enhancements
+* New options `--wrap` and `--all-fields` for `list` commands.
+
+### Fixes
+* TBD
+
+
+## 4.2.4 - 4.2.6
 
 ### Fixes
 * Fixes for new `invoices`  command.
