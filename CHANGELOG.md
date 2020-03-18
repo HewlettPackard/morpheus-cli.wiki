@@ -7,10 +7,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 4.2.7
 
 ### Enhancements
-* New options `--wrap` and `--all-fields` for `list` commands.
-
-### Fixes
-* TBD
+* New options `--wrap` and `--all-fields` for all `list` commands.
+* New option `remote check --all` that works just like `remote check-all`.
+* Updated command `groups current` to support `--remote` option.
 
 
 ## 4.2.4 - 4.2.6
