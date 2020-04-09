@@ -9,8 +9,28 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * New options `--wrap` and `--all-fields` for all `list` commands.
 * New option `remote check --all` that works just like `remote check-all`.
+* New option `curl -v`.
 * Updated command `groups current` to support `--remote` option.
+* Updated command `apps add` Environment prompt to be a select instead of text.
+* Updated command `apps add` Environment prompt to be a select instead of text.
+* Updated `apps list` and `apps get` to display Environment
+* Changed *No records found* messages to be cyan instead of yellow.
+* New option `--can-manage` for `security-groups add/update`.
+* Changed `workflows get` to just show TASK ID in the tasks list, and no longer display ID ('taskSetTaskId').
+* Renamed 'Tags' to 'Labels' in `instances get`
+* Renamed option `--tags` to `--labels` for `instances add`.
+* Added options `--labels` and `--metadata` to `instances add`
+* Updated command `users permissions` and `users get --all` to show all access. *requires api 4.2.1*
+* Updated command `whitelabel-settings` to support `--account` option. *requires api 4.2.1*
+* New subcommand `clouds refresh`. *requires api 4.2.1*
+* New command `guidance`. *requires api 4.2.1*
 
+### Fixes
+* Fix `apps add` not using blueprint values for layout,plan,networks,volumes,etc.
+* Fix `apps add` not printing some error messages eg. 'name must be unique'.
+* Fix `instances add --security-groups` causing invalid argument error.
+* Fix `instances add` infinite *name must be unique* error when `--no-prompt` is used.
+* Fix `passwd` extraneous output 'args is'.
 
 ## 4.2.4 - 4.2.6
 
