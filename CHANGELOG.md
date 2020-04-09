@@ -9,6 +9,10 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * New option `workflows list --type`. *requires api 4.2.1*
 
+### Fixes
+* Fix `apps add` including `-O networkInterface` options when the blueprint has that field locked. This fixes potential serverside error 'ip address required'.
+* Fix `users permissions` error when using older appliance versions.
+
 ## 4.2.7
 
 ### Enhancements
