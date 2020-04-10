@@ -9,6 +9,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * New subcommand `remote view`.
 
+### Fixes
+* Grooming of some --help info.
+
 ## 4.2.8
 
 ### Enhancements
