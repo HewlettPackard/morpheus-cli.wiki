@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.9
+
+### Enhancements
+* New subcommand `remote view`.
+
 ## 4.2.8
 
 ### Enhancements
