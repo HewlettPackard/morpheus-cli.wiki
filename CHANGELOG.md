@@ -10,6 +10,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * New subcommand `remote view`.
 
 ### Fixes
+* Fixed error seen with `instances import-snapshot`
 * Grooming of some --help info.
 
 ## 4.2.8
