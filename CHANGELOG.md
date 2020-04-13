@@ -8,9 +8,11 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * New subcommand `remote view`.
+* Removed deprecated command `instances update-notes`.
 
 ### Fixes
 * Fixed error seen with `instances import-snapshot`
+* Fixed `instances add` payload duplicating `plan`.
 * Grooming of some --help info.
 
 ## 4.2.8
