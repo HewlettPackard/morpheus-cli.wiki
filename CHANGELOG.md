@@ -9,6 +9,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * New subcommand `remote view`.
 * New subcommand `remote version`.
+* New subcommand `ping`.
 * Updated `instances` command renaming options `--created-by` to `--owner`
 * Updated `apps` command to show Owner.
 * Updated `blueprints` command to support Owner.
@@ -24,6 +25,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Fixed error seen with `instances import-snapshot`
 * Fixed `instances add` payload duplicating `plan`.
 * Grooming of help info for `instances`, `apps` and `blueprints`.
+* Fixed `--quiet` option still printing a newline.
 
 ## 4.2.8
 
