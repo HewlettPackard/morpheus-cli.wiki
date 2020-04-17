@@ -13,6 +13,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated `apps` command to show Owner.
 * Updated `blueprints` command to support Owner.
 * Updated `blueprints` and `apps` command to show more information.
+* New subcommand `invoices refresh`.
+* Updated `invoices list -c CLOUD` so that name can be passed instead of just id.
 * New option `apps update --owner`. *requires api 4.2.1*
 * Removed deprecated command `instances update-notes`.
 
