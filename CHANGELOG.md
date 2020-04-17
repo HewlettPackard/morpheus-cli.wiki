@@ -8,21 +8,31 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Enhancements
 * New subcommand `remote view`.
+* New subcommand `remote version`.
+* Updated `instances` command renaming options `--created-by` to `--owner`
+* Updated `apps` command to show Owner.
+* Updated `blueprints` command to support Owner.
+* Updated `blueprints` and `apps` command to show more information.
+* New option `apps update --owner`. *requires api 4.2.1*
 * Removed deprecated command `instances update-notes`.
+
+*Some of these enhancements require remote version **4.2.1** to behave properly.*
 
 ### Fixes
 * Fixed error seen with `instances import-snapshot`
 * Fixed `instances add` payload duplicating `plan`.
-* Grooming of some --help info.
+* Grooming of help info for `instances`, `apps` and `blueprints`.
 
 ## 4.2.8
 
 ### Enhancements
-* New option `workflows list --type`. *requires api 4.2.1*
+* New option `workflows list --type`.
 
 ### Fixes
 * Fix `apps add` including `-O networkInterface` options when the blueprint has that field locked. This fixes potential serverside error 'ip address required'.
 * Fix `users permissions` error when using older appliance versions.
+
+*Some of these enhancements require remote version **4.2.1** to behave properly.*
 
 ## 4.2.7
 
@@ -44,6 +54,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated command `whitelabel-settings` to support `--account` option. *requires api 4.2.1*
 * New subcommand `clouds refresh`. *requires api 4.2.1*
 * New command `guidance`. *requires api 4.2.1*
+
+*Some of these enhancements require remote version **4.2.1** to behave properly.*
 
 ### Fixes
 * Fix `apps add` not using blueprint values for layout,plan,networks,volumes,etc.
