@@ -4,12 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
-## 4.2.9
+## 4.2.10
+
 
 ### Enhancements
-* New subcommand `remote view`.
+* Prompt for credentials by default, instead of erroring. This was the behavior a long time ago, and now it is once again.
+* Improved output of `remote list` and `remote get`
+* Changed `remote get` to refresh status and version by default, can use option `--offline` to avoid this.
+* Changed `remote get` to work like `remote current` when called with 0 arguments
 * New subcommand `remote version`.
-* New subcommand `ping`.
+* New subcommand `remote view`.
+* New command `setup` that works like `remote setup` and `remote check`.
+* New command `ping`.
 * Updated `instances` command renaming options `--created-by` to `--owner`
 * Updated `apps` command to show Owner.
 * Updated `blueprints` command to support Owner.
@@ -26,6 +32,11 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Fixed `instances add` payload duplicating `plan`.
 * Grooming of help info for `instances`, `apps` and `blueprints`.
 * Fixed `--quiet` option still printing a newline.
+* Fixed issues with `--remote-url` option, it could cause errors or otherwise behave incorrectly.
+
+## 4.2.9
+
+*Does not exist, skipped release 4.2.9 in favor of calling it 4.2.10*
 
 ## 4.2.8
 
