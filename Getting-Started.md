@@ -16,6 +16,9 @@ morpheus login
 
 There are several commands available when dealing with configuration of remote appliances. To see what commands are available just type `morpheus remote`.
 
+The above setup is redundant, because the first remote added is used by default and `remote add` will prompt to login (or setup), and the first remote added is used by default. Prompting can be skipped with `-N` or `--quiet`, for example with the command `remote add dev https://mymorpheus.com -N --use`
+
+If you want to have the client Ignore SSL Errors, use `--insecure`, for example with the command `remote add dev https://mymorpheus.com --insecure`.
 
 ## Getting Started
 
@@ -36,65 +39,151 @@ Username: david
 Email: david@morpheusdata.com
 Role: System Admin
 
-Remote Appliance
+Current User | dev http://localhost:8080
 ==================
 
-Name: demo
-Url: https://demo.morpheusdata.com
-Build Version: 2.10.0
+      ID: 127
+  Tenant: Labs (Master Account)
+    Name: David E
+Username: david
+   Email: david@morpheusdata.com
+    Role: System Admin
+
 ```
 
 Fantastic! We are now ready to start our adventure in the Morpheus CLI. If this command fails please be sure to verify the appliance url entered previously is correct, and also verify the provided credentials are correctly entered.
 
-While the CLI is relatively young there are a ton of features provided with it that can make it very convenient for working with morpheus. There are several base commands with subcommands within for example. Lets look at what happens when we simply type `morpheus` on the command line:
+While the CLI is always under development, it provides a ton of features that that make working with the morpheus api easy. There are several base commands with subcommands within for example. Lets look at what happens when we simply type `morpheus` on the command line:
 
 ```
+morpheus: [command] argument is required.
 Usage: morpheus [command] [options]
-
 Commands:
-	remote
-	login
-	logout
-	whoami
-	groups
-	clouds
-	hosts
-	load-balancers
-	shell
-	tasks
-	workflows
-	deployments
-	instances
-	apps
-	app-templates
-	deploy
-	license
-	instance-types
-	security-groups
-	security-group-rules
-	accounts
-	users
-	roles
-	key-pairs
-	virtual-images
-	library
-	version
+    access-token
+    activity
+    alias
+    appliance-settings
+    approvals
+    apps
+    archives
+    backup-settings
+    benchmark
+    blueprints
+    budgets
+    clouds
+    clusters
+    containers
+    cypher
+    datastores
+    deploy
+    deployments
+    edit-profile
+    edit-rc
+    environments
+    execute-schedules
+    execution-request
+    file-copy-request
+    groups
+    guidance
+    health
+    hosts
+    image-builder
+    instance-types
+    instances
+    integrations
+    invoices
+    jobs
+    key-pairs
+    library-cluster-layouts
+    library-file-templates
+    library-instance-types
+    library-layouts
+    library-node-types
+    library-option-lists
+    library-option-types
+    library-scripts
+    library-spec-templates
+    library-upgrades
+    license
+    load-balancers
+    log-settings
+    login
+    logout
+    logs
+    monitor-alerts
+    monitor-apps
+    monitor-checks
+    monitor-contacts
+    monitor-groups
+    monitor-incidents
+    network-domains
+    network-groups
+    network-pool-servers
+    network-pools
+    network-proxies
+    network-routers
+    network-services
+    networks
+    passwd
+    ping
+    policies
+    power-schedules
+    price-sets
+    prices
+    process
+    provisioning-licenses
+    provisioning-settings
+    recent-activity
+    remote
+    reports
+    resource-folders
+    resource-pools
+    roles
+    security-groups
+    service-plans
+    setup
+    shell
+    storage-buckets
+    subnets
+    tasks
+    tenants
+    user-groups
+    user-settings
+    user-sources
+    users
+    version
+    virtual-images
+    whitelabel-settings
+    whoami
+    wiki
+    workflows
+Options:
+    -e, --exec EXPRESSION            Execute the command(s) expression. This is an alternative to passing [command] [options]
+        --noprofile                  Do not read and execute the personal initialization script .morpheus_profile
+    -C, --nocolor                    Disable ANSI coloring
+    -B, --benchmark                  Print benchmark time after the command is finished.
+    -V, --debug                      Print extra output for debugging.
+    -v, --version                    Print the version.
+    -h, --help                       Print this help
+
+For more information, see https://github.com/gomorpheus/morpheus-cli/wiki
 ```
+
+The cli is split into commands. Many of these commands have subcommands available for performing certain actions. For example lets look at `morpheus users`
 	
-	As you can see the cli is split into sections. Each of. these sections has subcommands available for performing certain actions. For example lets look at `morpheus instances`
-	
 ```
-morpheus> instances
-
-Usage: morpheus instances [list,add,remove,stop,start,restart,backup,run-workflow,stop-service,start-service,restart-service,resize,upgrade,clone,envs,setenv,delenv] [name]
-
+morpheus: [command] argument is required
+Usage: morpheus users [command] [options]
+Commands:
+    add
+    count
+    get
+    list
+    passwd
+    permissions
+    remove
+    update
 ```
-
-These commands typically make it easier to figure out what command subsets are available and the CLI documentation can provide helpful information in more depth on each command option.
-
-## Provisioning
-
-To get started provisioning instances from the CLI a few prerequisite commands must be setup in the CLI. First we must decide what `Group` we want to provision into.  We can first get a list of available groups to use by running `morpheus groups list`
 
 ```
 morpheus> groups list
@@ -102,24 +191,28 @@ morpheus> groups list
 Morpheus Groups
 ==================
 
-
-=  Automation - denver
+   Automation - denver
 => Demo - Multi
-=  Morpheus AWS - US-West
-=  Morpheus Azure - US West
-=  Morpheus Google - Auto
-=  morpheus-approvals - 
-=  NIck-Demo - Chicago
-=  San Mateo Hyper-V - San Mateo, CA
-=  San Mateo Nutanix - San Mateo, CA
-=  San Mateo Openstack - San Mateo, CA
-=  San Mateo Servers - San Mateo, CA
-=  San Mateo UCS - San Mateo, CA
-=  San Mateo Vmware - San Mateo, CA
-=  San Mateo Xen - San Mateo, CA
-=  snow-approvals - 
-=  SoftLayer - Dallas-9
+   Morpheus AWS - US-West
+   Morpheus Azure - US West
+   Morpheus Google - Auto
+   morpheus-approvals - 
+   NIck-Demo - Chicago
+   San Mateo Hyper-V - San Mateo, CA
+   San Mateo Nutanix - San Mateo, CA
+   San Mateo Openstack - San Mateo, CA
+   San Mateo Servers - San Mateo, CA
+   San Mateo UCS - San Mateo, CA
+   San Mateo Vmware - San Mateo, CA
+   San Mateo Xen - San Mateo, CA
+   snow-approvals - 
+   SoftLayer - Dallas-9
+
+Viewing 1-16 of 16
+
 ```
+
+<!-- todo: update this. groups list has changed, it's a table now with id,name,location,clouds,hosts -->
 
 In the above example the currently active group is `Demo` as can be seen by the `=>` symbol to the left of the group name. To switch groups simply run:
 
@@ -131,7 +224,7 @@ This now becomes the active group we would like to provision into. Another thing
 
 
 ```
-morpheus clouds list -g [groupName]
+morpheus clouds list -g "San Mateo Xen"
 ```
 
 This will scope the clouds command to list only clouds in the group specified.
