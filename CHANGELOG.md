@@ -34,6 +34,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Grooming of help info for `instances`, `apps` and `blueprints`.
 * Fixed `--quiet` option still printing a newline.
 * Fixed issues with `--remote-url` option, it could cause errors or otherwise behave incorrectly.
+* Fixed issue with `instances add` using the wrong version when specified with `-O layout=ID` instead of `--layout ID`
 
 ## 4.2.9
 
