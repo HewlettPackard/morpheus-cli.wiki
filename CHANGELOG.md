@@ -21,8 +21,10 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated `blueprints` command to support Owner.
 * Updated `blueprints` and `apps` command to show more information.
 * Updated `invoices list -c CLOUD` so that name can be passed instead of just id.
-* New option `apps update --owner`. *requires api 4.2.1*
+* New option `apps update --owner`.
 * Removed deprecated command `instances update-notes`.
+* New subcommand `library-layouts update-permissions`.
+* Changed the way role permission access values displayed, so they look more like a grid and full is green, while other values are cyan.
 
 *Some of these enhancements require remote version **4.2.1** to behave properly.*
 
