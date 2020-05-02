@@ -14,8 +14,10 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Changed `remote get` to work like `remote current` when called with 0 arguments
 * New subcommand `remote version`.
 * New subcommand `remote view`.
-* New command `setup` that works like `remote setup` and `remote check`.
-* New command `ping`.
+* New command `setup` that works like `remote setup`
+* New command `ping` that works like `remote check`
+* New command `activity` that works like `recent-activity`
+* Deprecated `recent-activity`
 * Updated `instances` command renaming options `--created-by` to `--owner`
 * Updated `apps` command to show Owner.
 * Updated `blueprints` command to support Owner.
@@ -35,6 +37,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Fixed `--quiet` option still printing a newline.
 * Fixed issues with `--remote-url` option, it could cause errors or otherwise behave incorrectly.
 * Fixed issue with `instances add` using the wrong version when specified with `-O layout=ID` instead of `--layout ID`
+* Fix `library-layouts get ID` 404 error incorrectly saying 'Instance Type not found'
 
 ## 4.2.9
 
