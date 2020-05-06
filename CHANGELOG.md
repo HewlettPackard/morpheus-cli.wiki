@@ -38,6 +38,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Fixed issues with `--remote-url` option, it could cause errors or otherwise behave incorrectly.
 * Fixed issue with `instances add` using the wrong version when specified with `-O layout=ID` instead of `--layout ID`
 * Fix `library-layouts get ID` 404 error incorrectly saying 'Instance Type not found'
+* Fix `clouds add` not merging `-O` options into the payload
 
 ## 4.2.9
 
