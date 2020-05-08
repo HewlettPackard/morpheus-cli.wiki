@@ -39,6 +39,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Fixed issue with `instances add` using the wrong version when specified with `-O layout=ID` instead of `--layout ID`
 * Fix `library-layouts get ID` 404 error incorrectly saying 'Instance Type not found'
 * Fix `clouds add` not merging `-O` options into the payload
+* Fixed `invoices` cost display issues
 
 ## 4.2.9
 
