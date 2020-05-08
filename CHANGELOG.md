@@ -6,11 +6,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 4.2.11
 
-### Enhancements
-* TBD
-
 ### Fixes
-* Fixed `ping` resulting in an error when used on older appliances. Now it falls back to use /api/setup/check so it can be used with older appliances.
+* Fixed `ping` resulting in an error when used on older appliances. Now it falls back to use /api/setup/check instead of erroring.
+* Fixed `remote setup` error and also improved error handling for `setup --remote-url` with an insecure url.
 
 ## 4.2.10
 
