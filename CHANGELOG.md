@@ -4,8 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
-## 4.2.10
+## 4.2.11
 
+### Enhancements
+* TBD
+
+### Fixes
+* Fixed `ping` resulting in an error when used on older appliances. Now it falls back to use /api/setup/check so it can be used with older appliances.
+
+## 4.2.10
 
 ### Enhancements
 * Prompt for credentials by default, instead of erroring. This was the behavior a long time ago, and now it is once again.
