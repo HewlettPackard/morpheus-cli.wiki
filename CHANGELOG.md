@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.12
+
+### Fixes
+* Fixed several issues with `invoices` and `projects` .
+
 ## 4.2.11
 
 ### Fixes
