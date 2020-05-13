@@ -6,6 +6,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 4.2.12
 
+This release corresponds to the release of the Morpheus API version **4.2.1**.
+
 ### Fixes
 * Fixed several issues with `invoices`.
 
