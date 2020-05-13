@@ -7,7 +7,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 4.2.12
 
 ### Fixes
-* Fixed several issues with `invoices` and `projects` .
+* Fixed several issues with `invoices`.
 
 ## 4.2.11
 
