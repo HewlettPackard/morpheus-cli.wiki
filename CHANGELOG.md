@@ -4,6 +4,19 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.14
+
+### Fixes
+* Fixed `login -T` always resulting in *Token not valid* error.
+
+## 4.2.13
+
+### Enhancements
+* Improved `logs list` output, the message output will flex to the width of the terminal and show more than one line, also new option `--table` is available. This also impacts `health logs` , `instances logs`, etc.
+
+### Fixes
+* Fixed `remote add --insecure` not working.
+
 ## 4.2.12
 
 This release corresponds to the release of the Morpheus API version **4.2.1**.
