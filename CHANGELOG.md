@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.15
+
+### Fixes
+* Fixed `tasks add add --no-prompt` still prompting for Content Ref. This fixes `spec-templates add` as well.
+
 ## 4.2.14
 
 ### Fixes
