@@ -4,10 +4,19 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.16
+
+### Enhancements
+* Enhancements to `invoices` command including a new option `--sig` and some other tweaks to the way data is displayed.
+
 ## 4.2.15
+
+### Enhancements
+* `library-option-types add` support for `--exportMeta` to `Export as Tag`. 
 
 ### Fixes
 * Fixed `tasks add add --no-prompt` still prompting for Content Ref. This fixes `spec-templates add` as well.
+* Fix `library-option-types add` and `update` support for the `-O` option.
 
 ## 4.2.14
 
