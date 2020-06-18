@@ -7,7 +7,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 ## 4.2.16
 
 ### Enhancements
-* Enhancements to `invoices` command including a new option `--sig` and some other tweaks to the way data is displayed.
+* Updated `invoices` command to support new option `--sig` and some other tweaks to the way data is displayed.
 
 ## 4.2.15
 
