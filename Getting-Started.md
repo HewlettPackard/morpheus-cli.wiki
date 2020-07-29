@@ -1,28 +1,40 @@
-The Morpheus CLI is a ruby based command line interface that provides a lot of functionality out of the box and is rapidly growing in coverage to be able to perform every task that can be performed in the Morpheus UI. It is also a great way to get started in exploring the morpheus API and understanding some of the data model aspects.
+The Morpheus CLI is a command line interface for the Morpheus appliance. It is a powerful tool for automating the management of your Morpheus appliance, and it also provides a way to explore the data model and available operations of the [Morpheus API](https://apidocs.morpheusdata.com/).
 
 ## Installation
 
-A Prerequisite to running the CLI is to have ruby 2.0.0+ installed (2.5 or greater recommended). Once the ruby runtime is installed simply use rubygems to install the cli `gem install morpheus-cli`. Once the gem is installed all cli commands can be run on the shell via `morpheus`. 
+A Prerequisite to running the Morpheus CLI is to have ruby 2.5 or newer installed. Once the ruby runtime is installed simply use rubygems to install the cli. 
+
+```
+gem install morpheus-cli
+```
+
+Once the gem is installed, all the cli commands can be run on the shell via the `morpheus` executable. 
 
 ## Setup
 
-The first thing that needs to be done after installing the cli is pointing the cli to the appliance. The CLI can be pointed at many appliances and uses the RESTful OAUTH public developer apis to perform tasks. To set this up simply add a remote appliance with the command `morpheus remote add [name] [url]`.
+The first thing that needs to be done after installation is to point the cli to the appliance. To point to a new appliance, run `morpheus remote add [name] [url]`.
 
 ```
-morpheus remote add dev https://mymorpheus.com
-morpheus remote use dev
-morpheus login
+morpheus remote add demo https://mymorpheus.com
 ```
 
-There are several commands available when dealing with configuration of remote appliances. To see what commands are available just type `morpheus remote`.
+This creates the new remote configuration and will prompt you to login. Prompting can be skipped by using `-N` or `--quiet`.
 
-The above setup is redundant, because the first remote added is used by default and `remote add` will prompt to login (or setup), and the first remote added is used by default. Prompting can be skipped with `-N` or `--quiet`, for example with the command `remote add dev https://mymorpheus.com -N --use`
+By default, the cli will error if the appliance is using an untrusted SSL certificate. If you need to have the client Ignore SSL Errors, use `remote add --insecure` or update the existing remote with `remote update demo --insecure`. 
 
-If you want to have the client Ignore SSL Errors, use `--insecure`, for example with the command `remote add dev https://mymorpheus.com --insecure`.
+You can add as many remote configurations to the cli as you'd like, each remote name must be unique, but you can have many configurations that use the same appliance url.
+
+To switch to a different remote, run `remote use [name]`.  If the remote is the first one being added to the cli configuration, it will be used by default.
+
+Or to switch to having no active remote, run `remote unuse`. 
+
+To see your configured remotes, run `remote list`. 
+
+When morpheus executes a command that requires establishing a connection to a remote, the active remote will be used by default.  Alternatively, you may specify which remote to use for each command by including the  `-r [remote]` option, for example `morpheus whoami -r staging`. It is also possible to run commands without adding a remote by using the `--remote-url` option, for example `morpheus ping --remote-url https://staging.mymorpheus.com --insecure`
 
 ## Getting Started
 
-To get started with the CLI, the [shell](Shell) command is helpful. It provides a way to view and search your command history and some autocomplete features for learning the CLI. Most importantly, you do not need to prefix every command with `morpheus `, as you do when working in your operating system's terminal like Bash or PowerShell.
+To get started with the CLI, the [shell](Shell) command is very helpful. It provides a way to view and search your command history as well as autocomplete functionality for learning the CLI. Most importantly, you do not need to prefix every command with `morpheus ` and it saves time since the ruby runtime does not need to be reloaded for each command you run.
 
 To confirm that we are hooked into the appliance properly lets check our authentication information:
 
@@ -39,7 +51,7 @@ Username: david
 Email: david@morpheusdata.com
 Role: System Admin
 
-Current User | dev http://localhost:8080
+Current User | demo http://localhost:8080
 ==================
 
       ID: 127
@@ -53,7 +65,13 @@ Username: david
 
 Fantastic! We are now ready to start our adventure in the Morpheus CLI. If this command fails please be sure to verify the appliance url entered previously is correct, and also verify the provided credentials are correctly entered.
 
-While the CLI is always under development, it provides a ton of features that that make working with the morpheus api easy. There are several base commands with subcommands within for example. Lets look at what happens when we simply type `morpheus` on the command line:
+The CLI is under active development and new features are added as the Morpheus appliance expands its capabilities. You can see which commands are available by invoking the cli without any arguments:
+
+```shell
+morpheus
+```
+
+This returns an error about the missing `[command]` argument and prints the available commands and options.
 
 ```
 morpheus: [command] argument is required.
@@ -191,40 +209,34 @@ morpheus> groups list
 Morpheus Groups
 ==================
 
-   Automation - denver
-=> Demo - Multi
-   Morpheus AWS - US-West
-   Morpheus Azure - US West
-   Morpheus Google - Auto
-   morpheus-approvals - 
-   NIck-Demo - Chicago
-   San Mateo Hyper-V - San Mateo, CA
-   San Mateo Nutanix - San Mateo, CA
-   San Mateo Openstack - San Mateo, CA
-   San Mateo Servers - San Mateo, CA
-   San Mateo UCS - San Mateo, CA
-   San Mateo Vmware - San Mateo, CA
-   San Mateo Xen - San Mateo, CA
-   snow-approvals - 
-   SoftLayer - Dallas-9
+   ID  | NAME       | LOCATION                         | CLOUDS | HOSTS
+-------|------------|----------------------------------|--------|------
+   23  | Ansible    | Defaults to Ansible Dev          | 4      | 37   
+   19  | Chef       | Defaults to Chef Demo bootstrap  | 2      | 25   
+=> 2   | Demo       | 24 hour expiration policy        | 23     | 60   
+   548 | Developer  |                                  | 0      | 0    
+   371 | DevTest    | 2 day Shutdown, 7 day expiration | 12     | 42   
+   50  | Production | Approval Required                | 7      | 46   
+   366 | Puppet     | Demo Puppet Master               | 0      | 0    
+   424 | SaltStack  | Defaults to Salt Master prod     | 1      | 12   
+   443 | ServiceNow | ServiceNow Approval, CMDB        | 3      | 34   
+   447 | Tower      |                                  | 1      | 12   
 
-Viewing 1-16 of 16
+Viewing 1-10 of 10
 
 ```
-
-<!-- todo: update this. groups list has changed, it's a table now with id,name,location,clouds,hosts -->
 
 In the above example the currently active group is `Demo` as can be seen by the `=>` symbol to the left of the group name. To switch groups simply run:
 
 ```
-morpheus groups use "San Mateo Xen"
+morpheus groups use "Developer"
 ```
 
 This now becomes the active group we would like to provision into. Another thing to know before provisioning is we do have to also specify the cloud we want to provision into . This does require the cloud be in the group that is currently active. To see a list of clouds in the relevant group simpyl run:
 
 
 ```
-morpheus clouds list -g "San Mateo Xen"
+morpheus clouds list -g "Developer"
 ```
 
 This will scope the clouds command to list only clouds in the group specified.
@@ -293,17 +305,6 @@ Options
  * Auto - Cluster [autoCluster]
  * Auto - Datastore [auto]
  * cluster: labs-ds-cluster - 2.9TB Free [19]
- * store: ds-130-root - 178.5GB Free [5]
- * store: ds-130-vm - 699.0GB Free [6]
- * store: ds-131-root - 191.3GB Free [1]
- * store: ds-131-vm - 798.9GB Free [9]
- * store: ds-132-root - 191.2GB Free [4]
- * store: ds-132-vm - 799.4GB Free [10]
- * store: ds-177-root - 399.4GB Free [3]
- * store: labs-vm - 2.9TB Free [18]
- * store: VeeamBackup_WIN-0JNJSO32KI4 - 5.1GB Free [8]
- * store: VeeamBackup_WIN-QGARB6FA1GQ - 2.7GB Free [17]
-
 
 Root Datastore ['?' for options]: Auto - Cluster
 Add data volume? (yes/no): no
@@ -326,7 +327,7 @@ Options
 Resource Pool ['?' for options]: resgroup-2160
 ```
 
-As can be seen in the example above, the CLI nicely prompts the user for input on required options for provisioning this particular instance type within this particular cloud. It provides capabilities of adding multiple disks and multiple networks in this scenario. It is also posslbe to skip these prompts and provision everything via one command line syntax by using the `-O optionName=value` syntax:
+As can be seen in the example above, the CLI can prompt the user for input on required options for provisioning this particular instance type within this particular cloud. There may be many configuration options in this scenario, such as adding multiple disks and multiple networks. It is also posslbe to skip these prompts and provision everything via one command line syntax by using the `-O optionName=value` syntax:
 
 ```
 morpheus> instances add ubuntu MyInstanceName -c "San Mateo Vmware"  -O layout=105 -O servicePlan=10 -O rootVolume.datastoreId=autoCluster
@@ -334,11 +335,30 @@ morpheus> instances add ubuntu MyInstanceName -c "San Mateo Vmware"  -O layout=1
 
 This will cause morpheus cli to skip prompting for input on these prompts. All inputs have an equivalent `-O` option that can be passed. To see what that option argument is simply enter `?` on the input prompt to get specifics.
 
-Now your VM should be provisioning and status can be checked by simply typing `morpheus instances list`.
+Now your VM should be provisioning and status can be checked by simply typing `instances list`.
 
-## List Arguments
+## List Options
 
-Most of the `list` command types can be queried or paged via the cli. To do this simply look at the help information for the relevant list command
+Most of the `list` commands return paginated results with a default max of **25** results. There are options available for filtering and paginating the results . 
+
+### Searching
+
+The `search` option can be used to filter results by matching a phrase, like `morpheus instances list -s davey`
+
+### Sorting
+
+Use `--sort ORDER` and `--desc`  to sort by a specific property and/or reverse the order, `--sort name` or `--sort lastUpdated --desc`.
+
+### Paginating
+
+The `--max` and `--offset` options are available for paginating or just fetching all the results at once.  Using `-m 100` will fetch the first 100 results instead of 25, and using `-m 100 --offset 100` will load the next page of results.
+
+To get all records, use a sufficiently large max such as `-m 1000000`
+
+
+## Command Help
+
+To see the usage and available options for any command, use `-h` or `--help`
 
 ```
 morpheus> instances list -h

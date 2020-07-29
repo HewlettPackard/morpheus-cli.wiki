@@ -1,10 +1,12 @@
 # Morpheus CLI
 
-The Morpheus CLI provides a command line interface for [Morpheus](https://www.morpheusdata.com/) appliance. This works by making calls to the [Morpheus API](https://bertramdev.github.io/morpheus-apidoc/).
+The Morpheus CLI is a command line interface for the [Morpheus](https://www.morpheusdata.com/) appliance. It's a ruby gem that provides the `morpheus` executable. It works by making http requests to the [Morpheus API](https://apidocs.morpheusdata.com).
 
 ## Installation
 
-The Morpheus CLI is built on Ruby and requires **ruby 2.5** or newer to be installed. Most unix based systems should have this installed already.
+The Morpheus CLI is written in Ruby and requires **ruby 2.5** or newer to be installed. Most unix based systems will have this installed already.
+
+Install the CLI using rubygems
 
 ```bash
 gem install morpheus-cli

@@ -1,4 +1,4 @@
-The morpheus cli is capable of running on many platforms due to its ruby runtime. This includes windows based platforms. To get started, we must first ensure ruby is running on the windows machine in question. To do this please visit [http://rubyinstaller.org/downloads](http://rubyinstaller.org/downloads) and download at least Ruby version 2.0.0 of the Ruby+Devkit (2.7.x recommended).
+The morpheus cli is capable of running on many platforms due to its ruby runtime. This includes windows based platforms. To get started, we must first ensure ruby is installed. To do this please visit [http://rubyinstaller.org/downloads](http://rubyinstaller.org/downloads) and download at least Ruby version 2.5.1 of the Ruby+Devkit (2.7.x recommended).
 
 **NOTE:** When installing ruby on windows, make sure the options are selected for adding the ruby binaries to your `PATH`.
 
@@ -13,7 +13,7 @@ The *--no-document* option is relatively new and can be achieved in previous ver
 A list of installed dependencies should start sliding by the screen. Once this has completed the CLI setup is complete. Now all that must be done is configuring the cli to point to an appliance for use.
 
 ```
-morpheus remote add dev http://10.0.2.2.com:8080
+morpheus remote add dev http://10.0.2.2:8080
 morpheus remote use dev
 morpheus login
 ```
