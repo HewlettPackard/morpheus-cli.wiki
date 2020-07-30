@@ -2,7 +2,7 @@ The Morpheus CLI is a command line interface for the Morpheus appliance. It is a
 
 ## Installation
 
-A Prerequisite to running the Morpheus CLI is to have ruby 2.5 or newer installed. Once the ruby runtime is installed simply use rubygems to install the cli. 
+A Prerequisite to running the Morpheus CLI is to have ruby 2.5 or newer installed. Use rubygems to install the cli. 
 
 ```
 gem install morpheus-cli
@@ -250,13 +250,13 @@ Viewing 1-10 of 10
 
 ```
 
-In the above example the currently active group is `Demo` as can be seen by the `=>` symbol to the left of the group name. To switch groups simply run:
+In the above example the currently active group is `Demo` as can be seen by the `=>` symbol to the left of the group name. To switch groups run:
 
 ```
 morpheus groups use "Developer"
 ```
 
-This now becomes the active group we would like to provision into. Another thing to know before provisioning is we do have to also specify the cloud we want to provision into . This does require the cloud be in the group that is currently active. To see a list of clouds in the relevant group simpyl run:
+This now becomes the active group we would like to provision into. Another thing to know before provisioning is we do have to also specify the cloud we want to provision into . This does require the cloud be in the group that is currently active. To see a list of clouds in the group run:
 
 
 ```
@@ -299,9 +299,7 @@ Usage: morpheus instances add TYPE NAME
 ```
 
 ```
-morpheus> instances add ubuntu MyInstanceName -c "Dev Vmware" 
-
-morpheus> instances add ubuntu -c "Dev Vmware" dre-test
+morpheus> instances add MyInstanceName -c "Dev Vmware" -t ubuntu
 Layout ['?' for options]: ?
   * Layout [-O layout=] - Select which configuration of the instance type to be provisioned.
 
@@ -367,9 +365,9 @@ As can be seen in the example above, the CLI can prompt the user for input on re
 morpheus> instances add ubuntu MyInstanceName -c "Dev Vmware"  -O layout=105 -O servicePlan=10 -O rootVolume.datastoreId=autoCluster
 ```
 
-This will cause morpheus cli to skip prompting for input on these prompts. All inputs have an equivalent `-O` option that can be passed. To see what that option argument is simply enter `?` on the input prompt to get specifics.
+This will cause morpheus cli to skip prompting for input on these prompts. All inputs have an equivalent `-O` option that can be passed. To see what that option argument is enter `?` on the input prompt to get specifics.
 
-Now your VM should be provisioning and status can be checked by simply typing `instances list`.
+Now your VM should be provisioning and status can be checked by typing `instances list`.
 
 ## List Options
 
