@@ -49,6 +49,8 @@ morpheus shell
 Now, let's confirm that we are hooked into the appliance properly, run `remote current`
 
 ```
+morpheus> remote current
+
 Morpheus Appliance
 ==================
 
