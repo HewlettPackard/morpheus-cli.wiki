@@ -265,7 +265,7 @@ Morpheus Clouds | phrase: Developer
 
 ID | NAME                             | TYPE                | LOCATION            | GROUPS                      | SERVERS | STATUS  
 ---|----------------------------------|---------------------|---------------------|-----------------------------|---------|---------
-1  | Dev Vmware                           | VMware vCenter            | my place            | Developer              | 2       | OK      
+1  | Dev Vmware                       | VMware vCenter      | my place            | Developer                   | 2       | OK      
 
 Viewing 1-1 of 1
 
