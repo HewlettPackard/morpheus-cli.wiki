@@ -34,12 +34,11 @@ When morpheus executes a command that requires establishing a connection to the 
 
 It is also possible to run commands without adding a remote by using the `--remote-url` option, for example `morpheus ping --remote-url https://staging.mymorpheus.com --insecure`. 
 
-Also, for commands that require authentication, morpheus will used the saved access token that is stored when you `morpheus login`
-nstead of using `morpheus login` to authenticate and store your token, you can use `--username` and `--password` OR `--token` to authentiate on the fly for each command you run.
+Also, for commands that require authentication, morpheus will used the saved access token that is stored when you run `morpheus login`. An alternative to `morpheus login` is to use `--username` and `--password` OR `--token` to authorize for each command you run, for example `morpheus instances list --remote-url https://sandbox.morpheusdata.com --username jdoe --password 'Hell0Morpheus!'`
 
 ## Getting Started
 
-To get started with the CLI, the [shell](Shell) command is very helpful. It provides a way to view and search your command history as well as TAB to autocomplete command names which is useful for learning the CLI. Most importantly, it saves you time because you do not need to prefix every command with `morpheus ` and the ruby runtime does not need to be reloaded for each command you run.
+The [shell](Shell) command is a great place to start when using the Morpheus CLI. It provides a way to view and search your command history as well as TAB to autocomplete command names which is useful for learning the CLI. Most importantly, it saves you time because you do not need to prefix every command with `morpheus ` and the ruby runtime does not need to be reloaded for each command you run.
 
 To start a new morpheus shell, run
 
@@ -224,7 +223,7 @@ Commands:
     update
 ```
 
-Now let's see what groups we have available to us.
+OK, now let's see how to provision a server. First we'll look at the groups we have available.
 
 ```
 morpheus> groups list
@@ -237,7 +236,7 @@ Morpheus Groups
    23  | Ansible    | Defaults to Ansible Dev          | 4      | 37   
    19  | Chef       | Defaults to Chef Demo bootstrap  | 2      | 25   
 => 2   | Demo       | 24 hour expiration policy        | 23     | 60   
-   548 | Developer  |                                  | 0      | 0    
+   548 | Developer  |                                  | 1      | 0    
    371 | DevTest    | 2 day Shutdown, 7 day expiration | 12     | 42   
    50  | Production | Approval Required                | 7      | 46   
    366 | Puppet     | Demo Puppet Master               | 0      | 0    
@@ -260,9 +259,19 @@ This now becomes the active group we would like to provision into. Another thing
 
 ```
 morpheus clouds list -g "Developer"
+
+Morpheus Clouds | phrase: Developer
+==================
+
+ID | NAME                             | TYPE                | LOCATION            | GROUPS                      | SERVERS | STATUS  
+---|----------------------------------|---------------------|---------------------|-----------------------------|---------|---------
+1  | Dev Vmware                           | VMware vCenter            | my place            | Developer              | 2       | OK      
+
+Viewing 1-1 of 1
+
 ```
 
-This will scope the clouds command to list only clouds in the group specified.
+This will scope the clouds command to list only those clouds that in the specified group.
 
 Morpheus makes it very easy to get started provisioning via the CLI. It provides a list of instance-types that can be provisioned via the `instance-types list` command. Lets get started by provisioning an ubuntu virtual machine.
 
@@ -288,9 +297,9 @@ Usage: morpheus instances add TYPE NAME
 ```
 
 ```
-morpheus> instances add ubuntu MyInstanceName -c "San Mateo Vmware" 
+morpheus> instances add ubuntu MyInstanceName -c "Dev Vmware" 
 
-morpheus> instances add ubuntu -c "San Mateo Vmware" dre-test
+morpheus> instances add ubuntu -c "Dev Vmware" dre-test
 Layout ['?' for options]: ?
   * Layout [-O layout=] - Select which configuration of the instance type to be provisioned.
 
@@ -353,7 +362,7 @@ Resource Pool ['?' for options]: resgroup-2160
 As can be seen in the example above, the CLI can prompt the user for input on required options for provisioning this particular instance type within this particular cloud. There may be many configuration options in this scenario, such as adding multiple disks and multiple networks. It is also posslbe to skip these prompts and provision everything via one command line syntax by using the `-O optionName=value` syntax:
 
 ```
-morpheus> instances add ubuntu MyInstanceName -c "San Mateo Vmware"  -O layout=105 -O servicePlan=10 -O rootVolume.datastoreId=autoCluster
+morpheus> instances add ubuntu MyInstanceName -c "Dev Vmware"  -O layout=105 -O servicePlan=10 -O rootVolume.datastoreId=autoCluster
 ```
 
 This will cause morpheus cli to skip prompting for input on these prompts. All inputs have an equivalent `-O` option that can be passed. To see what that option argument is simply enter `?` on the input prompt to get specifics.
