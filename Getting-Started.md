@@ -20,46 +20,67 @@ morpheus remote add demo https://mymorpheus.com
 
 This creates the new remote configuration and will prompt you to login. Prompting can be skipped by using `-N` or `--quiet`.
 
-By default, the cli will error if the appliance is using an untrusted SSL certificate. If you need to have the client Ignore SSL Errors, use `remote add --insecure` or update the existing remote with `remote update demo --insecure`. 
+By default, the cli will error if the appliance is using an untrusted SSL certificate. If you need to have the client Ignore SSL Errors, use `remote add --insecure` or update the existing remote with `morpheus remote update demo --insecure`. 
 
-You can add as many remote configurations to the cli as you'd like, each remote name must be unique, but you can have many configurations that use the same appliance url.
+You can add multiple remote appliances to your cli configuration, for instance you might have one for each morpheus appliance in your organization eg. test, staging and production. Each remote name must be unique, but you can have several remotes that all point to the same appliance. Each remote has its own separate saved credentials, so you can login and logout of sessions for each remote independently.
 
-To switch to a different remote, run `remote use [name]`.  If the remote is the first one being added to the cli configuration, it will be used by default.
+To switch between remotes, run `morpheus remote use [name]`.  The very first remote added to the config will be used and made active automatically by default.
 
-Or to switch to having no active remote, run `remote unuse`. 
+To switch to having no active remote, run `morpheus remote unuse`. 
 
-To see your configured remotes, run `remote list`. 
+To see your configured remotes, run `morpheus remote list`. 
 
-When morpheus executes a command that requires establishing a connection to a remote, the active remote will be used by default.  Alternatively, you may specify which remote to use for each command by including the  `-r [remote]` option, for example `morpheus whoami -r staging`. It is also possible to run commands without adding a remote by using the `--remote-url` option, for example `morpheus ping --remote-url https://staging.mymorpheus.com --insecure`
+When morpheus executes a command that requires establishing a connection to the appliance (most commands), the current active remote will be used by default.  Alternatively, you may specify which remote to use for each command by including the  `-r [remote]` option, for example `morpheus whoami -r staging`. 
+
+It is also possible to run commands without adding a remote by using the `--remote-url` option, for example `morpheus ping --remote-url https://staging.mymorpheus.com --insecure`. 
+
+Also, for commands that require authentication, morpheus will used the saved access token that is stored when you `morpheus login`
+nstead of using `morpheus login` to authenticate and store your token, you can use `--username` and `--password` OR `--token` to authentiate on the fly for each command you run.
 
 ## Getting Started
 
-To get started with the CLI, the [shell](Shell) command is very helpful. It provides a way to view and search your command history as well as autocomplete functionality for learning the CLI. Most importantly, you do not need to prefix every command with `morpheus ` and it saves time since the ruby runtime does not need to be reloaded for each command you run.
+To get started with the CLI, the [shell](Shell) command is very helpful. It provides a way to view and search your command history as well as TAB to autocomplete command names which is useful for learning the CLI. Most importantly, it saves you time because you do not need to prefix every command with `morpheus ` and the ruby runtime does not need to be reloaded for each command you run.
 
-To confirm that we are hooked into the appliance properly lets check our authentication information:
+To start a new morpheus shell, run
+
+```
+morpheus shell
+```
+
+Now, let's confirm that we are hooked into the appliance properly, run `remote current`
+
+```
+Morpheus Appliance
+==================
+
+         Name: sandbox
+          URL: https://sandbox.morpheusdata.com
+      Version: 5.0.0.beta
+Appliance URL: https://sandbox.morpheusdata.com
+       Secure: No
+       Active: Yes (current)
+     Username: david
+   Last Login: 14 days ago
+   Last Check: just now
+Response Time: 29ms
+       Status: READY
+```
+
+We can also inspect our user current information using `whoami`:
 
 ```
 morpheus> whoami
+
 Current User
 ==================
 
-ID: 1
-Account: Labs (Master Account)
-First Name: Demo
-Last Name: Environment
-Username: david
-Email: david@morpheusdata.com
-Role: System Admin
-
-Current User | demo http://localhost:8080
-==================
-
-      ID: 127
-  Tenant: Labs (Master Account)
-    Name: David E
-Username: david
-   Email: david@morpheusdata.com
-    Role: System Admin
+        ID: 1
+    Tenant: Morpheus Data (Master Tenant)
+First Name: David
+ Last Name: E
+  Username: david
+     Email: david@morpheusdata.com
+      Role: System Admin
 
 ```
 
@@ -187,7 +208,7 @@ Options:
 For more information, see https://github.com/gomorpheus/morpheus-cli/wiki
 ```
 
-The cli is split into commands. Many of these commands have subcommands available for performing certain actions. For example lets look at `morpheus users`
+The cli is organized as commands and many of the commands are further split into subcommands. For example lets look at `morpheus users`
 	
 ```
 morpheus: [command] argument is required
@@ -202,6 +223,8 @@ Commands:
     remove
     update
 ```
+
+Now let's see what groups we have available to us.
 
 ```
 morpheus> groups list
@@ -343,20 +366,19 @@ Most of the `list` commands return paginated results with a default max of **25*
 
 ### Searching
 
-The `search` option can be used to filter results by matching a phrase, like `morpheus instances list -s davey`
+Use the `-s` or `--search` option can be used to filter results by matching a phrase, for example `morpheus instances list -s davey`
 
 ### Sorting
 
-Use `--sort ORDER` and `--desc`  to sort by a specific property and/or reverse the order, `--sort name` or `--sort lastUpdated --desc`.
+Use the `--sort ORDER` and `--desc` options control the order of the results, for example `morpheus users list --sort username` and to reverse the order use `morpheus users list --sort username --desc`. Alternatively, the order can be specified as part of the sort option in the format `--sort '[property' [asc|desc]'`, for example `morpheus instances list --sort 'lastUpdated desc'`
 
 ### Paginating
 
-The `--max` and `--offset` options are available for paginating or just fetching all the results at once.  Using `-m 100` will fetch the first 100 results instead of 25, and using `-m 100 --offset 100` will load the next page of results.
+The `-m` or `--max` and `--offset` options are available for paginating the results, for example `morpheus users list -m 100` will return the first 100 results instead of the default of 25, and `morpheus users list -m 100 --offset 100` will load the next page of results.
 
 To get all records, use a sufficiently large max such as `-m 1000000`
 
-
-## Command Help
+## Help
 
 To see the usage and available options for any command, use `-h` or `--help`
 
