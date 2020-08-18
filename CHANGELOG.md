@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.18
+
+### Fixes
+* Fix error seen installing previous version on Windows, related to loading new RestInterface class
+
 ## 4.2.17
 
 ### Enhancements
