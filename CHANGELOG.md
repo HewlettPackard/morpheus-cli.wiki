@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.17
+
+### Enhancements
+* Updated `security-groups` to display the Active flag and it can be updated with `--active [on|off]`.
+* Updated `invoices list` to display Tags and allow filtering with `--tags Foo=Bar --tags Hello=World`
+
+### Fixes
+* Fixed `instances update --group` not working.
+
 ## 4.2.16
 
 ### Enhancements
