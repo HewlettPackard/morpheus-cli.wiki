@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.19
+
+### Enhancements
+* Updated `tasks execute` to not require the `-a` flag.
+* Updated `projects`  commands to support `--find-by-name` flag for finding projects with names that look like ids.
+
+### Fixes
+* Fix process event status `COMPLETE` displaying yellow instead of green.
+
 ## 4.2.18
 
 ### Fixes
