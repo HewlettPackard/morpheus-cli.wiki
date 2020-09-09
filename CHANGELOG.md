@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.21
+
+### Fixes
+* Fix `budgets add` error during prompting.
+* Fix `tenants add` error during prompting.
+
+
 ## 4.2.20
 
 ### Enhancements
