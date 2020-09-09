@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.20
+
+### Enhancements
+* Updated `resouce-pools update` to support `--default-pool [on|off]` option.
+
+### Fixes
+* Fix `library-instance-types add --option-types [x,y,z]` not working correctly.
+
+
 ## 4.2.19
 
 ### Enhancements
