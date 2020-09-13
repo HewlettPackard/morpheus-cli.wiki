@@ -12,6 +12,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Fixes
 * Fix `service-plans add` showing no available price sets
+* Fix `jobs add --task` causing missing jobType error
+* Fix `jobs add for --workflow` when option type is required, now prompts for optionTypes to populate customOptions object.
 * Fix `curl --header 'Foo: bar` not working
 
 ## 4.2.21
