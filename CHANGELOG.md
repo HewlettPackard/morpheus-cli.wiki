@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 4.2.22
+
+### Enhancements
+* Updated `resource-pools add-ip` to support `--next-free-ip` instead of always requiring `[ip]` to be passed
+* Change `curl --data` option to set header `Content-Type: application/json` by default
+
+### Fixes
+* Fix `service-plans add` showing no available price sets
+* Fix `curl --header 'Foo: bar` not working
+
 ## 4.2.21
 
 ### Fixes
