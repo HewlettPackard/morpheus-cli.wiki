@@ -4,6 +4,17 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.0.0
+
+This release corresponds to the release of the Morpheus API version **5.0.0**.
+
+### Enhancements
+* New subcommand `roles update-global-catalog-item-type-access`
+* New subcommand `roles update-catalog-item-type-access`
+* New subcommand `roles update-persona-access`
+* Updated `roles get|add|update` for Default Persona
+* Updated `user-settings get|update` for Default Persona
+
 ## 4.2.22
 
 ### Enhancements
