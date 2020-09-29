@@ -14,7 +14,6 @@ This release corresponds to the release of the Morpheus API version **5.0.0**.
 * New subcommand `roles update-persona-access`
 * Updated `roles get|add|update` for Default Persona
 * Updated `user-settings get|update` for Default Persona
-* New command `usage list`
 
 ## 4.2.22
 
