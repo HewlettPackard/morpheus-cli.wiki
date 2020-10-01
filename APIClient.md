@@ -14,13 +14,13 @@ Instantiate a new APIClient and login with a username and password.
 
 ```ruby
 require 'morpheus/api'
-client = Morpheus::APIClient.new(url:"http://10.0.2.2:8080")
-client.login("admin", "your-password")
+client = Morpheus::APIClient.new(url:"https://mymorpheus.com")
+client.login("admin", "2dR[wpht~4!?>(Z~")
 ```
 
 #### Verify SSL
 
-Using HTTPS with an unverified SSL Certificate causes the CLI to error. This error can be supressed by configuring your client with `verify_ssl: false` to ignore SSL Certificate errors.  Always be sure to point your client to a trusted appliance `url`.
+Using HTTPS with an unverified SSL Certificate causes the CLI to error. This error can be supressed by configuring your client with `verify_ssl: false` to ignore SSL Certificate errors.  Always be sure to point your client to a trusted and secure appliance `url`.
 
 ### Client With Access Token
 
@@ -31,13 +31,13 @@ require 'morpheus/api'
 client = Morpheus::APIClient.new(url:ENV['MORPHEUS_API_URL'], access_token: ENV['MORPHEUS_API_TOKEN'], verify_ssl: false)
 ```
 
-This example uses environment variables to read the your morpheus url and token. 
+This example uses environment variables to read the appliance url and access token. 
 
 You can set your morpheus api environment variables like so:
 
 ```bash
 export MORPHEUS_API_URL="https://mymorpheus.com"
-export MORPHEUS_API_TOKEN="your-morpheus-access-token"
+export MORPHEUS_API_TOKEN="2003212e-0ee9-4ba9-ba45-abc8b05f9130"
 ```
 
 ### Refresh Access Token
@@ -173,12 +173,20 @@ APIClient provides the following interfaces, each with their own list of methods
 
 * account_groups
 * accounts
+* activity
 * appliance_settings
+* approvals
 * apps
 * archive_buckets
 * archive_files
 * auth
+* backup_jobs
+* backup_settings
+* backups
+* billing
 * blueprints
+* budgets
+* catalog_item_types
 * cloud_datastores
 * cloud_folders
 * cloud_policies
@@ -189,30 +197,42 @@ APIClient provides the following interfaces, each with their own list of methods
 * custom_instance_types
 * cypher
 * dashboard
+* datastores
 * deploy
 * deployments
+* doc
 * environments
 * execute_schedules
 * execution_request
 * file_copy_request
 * group_policies
 * groups
+* guidance
+* health
+* image_builder_boot_scripts
+* image_builder_image_builds
 * image_builder
+* image_builder_preseed_scripts
 * instance_types
 * instances
+* integrations
+* invoice_line_items
+* invoices
+* jobs
 * key_pairs
-* library_compute_type_layouts
+* library_cluster_layouts
 * library_container_scripts
 * library_container_templates
 * library_container_types
 * library_container_upgrades
 * library_instance_types
 * library_layouts
+* library_spec_template_types
+* library_spec_templates
 * license
 * load_balancers
-* logs
 * log_settings
-* monitoring
+* logs
 * monitoring.checks
 * monitoring.groups
 * monitoring.apps
@@ -226,19 +246,29 @@ APIClient provides the following interfaces, each with their own list of methods
 * network_pool_servers
 * network_pools
 * network_proxies
+* network_routers
+* network_security_servers
 * network_services
-* network_subnet_types
 * network_subnets
 * network_types
 * networks
 * option_type_lists
 * option_types
+* options
+* packages
+* ping
 * policies
 * power_schedules
+* price_sets
+* prices
 * processes
+* projects
 * provision_types
-* refresh_token
+* provisioning_license_types
+* provisioning_licenses
+* provisioning_settings
 * reports
+* rest
 * roles
 * security_group_rules
 * security_groups
@@ -247,14 +277,16 @@ APIClient provides the following interfaces, each with their own list of methods
 * service_plans
 * setup
 * storage_providers
+* subnet_types
 * subnets
 * task_sets
 * tasks
+* usage
 * user_groups
 * user_settings
 * user_sources
 * users
 * virtual_images
-* whoami
 * whitelabel_settings
+* whoami
 * wiki
