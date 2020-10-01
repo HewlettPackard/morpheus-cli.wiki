@@ -14,6 +14,7 @@ Instantiate a new APIClient and login with a username and password.
 
 ```ruby
 require 'morpheus/api'
+
 client = Morpheus::APIClient.new(url:"https://mymorpheus.com")
 client.login("admin", "2dR[wpht~4!?>(Z~")
 ```
@@ -28,6 +29,7 @@ Instantiate a new APIClient with an access token.
 
 ```ruby
 require 'morpheus/api'
+
 client = Morpheus::APIClient.new(url:ENV['MORPHEUS_API_URL'], access_token: ENV['MORPHEUS_API_TOKEN'], verify_ssl: false)
 ```
 
