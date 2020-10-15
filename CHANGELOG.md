@@ -12,9 +12,9 @@ This release corresponds to the release of the Morpheus API version **4.2.4**.
 * New subcommand `search` that provides global search.
 * New subcommand `forgot` that provides forgot password email and reset.
 * Updated `deployments list|add` to show more information and prompt for inputs.
-* New subcommand `deployments add-version|remove-version` for managing Deployment Versions
-* New subcommand `deployments upload|remove-file` for managing Deployment Files.
-* New subcommand `deploys` for full management of instance deploys, including deploy of a new version to an instance with `deploys add`
+* New subcommands `deployments list-versions|add-version|remove-version` for managing Deployment Versions
+* New subcommands `deployments upload|remove-file` for managing Deployment Version Files.
+* New command `deploys` for full management of instance deploys, including deploy of a new version to an instance with `deploys add`
 * Enhancments for `deploy` command for using a morpheus.yml to creat a deployment, version and deploy it to an instance.
 * Updated `instances list` to support new options `--tags Name=Value` and `--labels label`
 * Updated `hosts list` to support new option `--tags Name=Value`
@@ -24,6 +24,7 @@ This release corresponds to the release of the Morpheus API version **4.2.4**.
 * Updated `curl` to support `-j` as an alias for `-p` (pretty JSON)
 * Prompt for input type `code-editor` does not require user to tpe `EOF` any longer, just hit return.
 * Hide options `--timeout` and `--header` since these are global options for any api request commands.
+* Updated `whoami` output to display user ID first, and include Remote
 
 ### Fixes
 * Fix errors seen with `deploy` command.
