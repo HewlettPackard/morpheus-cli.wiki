@@ -30,6 +30,7 @@ This release corresponds to the release of the Morpheus API version **4.2.4**.
 * Fix errors seen with `deploy` command.
 * Fix error seen with `virtual-image get [id]`
 * Deprecated `setup init`. This was removed some time ago, but wa still documented as a known subcommand. This command was renamed to just `setup`.
+* Grooming of `man` content to bring it up to date.
 
 ## 5.0.0
 
