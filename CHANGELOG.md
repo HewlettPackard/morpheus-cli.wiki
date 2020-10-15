@@ -4,6 +4,31 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.0.1
+
+This release corresponds to the release of the Morpheus API version **4.2.4**.
+
+### Enhancements
+* New subcommand `search` that provides global search.
+* New subcommand `forgot` that provides forgot password email and reset.
+* Updated `deployments list|add` to show more information and prompt for inputs.
+* New subcommand `deployments add-version|remove-version` for managing Deployment Versions
+* New subcommand `deployments upload|remove-file` for managing Deployment Files.
+* New subcommand `deploys` for full management of instance deploys, including deploy of a new version to an instance with `deploys add`
+* Enhancments for `deploy` command for using a morpheus.yml to creat a deployment, version and deploy it to an instance.
+* Updated `instances list` to support new options `--tags Name=Value` and `--labels label`
+* Updated `hosts list` to support new option `--tags Name=Value`
+* Renamed option `--metadata` to `--tags`. old option still exists as a hidden option. The api still expects `metadata: [{"name":"color","value":"blue"}]`
+* Updated several list commands to support search `[phrase]` as arguments 0-N instead of using `-s [phrase]`. This includes `instances list`, `hosts list`,`tasks list`, `logs list`, `health logs`. All commands should support this alternative soon.
+* Updated `virtual-images add` to prompt for options required with type: Azure Reference. Prompts to search Azure Marketplace for publisher / offer and sku / version.
+* Updated `curl` to support `-j` as an alias for `-p` (pretty JSON)
+* Prompt for input type `code-editor` does not require user to tpe `EOF` any longer, just hit return.
+* Hide options `--timeout` and `--header` since these are global options for any api request commands.
+
+### Fixes
+* Fix errors seen with `deploy` command.
+* Fix error seen with `virtual-image get [id]`
+
 ## 5.0.0
 
 This release corresponds to the release of the Morpheus API version **5.0.0**.
