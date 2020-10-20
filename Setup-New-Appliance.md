@@ -3,14 +3,20 @@ The Morpheus CLI can be used to setup a freshly installed Morpheus Appliance.
 First, add your remote appliance with `remote add`
 
 ```bash
-morpheus remote add demo http://10.0.2.2:8080 --use
+morpheus remote add demo https://10.0.2.2 --insecure --use
 ```
-*Note that the `--use` option is not necessary if this is the first and only appliance in your CLI config*
 
-Now run the `remote setup` command to walk you through setting up your appliance.
+The *--insecure* option tells the cli to ignore SSL errors for this remote appliance.
+
+The *--use* option tells the to cli to make this the current remote, so it will be used by default for subsequent commands.
+
+
+Setup is also done automatically by `remote add`, which checks if the appliance is a fresh install and asks if you want initialize it.
+
+Or you can run `setup` on a fresh appliance manually:
 
 ```bash
-morpheus remote setup
+morpheus setup
 ```
 
 This will prompt you for all the settings required to initialize the appliance, and then log you as the new master user with the role of System Admin.
@@ -20,7 +26,7 @@ Morpheus Appliance Setup
 ==================
 
 It looks like you're the first one here.
-Let's initialize your remote appliance at http://10.0.2.2:8080
+Let's initialize your remote appliance at https://10.0.2.2
 
 Create Master account
 ==================
@@ -41,7 +47,7 @@ Initial Setup
 ==================
 
 Appliance Name: demo
-Appliance URL [http://10.0.2.2:8080]: 
+Appliance URL [https://10.0.2.2]: 
 Enable Backups (yes/no) [no]: 
 Enable Monitoring (yes/no) [yes]: 
 Enable Logs (yes/no) [yes]: 
