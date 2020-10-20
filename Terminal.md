@@ -1,6 +1,6 @@
 # Terminal
 
-The Morpheus CLI gem provides the **Morpheus::Terminal** class for use in your own ruby code. This provides an easy way to invoke CLI commands in your own ruby code.  Terminal can share the same configuration with the `morpheus` binary command, or it may be kept separate by using its own [Home Directory](#home-directory).
+The Morpheus CLI gem provides the **Morpheus::Terminal** class for use in your own ruby scripts and modules. Terminal can share the same configuration with the `morpheus` binary command, or it may be kept separate with its own [Home Directory](#home-directory).
 
 If you would prefer to interact with the Morpheus API directly and are not interested in executing the CLI commands in their familiar format, then consider using the lower level [APIClient](/gomorpheus/morpheus-cli/wiki/APIClient) instead.
 
@@ -36,7 +36,7 @@ If you have already configured the CLI using `morpheus remote add` to connect to
 
 ## Execute Commands with Terminal
 
-A simple example that prints the first 100 users.
+Here is an example that prints the first 100 users.
 
 ```ruby
 require 'morpheus'
@@ -82,8 +82,8 @@ The above example could be written this way as well:
 ```ruby
 require 'morpheus'
 terminal = Morpheus::Terminal.new
-r, err = terminal.execute("whoami -q")
-if r != 0
+exit_code, err = terminal.execute("whoami -q")
+if exit_code != 0
     terminal.execute("login")
 end
 ```
@@ -138,6 +138,6 @@ tail morpheus-terminal.out
 
 ### Terminal Return Value
 
-The return value of `terminal.execute(cmd)` is an Array with two indexes in the format `[0,nil]`. The first value is the exit code as a number, `0` indicates the command was successful. An error will be indicated by any non zero exit code such as `1`. The second value is the error message a string, `nil`. A command can fail and return non-zero with a nil error message, although is is typical for a command to return the error message with a bad exit code.
+The return value of `terminal.execute(cmd)` is an Array with two values in the format `[0,nil]`. The first value is the exit code as a number, `0` indicates the command was successful. An error will be indicated by any non zero exit code such as `1`. The second value is the error message a string, `nil`. A command can fail and return non-zero with a nil error message, although is is typical for a command to return the error message with a bad exit code.
 
 If you want to work with JSON data, you're better off using [APIClient](/gomorpheus/morpheus-cli/wiki/APIClient) instead.
