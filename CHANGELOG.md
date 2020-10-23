@@ -13,9 +13,12 @@ This version corresponds to the release of the Morpheus API version **5.1.0**.
 * New command `catalog-types` for Self Service: View and manage catalog item types
 * New option `instances list -a` as alias for `--details`
 * New option `apps list -a` as alias for `--details`
+* Updated `library-option-types get` to display associated Option List
+
+## 5.0.2
 
 ### Fixes
-
+* Fix `groups list --csv` not outputting groups as rows
 
 ## 5.0.1
 
