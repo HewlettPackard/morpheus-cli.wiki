@@ -4,9 +4,22 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.1.0
+
+This version corresponds to the release of the Morpheus API version **5.1.0**.
+
+### Enhancements
+* New command `catalog` for Service Catalog Persona: View catalog and manage inventory
+* New command `catalog-types` for Self Service: View and manage catalog item types
+* New option `instances list -a` as alias for `--details`
+* New option `apps list -a` as alias for `--details`
+
+### Fixes
+
+
 ## 5.0.1
 
-This release corresponds to the release of the Morpheus API version **4.2.4**.
+This version corresponds to the release of the Morpheus API version **4.2.4**.
 
 ### Enhancements
 * New subcommand `search` that provides global search.
@@ -36,7 +49,7 @@ This release corresponds to the release of the Morpheus API version **4.2.4**.
 
 ## 5.0.0
 
-This release corresponds to the release of the Morpheus API version **5.0.0**.
+This version corresponds to the release of the Morpheus API version **5.0.0**.
 
 ### Enhancements
 * New subcommand `roles update-global-catalog-item-type-access`
@@ -126,7 +139,7 @@ This release corresponds to the release of the Morpheus API version **5.0.0**.
 
 ## 4.2.12
 
-This release corresponds to the release of the Morpheus API version **4.2.1**.
+This version corresponds to the release of the Morpheus API version **4.2.1**.
 
 ### Fixes
 * Fixed several issues with `invoices`.
@@ -253,7 +266,7 @@ This release corresponds to the release of the Morpheus API version **4.2.1**.
 
 ## 4.2
 
-This release corresponds to the release of the Morpheus API version **4.2**.
+This version corresponds to the release of the Morpheus API version **4.2**.
 
 ### Enhancements
 * New command `network-routers`
@@ -281,7 +294,7 @@ This release corresponds to the release of the Morpheus API version **4.2**.
 
 ## 4.1.9
 
-This release corresponds to the release of the Morpheus API version **4.1.2**.
+This version corresponds to the release of the Morpheus API version **4.1.2**.
 
 ### Enhancements
 * New command `appliance-settings`
