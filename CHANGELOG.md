@@ -25,6 +25,8 @@ This release corresponds to the release of the Morpheus API version **4.2.4**.
 * Prompt for input type `code-editor` does not require user to tpe `EOF` any longer, just hit return.
 * Hide options `--timeout` and `--header` since these are global options for any api request commands.
 * Updated `whoami` output to display user ID first, and include Remote
+* Updated `hosts list` and `hosts get` output to display status the same as instances and apps.
+* Updated `hosts list` options: changed `-a` to `-a, --details`, renamed `-a, --account` to `--tenant`.
 
 ### Fixes
 * Fix errors seen with `deploy` command.
