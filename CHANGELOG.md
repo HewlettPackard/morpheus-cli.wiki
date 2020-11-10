@@ -14,6 +14,7 @@ This version corresponds to the release of the Morpheus API version **5.1.0**.
 * New option `instances list -a` as alias for `--details`
 * New option `apps list -a` as alias for `--details`
 * Updated `library-option-types get` to display associated Option List
+* New option `virtual-images update --tags LIST`,  `--add-tags LIST`, `--remove-tags LIST` to manage tags on virtual images.
 
 ## 5.0.2
 
