@@ -4,13 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
-## 5.1.0
+## 5.2.0
 
 This version corresponds to the release of the Morpheus API version **5.1.0**.
 
 ### Enhancements
 * New command `catalog` for Service Catalog Persona: View catalog and manage inventory
-* New command `catalog-types` for Self Service: View and manage catalog item types
+* New command `self-service` for Self Service: View and manage catalog item types
 * New option `instances list -a` as alias for `--details`
 * New option `apps list -a` as alias for `--details`
 * Updated `library-option-types get` to display associated Option List
