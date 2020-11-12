@@ -4,9 +4,22 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.2.1
+
+This version corresponds to the release of the Morpheus API versions **5.2.1** and **4.2.5**.
+
+### Enhancements
+* Renamed option for `instances [add|update] --metadata LIST` to `--tags LIST`. The API now expects `tags: [{"name":"color","value":"blue"}]` and Labels is now called `labels` instead of `tags`. 
+* New option `instances update --add-tags LIST`,  `--remove-tags LIST`, `--remove-tags LIST` to manage tags on instances.
+* New option `hosts update --tags LIST`,  `--add-tags LIST`, `--remove-tags LIST` to manage tags on servers.
+
+### Fixes
+* Fixed `instances snapshots` not showing Description correctly
+
+
 ## 5.2.0
 
-This version corresponds to the release of the Morpheus API version **5.1.0**.
+This version corresponds to the release of the Morpheus API version **5.2.0**.
 
 ### Enhancements
 * New command `catalog` for Service Catalog Persona: View catalog and manage inventory
@@ -19,7 +32,7 @@ This version corresponds to the release of the Morpheus API version **5.1.0**.
 ## 5.0.2
 
 ### Fixes
-* Fix `groups list --csv` not outputting groups as rows
+* Fixed `groups list --csv` not outputting groups as rows
 
 ## 5.0.1
 
