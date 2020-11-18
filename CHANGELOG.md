@@ -15,6 +15,7 @@ This version corresponds to the release of the Morpheus API versions **5.2.1** a
 
 ### Fixes
 * Fixed `instances snapshots` not showing Description correctly
+* Fixed `instances instances add --payload /path/to/payload.json --group GROUP` not applying group on top of payload.
 
 
 ## 5.2.0
