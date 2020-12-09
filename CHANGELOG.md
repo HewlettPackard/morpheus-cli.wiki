@@ -4,6 +4,17 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.2.2
+
+### Enhancements
+* New command `dashboard`
+* Update `library-option-lists` to display and prompt for Help Block
+* Update `history` usage to support arguments as `[search]` phrase
+* Update `jobs list-executions` to support new option `--internal`
+
+### Fixes
+* Fixed `curl [URL] --out /tmp/outfile.json` not writing to file
+
 ## 5.2.1
 
 This version corresponds to the release of the Morpheus API versions **5.2.1** and **4.2.5**.
