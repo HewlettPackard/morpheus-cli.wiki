@@ -11,7 +11,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Update `library-option-lists` to display and prompt for Help Block
 * Update `history` usage to support arguments as `[search]` phrase
 * Update `jobs list-executions` to support new option `--internal`
-* Update `budgets` to support custom periods and new options `--costs LIST` replaces `--q1`, `--january`, etc.
+* Update `budgets` to support custom periods and new option `--costs LIST` replaces `--q1`, `--january`, etc.
 
 ### Fixes
 * Fixed `curl [URL] --out /tmp/outfile.json` not writing to file
