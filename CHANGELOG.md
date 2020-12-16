@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.2.3
+
+### Fixes
+* Fixed `projects list -m` not working
+
 ## 5.2.2
 
 ### Enhancements
