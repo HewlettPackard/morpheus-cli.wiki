@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.2.4
+
+### Enhancements
+* New subcommands `instances clone-image|lock|unlock`.
+
 ## 5.2.3
 
 ### Fixes
@@ -57,8 +62,8 @@ This version corresponds to the release of the Morpheus API version **5.2.0**.
 This version corresponds to the release of the Morpheus API version **4.2.4**.
 
 ### Enhancements
-* New subcommand `search` that provides global search.
-* New subcommand `forgot` that provides forgot password email and reset.
+* New command `search` that provides global search.
+* New command `forgot` that provides forgot password email and reset.
 * Updated `deployments list|add` to show more information and prompt for inputs.
 * New subcommands `deployments list-versions|add-version|remove-version` for managing Deployment Versions
 * New subcommands `deployments upload|remove-file` for managing Deployment Version Files.
