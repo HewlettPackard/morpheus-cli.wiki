@@ -52,7 +52,7 @@ You can also have your script add and remove its own remote each time.
 require 'morpheus'
 terminal = Morpheus::Terminal.new
 # terminal.execute("remote get term -q && remote remove term -y")
-terminal.execute("remote add term https://mymorpheus.com --insecure --use -y")
+terminal.execute("remote add term https://mymorpheus --insecure --use -y")
 terminal.execute("remote users list -m 100")
 terminal.execute("remote remove term -y")
 ```
@@ -96,7 +96,7 @@ You can also have your script add and remove its own remote each time.
 require 'morpheus'
 terminal = Morpheus::Terminal.new
 # terminal.execute("remote get term -q && remote remove term -y")
-terminal.execute("remote add term https://mymorpheus.com --insecure --use -y")
+terminal.execute("remote add term https://mymorpheus --insecure --use -y")
 terminal.execute("remote users list -m 100")
 terminal.execute("remote remove term -y")
 ```

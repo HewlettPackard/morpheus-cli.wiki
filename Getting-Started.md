@@ -15,7 +15,7 @@ Once the gem is installed, all the cli commands can be run on the shell via the 
 The first thing that needs to be done after installation is to point the cli to the appliance. To point to a new appliance, run `morpheus remote add [name] [url]`.
 
 ```
-morpheus remote add demo https://mymorpheus.com
+morpheus remote add demo https://mymorpheus
 ```
 
 This creates the new remote configuration and will prompt you to login. Prompting can be skipped by using `-N` or `--quiet`.
@@ -32,7 +32,7 @@ To see your configured remotes, run `morpheus remote list`.
 
 When morpheus executes a command that requires establishing a connection to the appliance (most commands), the current active remote will be used by default.  Alternatively, you may specify which remote to use for each command by including the  `-r [remote]` option, for example `morpheus whoami -r staging`. 
 
-It is also possible to run commands without adding a remote by using the `--remote-url` option, for example `morpheus ping --remote-url https://staging.mymorpheus.com --insecure`. 
+It is also possible to run commands without adding a remote by using the `--remote-url` option, for example `morpheus ping --remote-url https://staging.mymorpheus --insecure`. 
 
 Also, for commands that require authentication, morpheus will used the saved access token that is stored when you run `morpheus login`. An alternative to `morpheus login` is to use `--username` and `--password` OR `--token` to authorize for each command you run, for example `morpheus instances list --remote-url https://sandbox.morpheusdata.com --username jdoe --password 'Hell0Morpheus!'`
 

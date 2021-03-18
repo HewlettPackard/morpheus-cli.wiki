@@ -195,7 +195,7 @@ You can use this to create isolated environments (sandboxes), within which to ex
 
 ```shell
 export MORPHEUS_CLI_HOME=~/morpheus_test
-morpheus remote add demo https://demo.mymorpheus.com --insecure
+morpheus remote add demo https://demo.mymorpheus --insecure
 morpheus instances list
 ```
 
@@ -217,10 +217,10 @@ The `appliances` YAML file contains a list of known appliances, keyed by name.
 Example:
 ```yaml
 :qa:
-  :host: https://qa.mymorpheus.com
+  :host: https://qa.mymorpheus
   :active: true
 :production:
-  :host: https://mymorpheus.com
+  :host: https://mymorpheus
   :active: false
 ```
 

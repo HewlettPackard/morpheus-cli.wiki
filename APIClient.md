@@ -15,7 +15,7 @@ Instantiate a new APIClient and login with a username and password.
 ```ruby
 require 'morpheus/api'
 
-client = Morpheus::APIClient.new(url:"https://mymorpheus.com")
+client = Morpheus::APIClient.new(url:"https://mymorpheus")
 client.login("admin", "2dR[wpht~4!?>(Z~")
 ```
 
@@ -38,7 +38,7 @@ This example uses environment variables to read the appliance url and access tok
 You can set your morpheus api environment variables like so:
 
 ```bash
-export MORPHEUS_API_URL="https://mymorpheus.com"
+export MORPHEUS_API_URL="https://mymorpheus"
 export MORPHEUS_API_TOKEN="2003212e-0ee9-4ba9-ba45-abc8b05f9130"
 ```
 
