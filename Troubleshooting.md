@@ -11,7 +11,7 @@ Please feel free to log any issues you find with the Morpheus CLI in Github. See
 If you are using HTTPS and are have an unverified SSL Certificate, the CLI will raise an exception. This error can be supressed by configuring your client with `verify_ssl: false` to ignore SSL Certificate errors.  Always be sure to point your client to a trusted appliance `url`.
 
 ```bash
-morpheus remote add demo https://mymorpheus --insecure`
+morpheus remote add demo https://demo.mymorpheus --insecure`
 ```
 
 You can also mark an existing appliance as insecure.
