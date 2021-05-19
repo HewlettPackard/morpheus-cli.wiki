@@ -19,6 +19,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated `user-settings update` to support first class options for all the settings, including `--avatar FILE`.
 * Update `instances list` to support new option `--type CODE`
 * Update `instances list` to support new option `--environment CODE` *requires api 5.3.1*
+* Updated `reports exports` to not require `--format csv` if the specified filename ends in `.csv`, now it is done automatically.
+* New command `hosts software-sync`
 
 ### Fixes
 * Fixed output of the `--curl` option for content types other than json, such as `application/x-www-form-urlencoded` and `multipart/form-data`. eg. output now uses `-d` for each parameter and `-F 'user.avatar=@filepath` for file uploads.
