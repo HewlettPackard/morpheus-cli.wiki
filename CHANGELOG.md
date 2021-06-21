@@ -12,6 +12,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Fixes
 * Fixed issue with `APIClient` not respecting the setting `:verify_ssl => false`. This involved quite a bit of grooming to cleanup all the interface instantiation throughout used in the CLI commands.
+* Fixed `URI.escape is obsolete` deprecation warning.
 
 ## 5.3.1
 
