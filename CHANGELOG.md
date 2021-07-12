@@ -9,9 +9,6 @@ Backwards compatability with older appliances should be preserved in most cases.
 ### Enhancements
 * Changed `library-option-lists get` command to no longer display items by default, new option `--items` is available to load and display option list items. The 5.3.2 API changed to no longer return `listItems`.
 
-### Fixes
-* TBD
-
 ## 5.3.1.1
 
 ### Enhancements
