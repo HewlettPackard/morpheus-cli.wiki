@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.3.3
+
+### Enhancements
+* Updated `load-balancers` command
+* New command `load-balancer-types` command (replaces old `load-balancers types` command)
+* Update `tenants remove` to support new option `--remove-resources`
+
+### Fixes
+* TBD
+
 ## 5.3.2
 
 ### Enhancements
