@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.3.2.2
+
+## Fixes
+* Fixed issues with `instances resize`, `-N` would cause `-O dataVolume1=42` to go unapplied, also made current plan the default selection and stopped `rootVolume` and ``dataVolume1` from being injected into the payload.
+
 ## 5.3.2.1
 
 ### Enhancements
