@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.3.3
+
+### Enhancements
+* Updated `invoices` to correspond with the 5.3 api to show invoice Currency and render amounts using the invoice source currency symbol.
+* Updated `library-cluster-layouts` to support Install Docker option
+
+## Fixes
+* Updated dependency `bundler` version to `~> 2.2`
+* Fixed issue with `clusters` and the resource pool option type dependencies
+
 ## 5.3.2.3
 
 ## Fixes
