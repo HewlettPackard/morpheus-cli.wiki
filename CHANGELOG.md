@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.4.0
+
+### Enhancements
+* New subcommands `roles update-global-report-type-access|update-report-type-access` to fully manage role report type access
+* New subcommand `health export-logs` to download the appliance logs file
+
+
 ## 5.3.4
 
 ### Enhancements
