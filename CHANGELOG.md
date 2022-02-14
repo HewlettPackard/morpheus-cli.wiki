@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.4.3.1
+
+### Fixes
+* Fixed `instances add` error seen when plan has customizable memory but no default value defined.
+
 ## 5.4.3
 
 ### Enhancements
