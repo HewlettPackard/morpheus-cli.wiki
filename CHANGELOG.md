@@ -4,6 +4,17 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.4.4
+
+### Enhancements
+* New command `credentials` to manage Credential objects
+* Updated `power-schedules` to support more granular times with `HH:MM` format *requires api 5.4.4*
+* New subcommands `clusters update-worker-count|remove-worker` to change the number of workers or remove a specific worker
+* Updated `self-service` to support new option `--dark-logo`
+
+### Fixes
+* Fixed `instances add|resize` prompting for root volume size when provision type does not support customization
+
 ## 5.4.3.1
 
 ### Fixes
