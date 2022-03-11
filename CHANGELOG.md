@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.4.4.1
+
+### Fixes
+* Fixed `instances clone-image` error due to `vmwareFolders` options source url change.
+
 ## 5.4.4
 
 ### Enhancements
