@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 5.4.4.2
+
+### Fixes
+* Fixed `catalog add` issue loading option lists values, `optionTypeId={id}` was not being included.
+
 ## 5.4.4.1
 
 ### Fixes
