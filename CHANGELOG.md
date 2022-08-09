@@ -6,7 +6,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 5.5.1.4
 
-This version corresponds to the release of the Morpheus API versions **5.4.9**.
+This version corresponds to the release of the Morpheus API version **5.4.9**.
 
 ### Enhancements
 * Updated `library-node-types add|update` to support new option `--evars name=value,name=value`
