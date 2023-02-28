@@ -6,6 +6,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 6.0.0
 
+This version corresponds to the release of the Morpheus API version **6.0.0**.
+
 ### Enhancements
 * New command `resource-pool-groups` for managing resource pool groups
 * New command `key-pairs generate` for generating key pairs
@@ -15,6 +17,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 * Updated `apps remove`, `instances remove`, and `catalog remove` to support option `--release-ips [on|off]`. This replaces `--releaseEIPs`, which still exists as a hidden option. The CLI still sends both API parameters to accomadate new and older versions of the API.
 * Updated `appliance-settings get|set` for new setting Stats Retainment Period
 * Updated `catalog` and `self-service` for better support of the workflow item type.
+
+### Fixes
+* Fixed `roles update-global-*-access` commands to allow access value `custom`, which is still needed with API versions before 5.5.2.
 
 ## 5.5.3.2
 
