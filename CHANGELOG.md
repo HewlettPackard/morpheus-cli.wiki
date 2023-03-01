@@ -21,6 +21,7 @@ This version corresponds to the release of the Morpheus API version **6.0.0**.
 ### Fixes
 * Fixed `roles update-global-*-access` commands to allow access value `custom`, which is still needed with API versions before 5.5.2.
 * Fixed `apps get` error seen with apps containing multiple tiers
+* Fixed `tasks execute` and `workflows execute` not supporting the `--quiet` option to supress output
 
 ## 5.5.3.2
 
