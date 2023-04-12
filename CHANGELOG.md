@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 6.0.2
+
+This version corresponds to the release of the Morpheus API version **6.0.2**.
+
+### Enhancements
+* New subcommand `network-services refresh`
+* Updated `service-plans` to support new options `--min|max-sockets` for Min/Max Sockets and `--min|max-cores-per-socket` for Min/Max core sper socket
+
+### Fixes
+* Fixed `instances add` issue with Resource Pool input always requiring a `pool-` prefix.
+* Fixed `curl -XPOST --data` option not including the passed JSON data in the request.
+
 ## 6.0.1
 
 This version corresponds to the release of the Morpheus API version **6.0.1**.
