@@ -9,6 +9,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 This version corresponds to the release of the Morpheus API version **6.1.1**.
 
 ### Enhancements
+* New command `load-balancer-pool-nodes` for managing load balancer pool nodes.
 * Updated `roles get|list-permissions` to hide all resources with access set to `default`. There is a new option called `--include-default-access` to show all resource permissions, including default access.
 
 ### Fixes
