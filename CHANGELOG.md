@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 6.2.0
+
+This version corresponds to the release of the Morpheus API version **6.2.0** and **6.0.5**.
+
+### Enhancements
+* New command `backups` for managing backups.
+* Updated `instances` and `apps` to use new `displayName` property returned by the API.
+* Updated `instances run-workflow` to support new option `--phase PHASE`, and also `servers run-workflow`.
+
 ## 6.1.2
 
 This version corresponds to the release of the Morpheus API version **6.1.2**.
