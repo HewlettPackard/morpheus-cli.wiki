@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 6.2.1
+
+### Fixes
+* Fixed `roles update-catalog-item-type-access|update-report-type-access|update-vdi-pool-access|update-task-access|update-workflow-access` resulting in a 'Not Found' error for resources with access set to *default*.
+
 ## 6.2.0
 
 This version corresponds to the release of the Morpheus API version **6.2.0** and **6.0.5**.
