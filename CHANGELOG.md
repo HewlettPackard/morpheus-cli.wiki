@@ -8,6 +8,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ### Fixes
 * Fixed `roles update-catalog-item-type-access|update-report-type-access|update-vdi-pool-access|update-task-access|update-workflow-access` resulting in a 'Not Found' error for resources with access set to *default*.
+* Fixed `monitor-settings update` resulting in *Specify at least one option to update.* error. This impacted several other commands as well.
 
 ## 6.2.0
 
