@@ -6,6 +6,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 6.2.1
 
+This version corresponds to the release of the Morpheus API version **6.2.1** and **6.0.6**.
+
 ### Enhancements
 * Remove deprecated New Relic settings from `monitor-settings` command.
 
