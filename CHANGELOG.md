@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 6.2.1.1
+
+### Fixes
+* Fixed `service-catalog add-order` error due to JSON request body not being built correctly.
+
 ## 6.2.1
 
 This version corresponds to the release of the Morpheus API version **6.2.1** and **6.0.6**.
