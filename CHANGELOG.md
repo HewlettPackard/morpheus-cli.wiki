@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 6.3.3
+
+This version corresponds to the release of the Morpheus API version **6.3.3**.
+
+### Fixes
+* Removed command `dashboard`.
+
 ## 6.3.2
 
 This version corresponds to the release of the Morpheus API version **6.3.2**.
