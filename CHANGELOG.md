@@ -16,6 +16,7 @@ This version corresponds to the release of the Morpheus API version **6.3.4**.
 ### Fixes
 * Fix bug that prevented more than 1024 characters from being entered as a prompt input, for example on `license install` 'License Key:' prompt
 * Fix `setup` license install printing deprecation warning about 'license apply' command
+* Fix `networks list` showing inactive subnets as active
 
 ## 6.3.3
 
