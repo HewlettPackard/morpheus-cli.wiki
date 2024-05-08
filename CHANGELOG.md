@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 7.0.2
+
+This version corresponds to the release of the Morpheus API version **7.0.2**.
+
+### Enhancements
+* New command `email-templates` for managing email templates.
+* Updated `budgets` to support Forecast Model
+
+### Fixes
+* Fixed issue with `clusters add` and the resource pool option type loading
+
+
 ## 7.0.1
 
 This version corresponds to the release of the Morpheus API version **7.0.1**.
