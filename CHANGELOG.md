@@ -14,6 +14,7 @@ This version corresponds to the release of the Morpheus API version **7.0.2**.
 
 ### Fixes
 * Fixed issue with `clusters add` and the resource pool option type loading
+* Fixed issue with `--curl` when the payload is a file and not 'application/json'
 
 
 ## 7.0.1
