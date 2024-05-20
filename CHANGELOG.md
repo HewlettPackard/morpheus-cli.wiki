@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 7.0.2.1
+
+### Fixes
+* Fixed `man` error
+
 ## 7.0.2
 
 This version corresponds to the release of the Morpheus API version **7.0.2**.
