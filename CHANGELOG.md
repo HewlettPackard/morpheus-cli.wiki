@@ -4,7 +4,7 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
-## 7.0.3.1
+## 7.0.3.1-3
 
 ### Fixes
 * Fixed gem install dependency issue with ffi
