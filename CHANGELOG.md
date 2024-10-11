@@ -4,6 +4,13 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 7.0.7
+
+This version corresponds to the release of the Morpheus API version **7.0.4**.
+
+### Enhancements
+* MVM Cluster type support
+
 ## 7.0.6
 
 This version corresponds to the release of the Morpheus API version **7.0.4**.
