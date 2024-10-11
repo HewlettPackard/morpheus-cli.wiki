@@ -6,14 +6,14 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 7.0.7
 
-This version corresponds to the release of the Morpheus API version **7.0.4**.
+This version corresponds to the release of the Morpheus API version **7.0.7**.
 
 ### Enhancements
 * MVM Cluster type support
 
 ## 7.0.6
 
-This version corresponds to the release of the Morpheus API version **7.0.4**.
+This version corresponds to the release of the Morpheus API version **7.0.6**.
 
 ### Enhancements
 * New command `servers maintenance|leave-maintenance` command for managing MVM host maintenance mode
