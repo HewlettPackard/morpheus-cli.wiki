@@ -12,6 +12,7 @@ This version corresponds to the release of the Morpheus API version **8.0.0**.
 * New subcommands `clusters add-datastore|remove-datastore|get-container` for managing cluster datastores
 * New command `library-operating-systems` for managing library operating systems
 * New subcommands `processes retry|cancel` for retrying and cancelling processes
+* Updated `clusters update` to support new option `--autoRecoverPowerState [on|off]` and `clusters get` to display Auto Power On VMs
 * Updated `backups` with better support of the different backup job types
 * Updated `setup` to support new option `--license` and prompt for a License Key before the setup request
 * Updated `license get` to display new license settings for socket limit and task types
