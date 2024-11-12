@@ -17,6 +17,9 @@ This version corresponds to the release of the Morpheus API version **8.0.0**.
 * Updated `setup` to support new option `--license` and prompt for a License Key before the setup request
 * Updated `license get` to display new license settings for socket limit and task types
 
+### Fixes
+* Fixed `instances resize` including extra interfaces for multi server instances and creating duplicates. It no longer includes networkInterfaces in the payload by default since the API no longer requires it. There is a new option `--include-network-interfaces` to include the current network interfaces in the payload which may be used for older appliances or for help building a payload to add/edit interfaces.
+
 ## 7.0.7
 
 This version corresponds to the release of the Morpheus API version **7.0.7**.
