@@ -17,6 +17,7 @@ This version corresponds to the release of the Morpheus API version **8.0.0**.
 * Updated `setup` to support new option `--license` and prompt for a License Key before the setup request
 * Updated `license get` to display new license settings for socket limit and task types
 * Updated `virtual-images add` to prompt for upload type file or url and prompt for URL/Path to set `url` and if url is used then create virtual image and file in one request instead of making the subsequent call to upload the file.
+* Updated `hosts update` to support new option `--ssh-key-pair` to set SSH Key
 
 ### Fixes
 * Fixed `instances resize` including extra interfaces for multi server instances and creating duplicates. It no longer includes networkInterfaces in the payload by default since the API no longer requires it. There is a new option `--include-network-interfaces` to include the current network interfaces in the payload which may be used for older appliances or for help building a payload to add/edit interfaces.
