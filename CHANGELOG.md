@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.1
+
+This version corresponds to the release of the Morpheus API version **8.0.1**.
+
+### Enhancements
+* New subcommand `virtual-images convert` for converting virtual image formats
+
+### Fixes
+* Fixed `clouds add` prompting for credentials for standard cloud type.
+
 ## 8.0.0
 
 This version corresponds to the release of the Morpheus API version **8.0.0**.
