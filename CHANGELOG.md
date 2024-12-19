@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.2
+
+This version corresponds to the release of the Morpheus API version **8.0.2**.
+
+### Enhancements
+* Updated `instances add` and `instances resize` volume configuration to prompt for Storage Controller Mount Point for `controllerMountPoint` parameter.
+
+### Fixes
+* Fixed `instances add` and `instances resize` volume configuration Datastore options not containing all the available options. Now it always loads them `/api/data-stores`.
+* Fixed `library-cluster-layouts get` error. Using id worked but name or code caused an error.
+* Fixed `--select` so that it renders pretty json when used with `-j` eg. `instances get 42 --select volumes -j`
+
 ## 8.0.1
 
 This version corresponds to the release of the Morpheus API version **8.0.1**.
