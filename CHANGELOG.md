@@ -10,6 +10,7 @@ This version corresponds to the release of the Morpheus API version **8.0.2**.
 
 ### Enhancements
 * Updated `instances add` and `instances resize` volume configuration to prompt for Storage Controller Mount Point for `controllerMountPoint` parameter.
+* Updated `virtual-images convert` to prompt for options.
 
 ### Fixes
 * Fixed `instances add` and `instances resize` volume configuration Datastore options not containing all the available options. Now it always loads them `/api/data-stores`.
