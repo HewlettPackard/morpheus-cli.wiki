@@ -9,13 +9,17 @@ Backwards compatability with older appliances should be preserved in most cases.
 This version corresponds to the release of the Morpheus API version **8.0.2**.
 
 ### Enhancements
-* Updated `instances add` and `instances resize` volume configuration to prompt for Storage Controller Mount Point for `controllerMountPoint` parameter.
-* Updated `virtual-images convert` to prompt for options.
+* Updated `instances add` and `instances resize` volume configuration to prompt for Storage Controller Mount Point for `controllerMountPoint` parameter
+* Updated `virtual-images convert` to prompt for options
+* Updated `clusters update` to support new option `--useAgent on|off` for relaying Kubernetes communication through the agent
 
 ### Fixes
-* Fixed `instances add` and `instances resize` volume configuration Datastore options not containing all the available options. Now it always loads them `/api/data-stores`.
-* Fixed `library-cluster-layouts get` error. Using id worked but name or code caused an error.
+* Fixed interactive login prompting for fommands run with `--dry-run` while not logged in
+* Fixed `instances add` and `instances resize` volume configuration Datastore options not containing all the available options. Now it always loads them `/api/data-stores`
+* Fixed `library-cluster-layouts get` error. Using id worked but name or code caused an error
 * Fixed `--select` so that it renders pretty json when used with `-j` eg. `instances get 42 --select volumes -j`
+* Fixed `clusters add` for kubernetes on KVM causing an error trying to prompt for Resource Pool
+* Fixed `history [search]` not showing the most recent commands when a search query is used
 
 ## 8.0.1
 
