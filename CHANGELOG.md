@@ -6,11 +6,10 @@ Backwards compatability with older appliances should be preserved in most cases.
 
 ## 8.0.3
 
-This version corresponds to the release of the Morpheus API version **8.0.2**.
+This version corresponds to the release of the Morpheus API version **8.0.3**.
 
 ### Enhancements
 * Updated `instances snapshot` to refresh process until complete and then show snapshot details
-
 
 ## 8.0.2
 
