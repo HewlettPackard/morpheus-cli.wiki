@@ -4,6 +4,22 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.4
+
+This version corresponds to the release of the Morpheus API version **8.0.4**.
+
+### Enhancements
+* Updated `licenses get` to display all installed licenses
+* Updated `licenses install|test` to work with stackable licenses using new options `--add` and `--replace`
+* Updated `licenses uninstall` to support new option `--key KEY` for uninstalling a specific license key
+* Updated `hosts maintenance` to support new options `--force`,`--deleteEmptyDir`, `--deleteLocalData`
+--deleteEmptyDir
+
+### Fixes
+* Fixed `clusters add` not prompting for Resource Pool and Security Groups for MKS
+* Fixed `clusters add --workflow` option using the wrong parameter name in the payload
+* Fixed `networks add` not prompting for Network Domain for custom network types.
+
 ## 8.0.3
 
 This version corresponds to the release of the Morpheus API version **8.0.3**.
