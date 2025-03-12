@@ -9,9 +9,9 @@ Backwards compatability with older appliances should be preserved in most cases.
 This version corresponds to the release of the Morpheus API version **8.0.4**.
 
 ### Enhancements
-* Updated `licenses get` to display all installed licenses
-* Updated `licenses install|test` to work with stackable licenses using new options `--add` and `--replace`
-* Updated `licenses uninstall` to support new option `--key KEY` for uninstalling a specific license key
+* Updated `license get` to display all installed licenses
+* Updated `license install|test` to work with stackable licenses using new options `--add` and `--replace`
+* Updated `license uninstall` to support new option `--key KEY` for uninstalling a specific license key
 * Updated `hosts maintenance` to support new options `--force`,`--deleteEmptyDir`, `--deleteLocalData`
 --deleteEmptyDir
 
