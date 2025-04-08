@@ -10,6 +10,7 @@ This version corresponds to the release of the Morpheus API version **8.0.5**.
 
 ### Enhancements
 * New command `backups restore` commands for restoring backup results to a new or existing instance.
+* New command `hosts list-devices|assign-device|attach-device|detach-device` for managing host device assignment
 
 ### Fixes
 * Fixed `network-routers add` not prompting for Cluster for the OVS Bridge router type
