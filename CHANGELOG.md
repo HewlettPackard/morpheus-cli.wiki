@@ -4,6 +4,19 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.6
+
+This version corresponds to the release of the Morpheus API version **8.0.6**.
+
+### Enhancements
+* Updated `user-settings clear-access-token|regenerate-access-token` to support new option `--id ID` for clearing and regenerating a specific token by ID.
+* Updated `clients add` to support Redirect URI.
+* New subcommand `network-floating-ips allocate` for allocating network floating IPs
+* Updated `clusters add` to improve Load Balancer input prompting
+
+# Fixes
+* Fixed `network-routers add` not prompting for Cluster for the OVS Bridge router type
+
 ## 8.0.5
 
 This version corresponds to the release of the Morpheus API version **8.0.5**.
@@ -13,7 +26,6 @@ This version corresponds to the release of the Morpheus API version **8.0.5**.
 * New command `hosts list-devices|assign-device|attach-device|detach-device` for managing host device assignment
 
 ### Fixes
-* Fixed `network-routers add` not prompting for Cluster for the OVS Bridge router type
 * Fixed `hosts maintenance --deleteLocalData` not setting the request parameter correctly
 * Fixed `hosts leave-maintenance` displaying the wrong message on success
 * Fixed `license get` to display expired licenses as "(expired)" instead of a positive number of days
