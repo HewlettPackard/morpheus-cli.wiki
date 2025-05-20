@@ -9,6 +9,7 @@ Backwards compatability with older appliances should be preserved in most cases.
 This version corresponds to the release of the Morpheus API version **8.0.6**.
 
 ### Enhancements
+* New command `storage-datastores` for managing storage datastores
 * Updated `user-settings clear-access-token|regenerate-access-token` to support new option `--id ID` for clearing and regenerating a specific token by ID.
 * Updated `clients add` to support Redirect URI.
 * New subcommand `network-floating-ips allocate` for allocating network floating IPs
