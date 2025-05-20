@@ -17,6 +17,7 @@ This version corresponds to the release of the Morpheus API version **8.0.6**.
 
 # Fixes
 * Fixed `network-routers add` not prompting for Cluster for the OVS Bridge router type
+* Fixed SyntaxError issue seen when using Ruby 3.4+
 
 ## 8.0.5
 
