@@ -4,6 +4,17 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.8
+
+This version corresponds to the release of the Morpheus API version **8.0.8**.
+
+### Enhancements
+* New subcommand `hosts snapshot` for server level snapshots
+* Improved `instances snapshots` to allow filtering and finding a snapshot by name or id
+
+# Fixes
+* Fixed `clusters add-worker` building payload with redundant server object
+
 ## 8.0.7
 
 This version corresponds to the release of the Morpheus API version **8.0.7**.
