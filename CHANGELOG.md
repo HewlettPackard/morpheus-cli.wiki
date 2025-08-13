@@ -4,6 +4,14 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.9
+
+This version corresponds to the release of the Morpheus API version **8.0.9**.
+
+### Enhancements
+* New subcommand `virtual-images download` to download a zip file of virtual image files
+* Updated `hosts upgrade-agent` to refresh process until complete
+
 ## 8.0.8
 
 This version corresponds to the release of the Morpheus API version **8.0.8**.
