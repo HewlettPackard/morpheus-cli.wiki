@@ -9,6 +9,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 This version corresponds to the release of the Morpheus API version **8.0.9**.
 
 ### Enhancements
+* New commands `clouds list-affinity-groups|get-affinity-group|add-affinity-groups|update-affinity-group|remove-affinity-group` for managing cloud affinity groups
+* New commands `clusters list-affinity-groups|get-affinity-group|add-affinity-groups|update-affinity-group|remove-affinity-group` for managing cluster affinity groups
 * New subcommand `virtual-images download` to download a zip file of virtual image files
 * Updated `hosts upgrade-agent` to refresh process until complete
 
