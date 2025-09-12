@@ -15,6 +15,8 @@ This version corresponds to the release of the Morpheus API version **8.0.10**.
 * Updated `clusters add` for kubernetes and enabling kubevip loadbalancers
 * Updated `clusters add` for new options `--default-repo-account Default Repo Account` and `--image-server [on|off]", ['on','off'] Act As Image Server`
 
+# Fixes
+* Fixed `clusters add` formatting of the `sshHosts` parameter to ensure it's an array of objects
 
 ## 8.0.9
 
