@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.10
+
+This version corresponds to the release of the Morpheus API version **8.0.10**.
+
+### Enhancements
+* New command `storage-volumes resize`.
+* Updated `instances add` for baremetal support such as ip address and virtual interface prompting.
+* Updated `instances action` for Add Node for baremetal support with Resource Pool prompting.
+* Updated `clusters add` for kubernetes and enabling kubevip loadbalancers
+* Updated `clusters add` for new options `--default-repo-account Default Repo Account` and `--image-server [on|off]", ['on','off'] Act As Image Server`
+
+
 ## 8.0.9
 
 This version corresponds to the release of the Morpheus API version **8.0.9**.
