@@ -14,9 +14,12 @@ This version corresponds to the release of the Morpheus API version **8.0.10**.
 * Updated `instances action` for Add Node for baremetal support with Resource Pool prompting.
 * Updated `clusters add` for kubernetes and enabling kubevip loadbalancers
 * Updated `clusters add` for new options `--default-repo-account Default Repo Account` and `--image-server [on|off]", ['on','off'] Act As Image Server`
+* Updated `hosts make-managed` to prompt for Instance Type, Version and Layout
+* Updated `process get` to display Message if present
 
 # Fixes
 * Fixed `clusters add` formatting of the `sshHosts` parameter to ensure it's an array of objects
+* Fixed `clouds add -O type=vmware -N` error
 
 ## 8.0.9
 
