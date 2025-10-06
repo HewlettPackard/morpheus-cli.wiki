@@ -4,6 +4,21 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.11
+
+This version corresponds to the release of the Morpheus API version **8.0.11**.
+
+### Enhancements
+* New command `migrations` for magaging HVM migration plans.
+
+### Fixes
+* Fixed `clouds add -O type=vmware -N` error
+
+## 8.0.10.1
+
+### Fixes
+* Fixed .gemspec dependency version for `tins` to resolve Docker image build.
+
 ## 8.0.10
 
 This version corresponds to the release of the Morpheus API version **8.0.10**.
@@ -19,7 +34,6 @@ This version corresponds to the release of the Morpheus API version **8.0.10**.
 
 # Fixes
 * Fixed `clusters add` formatting of the `sshHosts` parameter to ensure it's an array of objects
-* Fixed `clouds add -O type=vmware -N` error
 
 ## 8.0.9
 
