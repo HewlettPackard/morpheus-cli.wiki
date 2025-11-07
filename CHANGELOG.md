@@ -9,7 +9,8 @@ Backwards compatability with older appliances should be preserved in most cases.
 This version corresponds to the release of the Morpheus API version **8.0.11**.
 
 ### Enhancements
-* New command `migrations` for magaging HVM migration plans.
+* Updated `instances add|resize` to prompt for Storage Profile on HVM volumes.
+* Updated `storage-profiles add` to support `--type amazons3` for AWS S3.
 
 ### Fixes
 * Fixed `clouds add -O type=vmware -N` error
