@@ -10,9 +10,11 @@ This version corresponds to the release of the Morpheus API version **8.0.11**.
 
 ### Enhancements
 * Updated `instances add|resize` to prompt for Storage Profile on HVM volumes.
-* Updated `storage-profiles add` to support `--type amazons3` for AWS S3.
+* Updated `storage-buckets add` to support `--type amazons3` for AWS S3.
 
 ### Fixes
+* Fixed error seen in new ruby versions such as 3.3.7 where using tab to auto-complete causes an error when no matches are found.
+* Fixed `hosts maintenance -O host=94` error
 * Fixed `clouds add -O type=vmware -N` error
 
 ## 8.0.10.1
