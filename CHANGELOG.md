@@ -16,6 +16,11 @@ This version corresponds to the release of the Morpheus API version **8.0.12**.
 ### Fixes
 * Fixed `networks add --allow-ip-override` not being added for some network types
 
+## 8.0.11.1
+
+### Fixes
+* Fixed behavior in newer ruby versions such as 3.3.7 where using tab to auto-complete causes odd behavior. Fixes [Issue #41](https://github.com/HewlettPackard/morpheus-cli/issues/41)
+
 ## 8.0.11
 
 This version corresponds to the release of the Morpheus API version **8.0.11**.
@@ -25,7 +30,7 @@ This version corresponds to the release of the Morpheus API version **8.0.11**.
 * Updated `storage-buckets add` to support `--type amazons3` for AWS S3.
 
 ### Fixes
-* Fixed error seen in new ruby versions such as 3.3.7 where using tab to auto-complete causes an error when no matches are found.
+* Fixed error seen in new ruby versions such as 3.3.7 where using tab to auto-complete causes an error when no matches are found. Fixes [Issue #40](https://github.com/HewlettPackard/morpheus-cli/issues/40)
 * Fixed `hosts maintenance -O host=94` error
 * Fixed `clouds add -O type=vmware -N` error
 
