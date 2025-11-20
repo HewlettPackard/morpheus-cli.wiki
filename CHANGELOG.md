@@ -4,6 +4,14 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.12
+
+This version corresponds to the release of the Morpheus API version **8.0.12**.
+
+### Enhancements
+* New command `migrations` for managing migration plans
+
+
 ## 8.0.11
 
 This version corresponds to the release of the Morpheus API version **8.0.11**.
