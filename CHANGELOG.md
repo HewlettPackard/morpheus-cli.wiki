@@ -10,7 +10,8 @@ This version corresponds to the release of the Morpheus API version **8.0.12**.
 
 ### Enhancements
 * New command `migrations` for managing migration plans
-
+* New subcommands `clusters list-types` and `clusters get-type` to view cluster type details
+* Updated `instances list` and `hosts list` to support `--parent` option for finding instances servers by parent server (hypervisor) name or id
 
 ## 8.0.11
 
