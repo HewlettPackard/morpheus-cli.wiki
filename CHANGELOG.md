@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.12.1
+
+### Fixes
+* Removed `money` gem dependency to fix Docker image builds.
+
 ## 8.0.12
 
 This version corresponds to the release of the Morpheus API version **8.0.12**.
