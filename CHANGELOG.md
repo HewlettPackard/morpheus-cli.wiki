@@ -4,6 +4,11 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.12.2
+
+### Fixes
+* Fixed issue with some typeahead prompts not accepting entered value.
+
 ## 8.0.12.1
 
 ### Fixes
