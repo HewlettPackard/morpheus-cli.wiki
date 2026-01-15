@@ -4,6 +4,14 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.0.13
+
+This version corresponds to the release of the Morpheus API version **8.0.13**.
+
+### Fixes
+* Fixed issue with `catalog-item-types add` to allow using configs that are not valid JSON. For these types of configs it will be sent a string instead of an object which requires API version 8.0.13.
+* Fixed issue with `-O sshHosts="[{\"name\": \"c3-dl360g11-36\", \"ip\": \"10.157.132.27\"}]"` where the resulting payload was invalid for the sshHosts parameter.
+
 ## 8.0.12.2
 
 ### Fixes
