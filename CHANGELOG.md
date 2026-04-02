@@ -4,6 +4,20 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.1.0
+
+This version corresponds to the release of the Morpheus API version **8.1.0**.
+
+### Enhancements
+* Updated `tenants` to support multitenancy tenants of tenants functionality. Parent Tenant is now an input parameter.
+* Updated `roles` to support multitenancy tenants of tenants functionality, parent tenant users can manage the roles of their sub-tenants.
+* Updated `roles` to support `--cluster-types` options for managing a role's cluster type access.
+* Updated `library-option-lists add|get` support headere options for Inject System Auth Header
+* Updated `backups` to display Backup Type and Backup Location
+
+### Fixes
+* Fixed problem where executing `morpheus` commands inside of a script being read by stdin where the program would parse all lines after the command as arguments. The previous behavior was to support piped input to the cli, if you still need that behavior you can use `--stdin` like this: `echo 42 | morpheus instances get --stdin`
+
 ## 8.0.13
 
 This version corresponds to the release of the Morpheus API version **8.0.13**.
