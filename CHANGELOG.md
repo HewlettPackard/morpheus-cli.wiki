@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.1.1
+
+This version corresponds to the release of the Morpheus API version **8.1.1**.
+
+### Enhancements
+* New command `systems` for managing systems
+
+### Fixes
+* Fixed issue with `image-builder add` not supoprting KVM
+
 ## 8.1.0
 
 This version corresponds to the release of the Morpheus API version **8.1.0**.
