@@ -4,6 +4,12 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 8.1.2
+
+This version corresponds to the release of the Morpheus API version **8.1.2**.
+
+*There are no changes other than the version being updated to 8.1.2 to match the appliance. This will be the last 8.1 release.*
+
 ## 8.1.1.1
 
 ### Fixes
