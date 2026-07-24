@@ -4,6 +4,30 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 9.0.1
+
+This version corresponds to the release of the Morpheus API version **9.0.1**.
+
+### Enhancements
+* New subcommand `clusters update-version` to upgrade cluster layouts
+* New options `--include-tenants` and `--tenant ID` for `networks`
+
+### Fixes
+* Increase timeout for `/api/options` requests and `/api/instances/service-plans` from 30 to 180 seconds.
+* Update `instances add` to skip the config parameter `hugepages: "off"`
+
+## 9.0.0
+
+This version corresponds to the release of the Morpheus API version **9.0.0**.
+
+### Enhancements
+* New command `tokens` for managing API Keys.
+* New options `--include-tenants` and `--tenant ID` for `clouds`, `groups`, `instances`, `servers`
+* New option `--supports-vm-secure-metadata` for `clusters update` and display the value on `clusters get`
+
+### Fixes
+* Fixed `workflows execute` custom options prompting for dependent option types returning an empty list.
+
 ## 8.1.2
 
 This version corresponds to the release of the Morpheus API version **8.1.2**.
