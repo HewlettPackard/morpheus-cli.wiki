@@ -4,6 +4,18 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 9.0.2
+
+This version corresponds to the release of the Morpheus API version **9.0.2**.
+
+### Enhancements
+* New subcommand `hosts create-linked-clone`
+* Updated `clusters list-affinity-groups|get-affinity-group|add-affinity-groups|update-affinity-group|remove-affinity-group` to support more options and prompting for configuration
+* Updated `instances resize` and `hosts resize` to support options `--storage-controller ARRAY` for configuration storage controllers during resize.
+
+### Fixes
+* Fixed `backups add` to prompt for all the plugin specific options during configuration.
+
 ## 9.0.1
 
 This version corresponds to the release of the Morpheus API version **9.0.1**.
@@ -11,9 +23,11 @@ This version corresponds to the release of the Morpheus API version **9.0.1**.
 ### Enhancements
 * New subcommand `clusters update-version` to upgrade cluster layouts
 * New options `--include-tenants` and `--tenant ID` for `networks`
+* New option `--heartbeat-target` for `clusters update-datastore` and Heartbeat Target prompt if the type is capable
 
 ### Fixes
 * Increase timeout for `/api/options` requests and `/api/instances/service-plans` from 30 to 180 seconds.
+* Update `instances list` to include LABELS column (inadvertantly removed)
 * Update `instances add` to skip the config parameter `hugepages: "off"`
 
 ## 9.0.0
