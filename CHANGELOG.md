@@ -4,6 +4,15 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 9.1.0
+
+This version corresponds to the release of the Morpheus API version **9.1.0**.
+
+### Enhancements
+* New command `distributed-workers` for managing distributed workers.
+* New command `affinity-groups` to consolidate affinity group management for both clusters and clouds.
+* New command `host-vm-groups ` to for host VM group management.
+
 ## 9.0.2
 
 This version corresponds to the release of the Morpheus API version **9.0.2**.
