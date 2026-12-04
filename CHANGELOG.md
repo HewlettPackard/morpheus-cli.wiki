@@ -4,6 +4,16 @@ All versions of the CLI are tested to be compatible with the matching version of
 
 Backwards compatability with older appliances should be preserved in most cases.
 
+## 9.1.2
+
+This version corresponds to the release of the Morpheus API version **9.1.2**.
+
+### Enhancements
+* Updated `clusters get` to support cluster `uuid`.
+
+# Fixes
+* Fixed Azure Marketplace input to prompt for SKU and Version separately
+
 ## 9.1.0
 
 This version corresponds to the release of the Morpheus API version **9.1.0**.
